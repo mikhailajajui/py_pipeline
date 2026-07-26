@@ -1,0 +1,23 @@
+# Secrets / local config
+.env
+
+# Local data
+data/*.db
+data/bronze/*
+data/silver/*
+data/review/*
+data/reference/*
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+
+# OpenAddresses source dump (multi-GB) — download separately
+ca/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/

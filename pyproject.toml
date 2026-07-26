@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Project modules are imported as `pipelines.*` / `utils.*` / `config.*`, so the
+# repo root has to be on sys.path; importmode=importlib keeps that working
+# without the tests package shadowing anything.
+pythonpath = ["."]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--import-mode=importlib",
+]
+filterwarnings = [
+    "error::DeprecationWarning:pipelines.*",
+    "error::DeprecationWarning:utils.*",
+]
+
+[tool.coverage.run]
+source = ["pipelines", "utils", "config"]
+omit = ["*/__pycache__/*", "tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
