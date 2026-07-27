@@ -18,6 +18,7 @@ Order of operations matters:
 from __future__ import annotations
 
 import re
+from difflib import get_close_matches
 
 import pandas as pd
 
@@ -271,7 +272,24 @@ def clean_country(value, default: str = "CA") -> str:
     return aliases.get(v, v)
 
 
-def classify_addr2(value, known_cities: set) -> str:
+_PROVINCE_FULL_NAMES = list(ref.PROVINCE_NAME_TO_ABBR.keys())
+
+
+def _fuzzy_province(token: str) -> bool:
+    """Catch a misspelled province name (e.g. 'Onrtatio' -> 'Ontario') via a
+    close-match check against full province names only -- 2-letter codes
+    are too short for fuzzy matching to be reliable, so those still require
+    an exact hit in classify_addr2. Cutoff/length chosen and stress-tested
+    against real unit strings (APT/UNIT/FLOOR/etc.) to avoid false
+    positives; only the province match/no-match matters here, not which
+    one, since the caller only uses this to decide the token isn't a unit.
+    """
+    if len(token) < 5:
+        return False
+    return bool(get_close_matches(token, _PROVINCE_FULL_NAMES, n=1, cutoff=0.75))
+
+
+def classify_addr2(value, known_cities: set) -> tuple[str, str]:
     """Some source data puts a duplicate province, or the city itself, in
     `addr2` instead of (or as well as) a unit designator -- classify which
     one it looks like so the caller doesn't feed it straight into
@@ -279,16 +297,35 @@ def classify_addr2(value, known_cities: set) -> str:
     city names (built from the golden fsa/pc city maps) used to recognize a
     real city name; anything else falls through as a unit, same as before.
 
-    Returns "PROVINCE", "CITY", "UNIT", or "" (blank).
+    Also recognizes the compound "CITY, PROVINCE" / "CITY PROVINCE" form
+    (e.g. "Toronto ON", "Toronto, Ontario") -- a whole-string match against
+    either list fails on these since neither token alone is the whole
+    value, so a trailing recognized (or plausibly misspelled, e.g. "Hamilton
+    Onrtatio") province is stripped and the remainder re-checked as a city.
+
+    Returns (kind, value): kind is "PROVINCE", "CITY", "UNIT", or ""
+    (blank); value is the text to actually use -- the original for
+    PROVINCE/UNIT/"", or the province-stripped remainder for a compound
+    CITY match (so a redundant "ON"/"Onrtatio" doesn't end up glued onto
+    the city).
     """
     v = ref.norm_ws(value)
     if not v:
-        return ""
+        return "", ""
     if clean_province(v) in ref.VALID_PROVINCE_CODES:
-        return "PROVINCE"
+        return "PROVINCE", v
     if ref.city_key(v) in known_cities:
-        return "CITY"
-    return "UNIT"
+        return "CITY", v
+    if _fuzzy_province(v):
+        return "PROVINCE", v
+    tokens = re.sub(r",", " ", v).split()
+    if len(tokens) >= 2:
+        last = tokens[-1]
+        if clean_province(last) in ref.VALID_PROVINCE_CODES or _fuzzy_province(last):
+            remainder = " ".join(tokens[:-1])
+            if ref.city_key(remainder) in known_cities:
+                return "CITY", remainder
+    return "UNIT", v
 
 
 # ---------------------------------------------------------------------------
@@ -323,7 +360,7 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     # duplicate province or the city itself there instead -- classify it
     # before deciding whether it's safe to feed into clean_unit().
     addr2_raw = ref.norm_ws(row.get("addr2"))
-    addr2_kind = classify_addr2(addr2_raw, known_cities)
+    addr2_kind, addr2_value = classify_addr2(addr2_raw, known_cities)
     unit = parsed["unit"] or (clean_unit(row.get("addr2")) if addr2_kind == "UNIT" else "")
 
     # --- Postal code / FSA ---
@@ -337,8 +374,9 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     if addr2_kind == "CITY":
         if not city_original:
             # The real city landed in addr2, not addr3 -- recover it rather
-            # than leave city blank.
-            city_original = addr2_raw
+            # than leave city blank. addr2_value has a redundant trailing
+            # province already stripped (see classify_addr2).
+            city_original = addr2_value
             flags.append("CITY_FROM_ADDR2")
         else:
             flags.append("CITY_DUPLICATED_IN_ADDR2")

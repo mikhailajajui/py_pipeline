@@ -96,6 +96,39 @@ though no real civic number had been isolated.
 Keywords standardized: `Apt/Apartment/App`, `Unit/Unité`, `Suite/Ste/Bureau`,
 `PH/Penthouse`, `#`. Ranges (`Apt 4-6`) preserved.
 
+## 4b. addr2 misuse (city or province instead of a unit)
+`addr2` is usually a unit/suite line, but some source data puts a duplicate
+province, or the city itself, there instead of (or as well as) a unit
+designator. `classify_addr2()` (`transform.py`) checks `addr2` against the
+known province list and `known_cities` (built from `fsa_city_map`/
+`pc_city_map`'s values) *before* ever handing it to `clean_unit()` — real
+examples that surfaced this: `addr2="Toronto"` (plain duplicate),
+`addr2="Hamilton ON"` / `"Hamilton Ontario"` (city+province in one field),
+`addr2="hamilton onrtatio"` (compound with a misspelled province).
+
+| Case | Example | Handling / flag |
+|---|---|---|
+| Genuine unit (unchanged behavior) | `Apt 4`, `Unit 200`, `#417`, `PH3` | fed to `clean_unit()` as before |
+| Duplicate province, code or full name (EN/FR) | `ON`, `Ontario`, `Québec` | not treated as a unit; `region` filled if blank (`PROVINCE_FROM_ADDR2`) or flagged if `region` already set (`PROVINCE_DUPLICATED_IN_ADDR2`) |
+| Duplicate city, known to the golden maps | `Toronto` (when `addr3` already says Toronto) | `city` unchanged; `CITY_DUPLICATED_IN_ADDR2` |
+| City landed in addr2, addr3 blank | `addr2="Toronto"`, `addr3=""` | `city` recovered from addr2 instead of left blank; `CITY_FROM_ADDR2` |
+| Compound "city, province" / "city province" | `Toronto ON`, `Toronto, Ontario` | trailing recognized province token stripped; remainder re-checked as a city → `CITY_FROM_ADDR2`/`CITY_DUPLICATED_IN_ADDR2` (never lands in `unit` as `"TORONTO ON"`) |
+| Compound with a misspelled province | `Hamilton Onrtatio`, `hamilton onrtatio` | trailing token close-matched against full province names (cutoff tuned against real unit strings to avoid false positives; 2-letter codes excluded from fuzzy matching — too short to be reliable) → same recovery as above |
+| Unrecognized city/province (no reference data covers it) | `Kalamazoo`, `Kalamazoo ON` | falls through to unit handling unchanged — can't be distinguished from a real unit designator without a source that knows the name |
+
+`known_cities` is only as complete as the golden maps behind it — a small
+town not present in `fsa_city_map`/`pc_city_map` (production) or
+`city_name_map` (the standalone `ontario_address_cleaning.ipynb`) still
+falls through to unit handling if it shows up in `addr2`. See
+[`ontario_address_cleaning.ipynb`](../ontario_address_cleaning.ipynb) for a
+related, separately-discovered defect class in that notebook's OpenAddresses
+source data: some municipalities' `city` property is a bureaucratic label
+rather than the plain name (`"City of Hamilton"` instead of `"Hamilton"`;
+Toronto's feed uses pre-amalgamation names exclusively, e.g. `"former
+Toronto"`, `"Scarborough"`, `"North York"`) — fixed there via an
+administrative-descriptor strip in `city_key()`, not a change to
+`classify_addr2()` itself.
+
 ## 5. Province / territory
 Derived from FSA first letter (authoritative):
 `A=NL B=NS C=PE E=NB G/H/J=QC K/L/M/N/P=ON R=MB S=SK T=AB V=BC X=NT/NU Y=YT`.
