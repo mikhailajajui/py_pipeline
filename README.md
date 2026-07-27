@@ -28,9 +28,11 @@ silver_layer/
 │       ├── build_fsa_map.py  # OpenAddresses → city reference tables
 │       ├── build_point_map.py# OpenAddresses → PC/FSA geocode reference tables
 │       ├── build_address_point_map.py # OpenAddresses → civic-address geocode table
+│       ├── build_on_address_point_map.py # ODA (Ontario) → ON civic-address supplement
 │       └── curate_cities.py  # human-in-the-loop FSA→city overrides
 ├── data/
 │   ├── ca/                   # OpenAddresses Canada dumps (large, not in git)
+│   ├── ODA_ON_v1.csv         # Ontario Data Addresses dump (large, not in git)
 │   ├── bronze/               # raw input samples
 │   ├── reference/            # generated lookup CSVs
 │   └── review/               # human curation worksheets
@@ -56,8 +58,8 @@ driver — see [SQL Server notes](#sql-server-notes). Point `DB_*` at your insta
 
 City source of truth is the **full 6-char postal code**; the **FSA** (first 3
 chars) is a fallback for urban codes not present in the data. Rural FSAs (2nd char
-`0`) span many towns, so they get no FSA fallback. All five reference tables are
-built from the OpenAddresses countrywide dump
+`0`) span many towns, so they get no FSA fallback. The first five reference tables
+are built from the OpenAddresses countrywide dump
 (`data/ca/countrywide-addresses-country.geojson`, 17.3M addresses):
 
 | table | rows | purpose |
@@ -67,6 +69,7 @@ built from the OpenAddresses countrywide dump
 | `address_point_map` | — | full civic address (postal code + civic number + street) → the real OpenAddresses point. Most precise. |
 | `pc_point_map` | 842,983 | full postal code → centroid + precision radius. Primary geocode fallback. |
 | `fsa_point_map` | 1,669 | FSA → centroid + precision radius. Geocode fallback of last resort. |
+| `on_address_point_map` | — | **Ontario-only supplement**, built from `data/ODA_ON_v1.csv` (ODA, ~4M rows). Same "exact civic address" role as `address_point_map`, but keyed by (city, civic number, street) instead of postal code — ODA has a `postal_code` on only ~4% of rows (vs ~99.9% for the OpenAddresses dump), so it can't key a postal-code lookup. Supplements `address_point_map`; never replaces it, and covers no other province. |
 
 City resolution order: exact postal code (`CITY_FROM_PC`) → urban FSA
 (`CITY_FROM_FSA`) → rural miss (`RURAL_PC_UNRESOLVED`, flagged invalid).
@@ -76,6 +79,7 @@ City resolution order: exact postal code (`CITY_FROM_PC`) → urban FSA
 python -m pipelines.address.build_fsa_map --load             # city maps
 python -m pipelines.address.build_point_map --load           # PC/FSA centroid geocode maps
 python -m pipelines.address.build_address_point_map --load   # civic-address geocode map
+python -m pipelines.address.build_on_address_point_map --load # ON civic-address supplement (from data/ODA_ON_v1.csv)
 
 # 2. Run the pipeline
 python seed_bronze.py         # hand-written edge cases -> bronze
@@ -91,18 +95,21 @@ Full edge-case catalog: [`docs/address_edge_cases.md`](docs/address_edge_cases.m
 
 `geocode.py` runs after cleaning, so it geocodes the *corrected* postal code and
 street rather than whatever the user typed. It adds `latitude`, `longitude`,
-`geo_source`, and `geo_radius_m` to silver, trying three tiers in order:
+`geo_source`, and `geo_radius_m` to silver, trying four tiers in order:
 
 | `geo_source` | meaning | typical precision |
 |---|---|---|
 | `ADDR` | exact civic address (postal code + civic number + street) matched against a real OpenAddresses point | the real point — `geo_radius_m` is 0 unless multiple source units share one entrance |
-| `PC` | exact 6-char postal code centroid (used when `ADDR` doesn't match) | median 56 m, p90 188 m |
+| `ON_ADDR` | Ontario-only: exact civic number + street + **cleaned city** (no postal code) matched against a real ODA point, tried when `ADDR` misses | the real point, same as `ADDR` |
+| `PC` | exact 6-char postal code centroid (used when `ADDR`/`ON_ADDR` don't match) | median 56 m, p90 188 m |
 | `FSA` | FSA centroid (flagged `GEO_FROM_FSA`) | kilometres — a region marker |
 | `""` | no match (flagged `GEO_UNMATCHED`) | — |
 
 `ADDR` only fires once `build_address_point_map` has been run *and* the row's
 cleaned civic number + street name exactly match an OpenAddresses entry — most
-rows still resolve on `PC`. See
+rows still resolve on `PC`. `ON_ADDR` only fires once
+`build_on_address_point_map` has been run, the row is Ontario, and `ADDR`
+already missed. See
 [`docs/address_level_geocoding_design.md`](docs/address_level_geocoding_design.md)
 for the design.
 

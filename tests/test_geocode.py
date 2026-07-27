@@ -13,6 +13,7 @@ PC_POINTS = {"M5V3L9": (43.64263, -79.38510, 0),
 FSA_POINTS = {"M5V": (43.6440, -79.3900, 900),
               "A0A": (47.5000, -52.9000, 61000)}
 ADDRESS_POINTS = {"M5V3L9|123|BRANT ST": (43.64300, -79.38520, 0)}
+ON_ADDRESS_POINTS = {"AJAX|56|RUMBELLOW CRES": (43.88570, -79.01632, 0)}
 
 
 def _frame(*postal_codes, flags=""):
@@ -26,6 +27,15 @@ def _address_frame(rows, flags=""):
         {"postal_code": pc, "civic_number": civic, "street_name": street,
          "quality_flags": flags}
         for pc, civic, street in rows
+    ])
+
+
+def _on_address_frame(rows, flags=""):
+    """rows: list of (postal_code, civic_number, street_name, city) tuples."""
+    return pd.DataFrame([
+        {"postal_code": pc, "civic_number": civic, "street_name": street,
+         "city": city, "quality_flags": flags}
+        for pc, civic, street, city in rows
     ])
 
 
@@ -150,3 +160,48 @@ def test_no_address_map_loaded_falls_back_to_pc():
 def test_missing_civic_number_column_does_not_crash_and_skips_addr_tier():
     r = geocode_addresses(_frame("M5V 3L9"), PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
     assert r["geo_source"] == "PC"
+
+
+# ---------------------------------------------------------------------------
+# ON_ADDR tier — Ontario-only supplement, keyed by city instead of postal
+# code (data/ODA_ON_v1.csv has a postal code on only ~4% of rows). Fires when
+# ADDR misses; never overrides an ADDR hit.
+# ---------------------------------------------------------------------------
+def test_on_addr_hit_when_addr_misses():
+    """No postal code at all -- ADDR can't even form a key -- but city+civic+street matches ODA."""
+    df = _on_address_frame([("", "56", "RUMBELLOW CRES", "Ajax")])
+    r = geocode_addresses(df, on_address_point_map=ON_ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "ON_ADDR"
+    assert (r["latitude"], r["longitude"]) == (43.88570, -79.01632)
+
+
+def test_addr_wins_over_on_addr_when_both_present():
+    df = _on_address_frame([("M5V 3L9", "123", "BRANT ST", "Toronto")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS, ADDRESS_POINTS, ON_ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "ADDR"
+
+
+def test_on_addr_miss_falls_back_to_pc():
+    df = _on_address_frame([("M5V 3L9", "999", "BRANT ST", "Toronto")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS, on_address_point_map=ON_ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "PC"
+
+
+def test_on_addr_tier_does_not_add_a_flag():
+    r = geocode_addresses(
+        _on_address_frame([("", "56", "RUMBELLOW CRES", "Ajax")], flags="UNIT_EXTRACTED"),
+        on_address_point_map=ON_ADDRESS_POINTS,
+    ).iloc[0]
+    assert r["quality_flags"] == "UNIT_EXTRACTED"
+
+
+def test_no_on_address_map_loaded_falls_back_to_pc_or_unmatched():
+    """The pipeline must still run before build_on_address_point_map has been executed."""
+    df = _on_address_frame([("", "56", "RUMBELLOW CRES", "Ajax")])
+    r = geocode_addresses(df).iloc[0]
+    assert r["geo_source"] == ""
+
+
+def test_missing_city_column_does_not_crash_and_skips_on_addr_tier():
+    r = geocode_addresses(_frame("M5V 9Z9"), on_address_point_map=ON_ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == ""

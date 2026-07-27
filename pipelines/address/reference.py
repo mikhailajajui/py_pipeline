@@ -221,6 +221,26 @@ def address_match_key(postal_code, civic_number, street_name) -> str:
     return f"{pc}|{civic}|{street}"
 
 
+def on_address_match_key(city, civic_number, street_name) -> str:
+    """Composite key for the Ontario-supplement (ON_ADDR tier) geocode lookup.
+
+    Same idea as `address_match_key`, but keyed by city instead of postal
+    code -- built for `data/ODA_ON_v1.csv` (the ODA/Ontario address-points
+    dump), whose `postal_code` column is populated on only ~4% of rows (vs
+    ~99.9% for the OpenAddresses dump `address_match_key` is built from), so a
+    full 6-char postal code can't anchor this one. `city` is expected to
+    already be the *cleaned* city (post pc/fsa-map overwrite), since that's
+    what both sides of the join use. Empty when any component is missing --
+    callers must treat that as "no match".
+    """
+    city_k = city_key(city)
+    civic = _KEY_CLEAN_RE.sub("", str(civic_number or "").upper())
+    street = normalize_street_for_match(street_name)
+    if not city_k or not civic or not street:
+        return ""
+    return f"{city_k}|{civic}|{street}"
+
+
 # ---------------------------------------------------------------------------
 # Postal-code helpers
 # ---------------------------------------------------------------------------
@@ -478,3 +498,37 @@ def load_address_point_map(db, table: str, schema: Optional[str]) -> dict:
     except Exception:
         return {}
     return address_point_map_from_df(df)
+
+
+def on_address_point_map_from_df(df: pd.DataFrame) -> dict:
+    """{on_address_match_key -> (lat, lon, radius_m)} from an
+    `on_address_point_map`-shaped DataFrame (city_key, civic_number,
+    street_key) -- the Ontario-only ODA supplement built by
+    `build_on_address_point_map.py`. Composite key, like
+    `address_point_map_from_df`, so it can't reuse `point_map_from_df`'s
+    single-column key_fn."""
+    needed = {"city_key", "civic_number", "street_key", "latitude", "longitude"}
+    if df.empty or not needed.issubset(df.columns):
+        return {}
+    radius = df["radius_m"] if "radius_m" in df.columns else pd.Series(0, index=df.index)
+    out = {}
+    for city, civic, street, lat, lon, r in zip(
+        df["city_key"], df["civic_number"], df["street_key"],
+        df["latitude"], df["longitude"], radius,
+    ):
+        if pd.isna(lat) or pd.isna(lon):
+            continue
+        key = on_address_match_key(city, civic, street)
+        if key:
+            out[key] = (lat, lon, int(r) if pd.notna(r) else 0)
+    return out
+
+
+def load_on_address_point_map(db, table: str, schema: Optional[str]) -> dict:
+    """Load {on_address_match_key -> (lat, lon, radius_m)} (Ontario civic-address
+    supplement from ODA; empty if absent or not yet built)."""
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return on_address_point_map_from_df(df)

@@ -40,10 +40,15 @@ class AddressPipeline(BasePipeline):
         self.address_point_map = ref.load_address_point_map(
             self.db, settings.address_point_map_table, self._schema()
         )
+        self.on_address_point_map = ref.load_on_address_point_map(
+            self.db, settings.on_address_point_map_table, self._schema()
+        )
         if self.pc_point_map or self.fsa_point_map:
             self.log.info("Loaded %d civic-address->point (most precise), "
+                          "%d ON civic-address->point (Ontario supplement), "
                           "%d postal-code->point (primary) and %d FSA->point (fallback) mappings",
-                          len(self.address_point_map), len(self.pc_point_map), len(self.fsa_point_map))
+                          len(self.address_point_map), len(self.on_address_point_map),
+                          len(self.pc_point_map), len(self.fsa_point_map))
         else:
             self.log.warning(
                 "point maps are empty — run: python -m pipelines.address.build_point_map --load"
@@ -64,14 +69,18 @@ class AddressPipeline(BasePipeline):
         clean = geocode_addresses(
             clean, pc_point_map=self.pc_point_map, fsa_point_map=self.fsa_point_map,
             address_point_map=self.address_point_map,
+            on_address_point_map=self.on_address_point_map,
         )
         if not clean.empty:
             located = int(clean["latitude"].notna().sum())
-            self.log.info("Geocoded %d of %d rows (%d exact address, %d exact postal code, %d FSA fallback)",
-                          located, len(clean),
-                          int((clean["geo_source"] == "ADDR").sum()),
-                          int((clean["geo_source"] == "PC").sum()),
-                          int((clean["geo_source"] == "FSA").sum()))
+            self.log.info(
+                "Geocoded %d of %d rows (%d exact address, %d ON exact address, "
+                "%d exact postal code, %d FSA fallback)",
+                located, len(clean),
+                int((clean["geo_source"] == "ADDR").sum()),
+                int((clean["geo_source"] == "ON_ADDR").sum()),
+                int((clean["geo_source"] == "PC").sum()),
+                int((clean["geo_source"] == "FSA").sum()))
         if "is_valid" in clean and not clean.empty:
             invalid = int((~clean["is_valid"]).sum())
             if invalid:

@@ -46,6 +46,7 @@ class Settings:
     pc_point_map_table: str
     fsa_point_map_table: str
     address_point_map_table: str
+    on_address_point_map_table: str
     city_review_file: str
 
     # --- Runtime ---
@@ -102,6 +103,7 @@ def _load() -> Settings:
         pc_point_map_table=_get("PC_POINT_MAP_TABLE", "pc_point_map"),
         fsa_point_map_table=_get("FSA_POINT_MAP_TABLE", "fsa_point_map"),
         address_point_map_table=_get("ADDRESS_POINT_MAP_TABLE", "address_point_map"),
+        on_address_point_map_table=_get("ON_ADDRESS_POINT_MAP_TABLE", "on_address_point_map"),
         city_review_file=_get("CITY_REVIEW_FILE", "data/review/fsa_city_review.csv"),
         batch_size=int(_get("BATCH_SIZE", "5000") or 5000),
         log_level=_get("LOG_LEVEL", "INFO"),
