@@ -271,6 +271,26 @@ def clean_country(value, default: str = "CA") -> str:
     return aliases.get(v, v)
 
 
+def classify_addr2(value, known_cities: set) -> str:
+    """Some source data puts a duplicate province, or the city itself, in
+    `addr2` instead of (or as well as) a unit designator -- classify which
+    one it looks like so the caller doesn't feed it straight into
+    `clean_unit()`. `known_cities` is a set of `ref.city_key()`-normalized
+    city names (built from the golden fsa/pc city maps) used to recognize a
+    real city name; anything else falls through as a unit, same as before.
+
+    Returns "PROVINCE", "CITY", "UNIT", or "" (blank).
+    """
+    v = ref.norm_ws(value)
+    if not v:
+        return ""
+    if clean_province(v) in ref.VALID_PROVINCE_CODES:
+        return "PROVINCE"
+    if ref.city_key(v) in known_cities:
+        return "CITY"
+    return "UNIT"
+
+
 # ---------------------------------------------------------------------------
 # Optional ML hook
 # ---------------------------------------------------------------------------
@@ -283,7 +303,7 @@ def parse_freeform(text: str) -> dict:
 # Row + DataFrame transform
 # ---------------------------------------------------------------------------
 def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
-                   default_country: str) -> pd.Series:
+                   known_cities: set, default_country: str) -> pd.Series:
     flags: list[str] = []
 
     # --- Country ---
@@ -295,10 +315,16 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     parsed = parse_street(row.get("addr1"))
     flags.extend(parsed["flags"])
     street = parsed["street"]
-    unit = parsed["unit"] or clean_unit(row.get("addr2"))
     delivery_type = parsed["delivery_type"]
     civic_number = parsed["civic_number"]
     street_name = parsed["street_name"]
+
+    # addr2 is usually a unit/suite line, but some source data puts a
+    # duplicate province or the city itself there instead -- classify it
+    # before deciding whether it's safe to feed into clean_unit().
+    addr2_raw = ref.norm_ws(row.get("addr2"))
+    addr2_kind = classify_addr2(addr2_raw, known_cities)
+    unit = parsed["unit"] or (clean_unit(row.get("addr2")) if addr2_kind == "UNIT" else "")
 
     # --- Postal code / FSA ---
     pc_info = normalize_pc_field(row, flags)
@@ -308,6 +334,14 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     city_original = ref.norm_ws(row.get("addr3"))
     if ref.is_null_token(city_original):
         city_original = ""
+    if addr2_kind == "CITY":
+        if not city_original:
+            # The real city landed in addr2, not addr3 -- recover it rather
+            # than leave city blank.
+            city_original = addr2_raw
+            flags.append("CITY_FROM_ADDR2")
+        else:
+            flags.append("CITY_DUPLICATED_IN_ADDR2")
     city = city_original
     full_pc_key = pc_info["pc"].replace(" ", "") if pc_info["pc"] else ""
 
@@ -336,6 +370,13 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     # Bronze's raw header has a trailing space ("region ") — a real quirk of
     # the source export, preserved as-is rather than normalized away.
     province_original = clean_province(row.get("region "))
+    if addr2_kind == "PROVINCE":
+        if not province_original:
+            # The province landed in addr2 instead of the region column.
+            province_original = clean_province(addr2_raw)
+            flags.append("PROVINCE_FROM_ADDR2")
+        else:
+            flags.append("PROVINCE_DUPLICATED_IN_ADDR2")
     province = province_original
     fsa_prov = ref.province_from_fsa(fsa)
     if fsa_prov:
@@ -405,6 +446,8 @@ def clean_addresses(df: pd.DataFrame, fsa_city_map: dict | None = None,
     """
     fsa_city_map = fsa_city_map or {}
     pc_city_map = pc_city_map or {}
+    known_cities = {ref.city_key(v) for v in fsa_city_map.values()} | \
+        {ref.city_key(v) for v in pc_city_map.values()}
     cols = ["customer_id", "address_id", "street", "civic_number", "street_name", "unit",
             "delivery_type", "city", "city_original", "region",
             "region_original", "postal_code", "fsa", "country",
@@ -413,7 +456,7 @@ def clean_addresses(df: pd.DataFrame, fsa_city_map: dict | None = None,
         return pd.DataFrame(columns=cols)
 
     out = df.apply(
-        lambda r: _transform_row(r, fsa_city_map, pc_city_map, default_country), axis=1
+        lambda r: _transform_row(r, fsa_city_map, pc_city_map, known_cities, default_country), axis=1
     )
 
     # No address-level dedup: every customer_id survives as its own row.
