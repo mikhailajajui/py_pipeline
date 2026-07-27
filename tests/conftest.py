@@ -2,24 +2,32 @@
 import pandas as pd
 import pytest
 
+from config import settings
 from utils import Database
 
-# A minimal, valid-shaped bronze row. Tests override only the fields they are
-# actually exercising, so the assertion reads as the thing under test.
+# Dedicated scratch database on the same SQL Server instance/login as `.env`
+# points at. Tables are dropped/recreated per test via `if_exists="replace"`,
+# so tests don't leak into each other as long as they use distinct names.
+TEST_CONNECTION_STRING = settings._build_connection_string("pytest_tmp")
+
+# A minimal, valid-shaped bronze row, matching the real raw column names
+# (addr1/addr2/addr3/"region "/pc) rather than the cleaned silver names.
+# Tests override only the fields they are actually exercising, so the
+# assertion reads as the thing under test.
 BRONZE_DEFAULTS = {
     "id": 0,
-    "address_line1": "1 Main St",
-    "address_line2": "",
-    "city": "",
-    "province": "",
-    "postal_code": "",
+    "addr1": "1 Main St",
+    "addr2": "",
+    "addr3": "",
+    "region ": "",
+    "pc": "",
     "country": "Canada",
 }
 
 
 @pytest.fixture
 def make_row():
-    """Factory for a single bronze row: `make_row(id=1, city="Toronto")`."""
+    """Factory for a single bronze row: `make_row(id=1, addr3="Toronto")`."""
     def _make(**overrides):
         return {**BRONZE_DEFAULTS, **overrides}
     return _make
@@ -34,6 +42,6 @@ def make_frame(make_row):
 
 
 @pytest.fixture
-def tmp_db(tmp_path):
-    """A throwaway SQLite database, one file per test."""
-    return Database(url=f"sqlite:///{tmp_path/'test.db'}")
+def tmp_db():
+    """A Database connected to the dedicated `pytest_tmp` SQL Server database."""
+    return Database(TEST_CONNECTION_STRING)

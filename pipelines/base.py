@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 
 import pandas as pd
 
+from config import settings
 from utils import Database, get_logger
 
 
@@ -13,8 +14,15 @@ class BasePipeline(ABC):
 
     name: str = "base"
 
-    def __init__(self, db: Database | None = None) -> None:
+    def __init__(self, db: Database | None = None, bronze_db: Database | None = None) -> None:
+        # Main/silver connection. Bronze gets its own connection since it may
+        # live in a different physical database (see BRONZE_DB_NAME).
         self.db = db or Database()
+        self.bronze_db = bronze_db or (
+            self.db
+            if settings.bronze_connection_string == self.db.connection_string
+            else Database(settings.bronze_connection_string)
+        )
         self.log = get_logger(f"pipeline.{self.name}")
 
     @abstractmethod

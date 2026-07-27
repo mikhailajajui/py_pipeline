@@ -10,7 +10,8 @@ data/reference/*
 !data/bronze/.gitkeep
 !data/silver/.gitkeep
 
-# OpenAddresses source dump (multi-GB) — download separately
+# OpenAddresses source dump (multi-GB) — lives at data/ca/, download separately.
+# Pattern has no leading slash so it also matches data/ca/ (and any other ca/).
 ca/
 
 # Python
@@ -21,3 +22,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 *.egg-info/
+
+# research_pipeline.ipynb output
+output.csv
+.ipynb_checkpoints/

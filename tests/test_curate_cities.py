@@ -1,8 +1,8 @@
 """End-to-end curation: cluster bronze -> choose canonical -> load golden map."""
 import pandas as pd
 
+from config import settings
 from pipelines.address import curate_cities, reference as ref
-from utils import Database
 
 
 def test_build_clusters_and_load_overwrites(tmp_path, tmp_db, monkeypatch):
@@ -14,13 +14,13 @@ def test_build_clusters_and_load_overwrites(tmp_path, tmp_db, monkeypatch):
     # assertion below could not distinguish "picked the most frequent" from
     # "picked the first row".
     bronze = pd.DataFrame([
-        {"id": 1, "city": "Burlington", "postal_code": "L7R 3N2"},
-        {"id": 2, "city": "Burlington", "postal_code": "L7R 1B2"},
-        {"id": 3, "city": "brulington", "postal_code": "L7R 2M4"},
-        {"id": 4, "city": "burlengton", "postal_code": "L7R 2G6"},
-        {"id": 5, "city": "Toronto", "postal_code": "M5V 3L9"},
+        {"id": 1, "addr3": "Burlington", "pc": "L7R 3N2"},
+        {"id": 2, "addr3": "Burlington", "pc": "L7R 1B2"},
+        {"id": 3, "addr3": "brulington", "pc": "L7R 2M4"},
+        {"id": 4, "addr3": "burlengton", "pc": "L7R 2G6"},
+        {"id": 5, "addr3": "Toronto", "pc": "M5V 3L9"},
     ])
-    db.write_table(bronze, "raw_addresses", schema=None, if_exists="replace")
+    db.write_table(bronze, settings.address_bronze_table, schema=settings.bronze_schema, if_exists="replace")
 
     review_csv = tmp_path / "review.csv"
     monkeypatch.setattr(curate_cities, "_review_path", lambda: review_csv)
@@ -45,6 +45,6 @@ def test_build_clusters_and_load_overwrites(tmp_path, tmp_db, monkeypatch):
     n = curate_cities.load(db)
     assert n == 2
 
-    mapping = ref.load_fsa_city_map(db, "fsa_city_map", schema=None)
+    mapping = ref.load_fsa_city_map(db, settings.fsa_city_map_table, schema=settings.silver_schema)
     assert mapping["L7R"] == "Burlington"
     assert mapping["M5V"] == "Toronto"

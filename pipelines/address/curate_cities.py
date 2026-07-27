@@ -47,18 +47,17 @@ def build(db: Database) -> Path:
     # fsa -> Counter of raw (display) spellings, keyed by accent-insensitive key.
     per_fsa: dict[str, Counter] = defaultdict(Counter)
     for _, row in df.iterrows():
-        pc = ref.normalize_pc(row.get("postal_code"))
+        pc = ref.normalize_pc(row.get("pc"))
         fsa = pc["fsa"]
         if not fsa:
             continue
-        city_raw = ref.norm_ws(row.get("city")).title()
+        city_raw = ref.norm_ws(row.get("addr3")).title()
         if not city_raw:
             continue
         per_fsa[fsa][city_raw] += 1
 
     # Already-curated FSAs shouldn't be re-asked (idempotent).
-    existing = ref.load_fsa_city_map(db, settings.fsa_city_map_table,
-                                     settings.silver_schema if _use_schema(db) else None)
+    existing = ref.load_fsa_city_map(db, settings.fsa_city_map_table, settings.silver_schema)
 
     rows = []
     for fsa in sorted(per_fsa):
@@ -97,15 +96,11 @@ def load(db: Database) -> int:
             records.append({"fsa": fsa, "city": city, "updated_at": now})
 
     golden = pd.DataFrame(records, columns=["fsa", "city", "updated_at"])
-    schema = settings.silver_schema if _use_schema(db) else None
+    schema = settings.silver_schema
     db.write_table(golden, settings.fsa_city_map_table, schema=schema, if_exists="replace")
     log.info("Loaded %d FSA->city mappings into %s.%s",
              len(golden), schema or "", settings.fsa_city_map_table)
     return len(golden)
-
-
-def _use_schema(db: Database) -> bool:
-    return not db.url.startswith("sqlite")
 
 
 def main() -> int:

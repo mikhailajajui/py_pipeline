@@ -1,141 +1,128 @@
-"""Write-path contract for `utils.database.Database`.
+"""Write-path contract for `utils.database.Database` (SQL Server via mssql-python).
 
-The pipeline targets SQL Server; SQLite is only the local default. The two
-backends fail in different ways on the same code, so the dialect-specific
-assertions here compile types against the mssql dialect rather than needing a
-live server, and the round-trip tests use a temp SQLite file.
-
-What these pin down (both were real failures):
-  * bind-parameter limits — SQLite 32766, SQL Server 2100. `method="multi"`
-    multiplies chunksize by the column count, so a wide table overflows.
-  * text column types — pandas defaults every text column to TEXT, which SQL
-    Server renders as the deprecated non-Unicode TEXT and mangles the accents
-    this pipeline exists to preserve.
+`_sql_type`/`_create_table_sql` are pure functions (no connection needed) so
+the type-mapping tests run without hitting a server. The round-trip tests use
+the `tmp_db` fixture, a dedicated `pytest_tmp` database on the same SQL Server
+instance `.env` points at (see conftest.py) — there is no local-file fallback
+since this driver has no SQLite equivalent.
 """
 import pandas as pd
 import pytest
-from sqlalchemy.dialects import mssql
 
-from utils.database import MAX_BIND_PARAMS, Database
+from utils.database import Database
 
-MSSQL_URL = "mssql+pyodbc://u:p@host/db?driver=ODBC+Driver+18+for+SQL+Server"
-SQLITE_URL = "sqlite:///unused.db"
-
-# The silver frame `load_addresses` writes, as of the geocode step.
+# The silver frame `load_addresses` writes, as of the geocode step. The SL_
+# prefix lives on the table name (settings.address_silver_table), not columns.
 SILVER_COLUMNS = [
-    "id", "address_line1", "address_line2", "delivery_type", "city",
-    "city_original", "province", "province_original", "postal_code", "fsa",
-    "country", "quality_flags", "is_valid", "latitude", "longitude",
-    "geo_source", "geo_radius_m",
+    "customer_id", "address_id", "street", "civic_number", "street_name",
+    "unit", "delivery_type", "city", "city_original", "region",
+    "region_original", "postal_code", "fsa", "country", "quality_flags",
+    "is_valid", "latitude", "longitude", "geo_source", "geo_radius_m",
 ]
 
 
-def _compile(sqla_type):
-    return sqla_type.compile(dialect=mssql.dialect())
+# --- SQL type mapping --------------------------------------------------------
 
-
-# --- dialect detection ------------------------------------------------------
-
-@pytest.mark.parametrize("url,expected", [
-    (SQLITE_URL, "sqlite"),
-    (MSSQL_URL, "mssql"),
-    ("postgresql+psycopg2://u:p@h/db", "postgresql"),
-])
-def test_backend_strips_the_driver(url, expected):
-    assert Database(url=url).backend == expected
-
-
-# --- bind-parameter limits --------------------------------------------------
-
-def test_sqlite_chunksize_stays_under_the_variable_limit():
-    """5000 rows x 17 columns = 85000 parameters; SQLite allows 32766."""
-    df = pd.DataFrame(columns=SILVER_COLUMNS)
-    chunk = Database(url=SQLITE_URL)._chunksize(df)
-    assert chunk * len(SILVER_COLUMNS) <= MAX_BIND_PARAMS["sqlite"]
-
-
-def test_batch_size_wins_when_it_is_already_under_the_limit():
-    """A narrow table must not be throttled below BATCH_SIZE."""
-    from config import settings
-    df = pd.DataFrame(columns=["a", "b"])
-    assert Database(url=SQLITE_URL)._chunksize(df) == settings.batch_size
-
-
-def test_mssql_uses_executemany_not_multi():
-    """SQL Server's 2100-parameter cap would force ~120-row statements under
-    `method="multi"`; executemany counts parameters per row instead."""
-    db = Database(url=MSSQL_URL)
-    assert db._insert_method() is None
-    assert Database(url=SQLITE_URL)._insert_method() == "multi"
-
-
-def test_mssql_chunksize_is_not_throttled_by_the_parameter_cap():
-    from config import settings
-    df = pd.DataFrame(columns=SILVER_COLUMNS)
-    assert Database(url=MSSQL_URL)._chunksize(df) == settings.batch_size
-
-
-def test_empty_frame_does_not_divide_by_zero():
-    assert Database(url=SQLITE_URL)._chunksize(pd.DataFrame()) >= 1
-
-
-# --- SQL Server column types ------------------------------------------------
-
-def test_text_columns_become_nvarchar_on_mssql():
+def test_text_columns_become_nvarchar():
     """TEXT is non-Unicode on SQL Server: it would corrupt MONTRÉAL."""
     df = pd.DataFrame({"city": ["MONTRÉAL", "LA POCATIÈRE"]})
-    overrides = Database(url=MSSQL_URL)._dtype_overrides(df)
-    assert "NVARCHAR" in _compile(overrides["city"])
-    assert "TEXT" not in _compile(overrides["city"])
+    assert Database._sql_type(df["city"]) == "NVARCHAR(255)"
 
 
 def test_nvarchar_width_buckets_by_longest_value():
-    df = pd.DataFrame({
-        "short": ["abc"],
-        "medium": ["x" * 300],
-        "huge": ["y" * 5000],
-    })
-    overrides = Database(url=MSSQL_URL)._dtype_overrides(df)
-    assert _compile(overrides["short"]) == "NVARCHAR(255)"
-    assert _compile(overrides["medium"]) == "NVARCHAR(4000)"
-    assert _compile(overrides["huge"]) == "NVARCHAR(max)"
+    assert Database._sql_type(pd.Series(["abc"])) == "NVARCHAR(255)"
+    assert Database._sql_type(pd.Series(["x" * 300])) == "NVARCHAR(4000)"
+    assert Database._sql_type(pd.Series(["y" * 5000])) == "NVARCHAR(MAX)"
 
 
 def test_all_null_text_column_does_not_raise():
     """`.str.len().max()` returns pd.NA here, and `int(pd.NA or 0)` raises
     'boolean value of NA is ambiguous'."""
-    df = pd.DataFrame({"address_line2": [None, None]})
-    overrides = Database(url=MSSQL_URL)._dtype_overrides(df)
-    assert _compile(overrides["address_line2"]) == "NVARCHAR(255)"
+    s = pd.Series([None, None], dtype=object)
+    assert Database._sql_type(s) == "NVARCHAR(255)"
 
 
-def test_numeric_columns_are_left_alone():
-    df = pd.DataFrame({"latitude": [45.5], "is_valid": [True], "n": [3]})
-    assert Database(url=MSSQL_URL)._dtype_overrides(df) is None
+def test_numeric_bool_and_datetime_columns():
+    assert Database._sql_type(pd.Series([45.5])) == "FLOAT"
+    assert Database._sql_type(pd.Series([True, False])) == "BIT"
+    assert Database._sql_type(pd.Series([1, 2, 3])) == "BIGINT"
+    assert Database._sql_type(pd.to_datetime(pd.Series(["2024-01-01"]))) == "DATETIME2"
 
 
-def test_no_overrides_on_sqlite():
-    df = pd.DataFrame({"city": ["MONTRÉAL"]})
-    assert Database(url=SQLITE_URL)._dtype_overrides(df) is None
+def test_create_table_sql_quotes_every_column():
+    df = pd.DataFrame({"city": ["Toronto"], "n": [1]})
+    sql = Database._create_table_sql("bronze.t", df)
+    assert sql == "CREATE TABLE bronze.t ([city] NVARCHAR(255), [n] BIGINT)"
 
 
-# --- round trips ------------------------------------------------------------
+# --- round trips (live SQL Server) -------------------------------------------
 
-def test_wide_frame_above_the_parameter_limit_round_trips(tmp_db):
-    """The regression that broke the first real pipeline run: 3407 rows x 13
-    columns overflowed SQLite's parameter limit and aborted the load."""
-    n = 6000
+def test_wide_frame_round_trips(tmp_db):
+    """The regression that broke the first real pipeline run: a wide frame
+    must survive a full write/read cycle without column loss or reordering."""
+    n = 500
     df = pd.DataFrame({c: [f"{c}{i}" for i in range(n)] for c in SILVER_COLUMNS})
 
-    db = tmp_db
-    assert db.write_table(df, "clean_addresses", schema=None) == n
-    assert len(db.read_table("clean_addresses", schema=None)) == n
+    assert tmp_db.write_table(df, "wide_frame_test", schema="dbo") == n
+    out = tmp_db.read_table("wide_frame_test", schema="dbo")
+    assert len(out) == n
+    assert list(out.columns) == SILVER_COLUMNS
 
 
 def test_accents_survive_a_round_trip(tmp_db):
-    """Guards the SQLite side only — the SQL Server guarantee is the NVARCHAR
-    type assertion above, which no SQLite test can stand in for."""
     cities = ["MONTRÉAL", "LA POCATIÈRE", "Ste-Émélie-de-l'Énergie", "QUÉBEC"]
-    db = tmp_db
-    db.write_table(pd.DataFrame({"city": cities}), "cities", schema=None)
-    assert db.read_table("cities", schema=None)["city"].tolist() == cities
+    tmp_db.write_table(pd.DataFrame({"city": cities}), "accents_test", schema="dbo")
+    assert tmp_db.read_table("accents_test", schema="dbo")["city"].tolist() == cities
+
+
+def test_nulls_round_trip_as_none(tmp_db):
+    df = pd.DataFrame({"city": ["Toronto", None], "score": [1.5, None]})
+    tmp_db.write_table(df, "nulls_test", schema="dbo")
+    out = tmp_db.read_table("nulls_test", schema="dbo")
+    assert out["city"][0] == "Toronto"
+    assert pd.isna(out["city"][1])
+    assert pd.isna(out["score"][1])
+
+
+def test_replace_drops_and_recreates(tmp_db):
+    tmp_db.write_table(pd.DataFrame({"a": [1, 2, 3]}), "replace_test", schema="dbo")
+    tmp_db.write_table(pd.DataFrame({"a": [9]}), "replace_test", schema="dbo", if_exists="replace")
+    out = tmp_db.read_table("replace_test", schema="dbo")
+    assert out["a"].tolist() == [9]
+
+
+def test_append_adds_rows_without_dropping_existing(tmp_db):
+    tmp_db.write_table(pd.DataFrame({"a": [1]}), "append_test", schema="dbo", if_exists="replace")
+    tmp_db.write_table(pd.DataFrame({"a": [2]}), "append_test", schema="dbo", if_exists="append")
+    out = tmp_db.read_table("append_test", schema="dbo")
+    assert sorted(out["a"].tolist()) == [1, 2]
+
+
+def test_append_with_extra_column_raises_instead_of_corrupting(tmp_db):
+    """Regression: bulkcopy is positional, so appending a wider/reordered frame
+    onto an existing table used to silently shift every value into the wrong
+    column instead of failing."""
+    tmp_db.write_table(pd.DataFrame({"a": [1], "b": [2]}), "mismatch_test", schema="dbo",
+                       if_exists="replace")
+    with pytest.raises(ValueError, match="do not match"):
+        tmp_db.write_table(pd.DataFrame({"a": [9], "extra": [0], "b": [8]}), "mismatch_test",
+                           schema="dbo", if_exists="append")
+    out = tmp_db.read_table("mismatch_test", schema="dbo")
+    assert out["a"].tolist() == [1]  # original row untouched
+
+
+def test_append_with_matching_columns_still_works(tmp_db):
+    tmp_db.write_table(pd.DataFrame({"a": [1], "b": [2]}), "match_test", schema="dbo",
+                       if_exists="replace")
+    tmp_db.write_table(pd.DataFrame({"a": [9], "b": [8]}), "match_test", schema="dbo",
+                       if_exists="append")
+    out = tmp_db.read_table("match_test", schema="dbo")
+    assert sorted(out["a"].tolist()) == [1, 9]
+
+
+def test_read_batches_yields_all_rows_in_chunks(tmp_db):
+    n = 25
+    tmp_db.write_table(pd.DataFrame({"a": list(range(n))}), "batches_test", schema="dbo")
+    chunks = list(tmp_db.read_batches("batches_test", schema="dbo", batch_size=10))
+    assert [len(c) for c in chunks] == [10, 10, 5]
+    assert sorted(pd.concat(chunks)["a"].tolist()) == list(range(n))

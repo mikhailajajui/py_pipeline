@@ -1,67 +1,73 @@
-"""Row identity through `clean_addresses`: what the dedup step keeps and drops.
+"""Row identity through `clean_addresses`: customer_id vs address_id.
 
-`transform.clean_addresses` ends with a `drop_duplicates` on the standardized
-address columns, and `id` is NOT part of that key. Two records that resolve to
-the same address therefore collapse into one and an `id` disappears from silver
-without a flag or a log line.
+`transform.clean_addresses` keeps one row per bronze row (per customer_id) --
+it never drops a customer record. `address_id` is a stable hash of the
+standardized address, shared by every customer whose cleaned address matches
+(e.g. a law firm's registered office used by many corporations), so grouping
+by `address_id` in Power BI (or elsewhere) recovers the address dimension
+without losing which customers live there.
 
-These tests pin the current behaviour rather than endorse it. On the Corporations
-Canada corpus it silently drops 91 of 3407 sample rows (2.7%) and 255,239 of
-1,553,857 full-corpus rows, because registered offices legitimately repeat — one
-law firm's address is shared by thousands of corporations. If silver is meant to
-be an address dimension that is correct, and the id->address mapping belongs in a
-bridge table; if silver is meant to be per-record, this is data loss. Either way
-the choice should fail a test when it changes.
+This used to be the other way around: an early version deduped on the
+standardized address key without `customer_id` in it, so a second corporation
+at a shared address silently disappeared -- 91 of 3,407 sample rows, 255,239
+of 1,553,857 full-corpus rows, purely because registered offices legitimately
+repeat. These tests pin the fixed behaviour.
 """
 from pipelines.address.transform import clean_addresses
 
 FSA_MAP = {"M5V": "Toronto"}
 
-# One shared registered office, the case that actually collapses.
-AT_BREMNER = {"address_line1": "290 Bremner Blvd", "city": "Toronto",
-              "province": "ON", "postal_code": "M5V 3L9"}
+# One shared registered office, the case that used to collapse.
+AT_BREMNER = {"addr1": "290 Bremner Blvd", "addr3": "Toronto",
+              "region ": "ON", "pc": "M5V 3L9"}
 
 
-def test_same_address_different_ids_collapses_to_one_row(make_frame):
-    """Two corporations at one registered office -> one silver row."""
+def test_same_address_different_ids_are_both_kept(make_frame):
+    """Two corporations at one registered office -> two silver rows."""
     df = make_frame({**AT_BREMNER, "id": 1}, {**AT_BREMNER, "id": 2})
-    assert len(clean_addresses(df, fsa_city_map=FSA_MAP)) == 1
+    out = clean_addresses(df, fsa_city_map=FSA_MAP)
+    assert len(out) == 2
+    assert sorted(out["customer_id"]) == [1, 2]
 
 
-def test_the_first_id_is_the_one_that_survives(make_frame):
-    """Which id wins is arbitrary but must be deterministic — downstream joins
-    on silver.id would otherwise shuffle between runs."""
+def test_same_address_different_ids_share_one_address_id(make_frame):
+    """The shared key customers at one location join on."""
     df = make_frame({**AT_BREMNER, "id": 1}, {**AT_BREMNER, "id": 2})
-    assert clean_addresses(df, fsa_city_map=FSA_MAP).iloc[0]["id"] == 1
+    out = clean_addresses(df, fsa_city_map=FSA_MAP)
+    assert out.iloc[0]["address_id"] == out.iloc[1]["address_id"]
+    assert out["address_id"].iloc[0]  # non-empty
 
 
-def test_dedup_happens_after_standardization_not_before(make_frame):
+def test_address_id_matches_after_standardization_not_before(make_frame):
     """The two rows differ only in spelling and spacing, so they are distinct in
-    bronze and identical once cleaned. Dedup must see the cleaned form."""
+    bronze and identical once cleaned. address_id must see the cleaned form."""
     df = make_frame(
-        {**AT_BREMNER, "id": 1, "address_line1": "290  bremner   blvd", "city": "toronto"},
-        {**AT_BREMNER, "id": 2, "address_line1": "290 BREMNER BLVD", "city": "TORONTO"},
-    )
-    assert len(clean_addresses(df, fsa_city_map=FSA_MAP)) == 1
-
-
-def test_different_units_at_one_street_address_are_kept_apart(make_frame):
-    """Unit is extracted out of address_line1, so suite 200 and suite 300 must
-    not collapse into a single row."""
-    df = make_frame(
-        {**AT_BREMNER, "id": 1, "address_line1": "Suite 200 - 290 Bremner Blvd"},
-        {**AT_BREMNER, "id": 2, "address_line1": "Suite 300 - 290 Bremner Blvd"},
+        {**AT_BREMNER, "id": 1, "addr1": "290  bremner   blvd", "addr3": "toronto"},
+        {**AT_BREMNER, "id": 2, "addr1": "290 BREMNER BLVD", "addr3": "TORONTO"},
     )
     out = clean_addresses(df, fsa_city_map=FSA_MAP)
-    assert len(out) == 2, "unit is part of address identity and must not be deduped away"
+    assert out.iloc[0]["address_id"] == out.iloc[1]["address_id"]
 
 
-def test_distinct_addresses_are_all_preserved(make_frame):
+def test_different_units_at_one_street_address_get_different_address_ids(make_frame):
+    """Unit is extracted out of addr1, so suite 200 and suite 300 must not
+    share an address_id even though the street is identical."""
     df = make_frame(
-        {**AT_BREMNER, "id": 1, "address_line1": "290 Bremner Blvd"},
-        {**AT_BREMNER, "id": 2, "address_line1": "301 Front St W"},
-        {**AT_BREMNER, "id": 3, "address_line1": "1 Blue Jays Way"},
+        {**AT_BREMNER, "id": 1, "addr1": "Suite 200 - 290 Bremner Blvd"},
+        {**AT_BREMNER, "id": 2, "addr1": "Suite 300 - 290 Bremner Blvd"},
+    )
+    out = clean_addresses(df, fsa_city_map=FSA_MAP)
+    assert len(out) == 2
+    assert out.iloc[0]["address_id"] != out.iloc[1]["address_id"]
+
+
+def test_distinct_addresses_are_all_preserved_with_distinct_address_ids(make_frame):
+    df = make_frame(
+        {**AT_BREMNER, "id": 1, "addr1": "290 Bremner Blvd"},
+        {**AT_BREMNER, "id": 2, "addr1": "301 Front St W"},
+        {**AT_BREMNER, "id": 3, "addr1": "1 Blue Jays Way"},
     )
     out = clean_addresses(df, fsa_city_map=FSA_MAP)
     assert len(out) == 3
-    assert sorted(out["id"]) == [1, 2, 3]
+    assert sorted(out["customer_id"]) == [1, 2, 3]
+    assert out["address_id"].nunique() == 3

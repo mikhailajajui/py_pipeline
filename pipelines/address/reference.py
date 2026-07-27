@@ -129,6 +129,8 @@ DELIVERY_KEYWORDS = {
 
 _WS_RE = re.compile(r"\s+")
 _PUNK_RE = re.compile(r"[.,]+")
+_CIVIC_RE = re.compile(r"^(\d+[A-Z]?)\s+(.*)$")
+_KEY_CLEAN_RE = re.compile(r"[^A-Z0-9]")
 
 
 # ---------------------------------------------------------------------------
@@ -164,6 +166,59 @@ def city_key(value) -> str:
     v = _PUNK_RE.sub("", v)
     v = v.replace("-", " ")
     return _WS_RE.sub(" ", v).strip()
+
+
+# ---------------------------------------------------------------------------
+# Street-name matching (shared by transform.parse_street and
+# build_address_point_map, so the offline build and the runtime lookup
+# canonicalize suffixes/directionals identically -- otherwise an ADDR-tier
+# geocode match would silently never fire).
+# ---------------------------------------------------------------------------
+def normalize_street_for_match(value) -> str:
+    """Canonicalize a street name: directionals + suffixes -> abbreviation.
+
+    Idempotent (already-canonical input maps to itself), so it is safe to
+    call on both a raw OpenAddresses street field and an already-normalized
+    one.
+    """
+    v = norm_ws(value)
+    if not v:
+        return ""
+    v = v.replace(".", " ")
+    v = _WS_RE.sub(" ", v).strip()
+    if not v:
+        return ""
+    tokens = v.split(" ")
+    tokens = [DIRECTIONALS.get(t, t) if t in DIRECTIONALS else t for t in tokens]
+    tokens = [STREET_SUFFIXES.get(t, t) for t in tokens]
+    return " ".join(tokens).strip()
+
+
+def split_civic_number(street: str) -> tuple[str, str]:
+    """Split a normalized 'street' string into (civic_number, street_name).
+
+    `street` is the already-cleaned combined form `parse_street` produces
+    (e.g. '123 N BRANT ST'). Returns ('', street) when there is no leading
+    civic number (e.g. a PO Box line).
+    """
+    m = _CIVIC_RE.match(street or "")
+    if not m:
+        return "", street or ""
+    return m.group(1), m.group(2)
+
+
+def address_match_key(postal_code, civic_number, street_name) -> str:
+    """Composite key for the address-level (ADDR tier) geocode lookup.
+
+    Empty when any component is missing -- callers must treat that as "no
+    match", not look it up (an empty key would collide across unrelated rows).
+    """
+    pc = pc_key(postal_code)
+    civic = _KEY_CLEAN_RE.sub("", str(civic_number or "").upper())
+    street = normalize_street_for_match(street_name)
+    if len(pc) != 6 or not civic or not street:
+        return ""
+    return f"{pc}|{civic}|{street}"
 
 
 # ---------------------------------------------------------------------------
@@ -298,15 +353,30 @@ def pc_hash(postcode) -> str:
     return hashlib.sha1(pc_key(postcode).encode("utf-8")).hexdigest()[:16]
 
 
+def address_id(street: str, unit: str, city: str, region: str, postal_code: str) -> str:
+    """Deterministic 16-hex-char id for a standardized address.
+
+    Two customer rows produce the same id iff they collapse to the same
+    standardized (street, unit, city, region, postal_code) -- this is the
+    shared key customers at one real-world location (e.g. a law firm's
+    registered office used by many corporations) join on. Computed from
+    already-cleaned fields, so no further normalization here beyond a
+    defensive upper/strip (mirrors `pc_hash`'s style).
+    """
+    key = "|".join(str(part or "").strip().upper()
+                   for part in (street, unit, city, region, postal_code))
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
 # ---------------------------------------------------------------------------
-# Golden reference table loader
+# Golden reference tables: pure DataFrame -> dict converters, plus thin
+# DB-reading wrappers around them. Kept separate so a DB-free caller (e.g. a
+# research notebook that builds these DataFrames straight from OpenAddresses,
+# with no database at all) uses the exact same conversion logic as the live
+# pipeline instead of a second, drifting copy of it.
 # ---------------------------------------------------------------------------
-def load_fsa_city_map(db, table: str, schema: Optional[str]) -> dict:
-    """Load {fsa -> canonical_city} from the golden table. Empty if absent."""
-    try:
-        df = db.read_table(table, schema=schema)
-    except Exception:
-        return {}
+def fsa_city_map_from_df(df: pd.DataFrame) -> dict:
+    """{fsa -> canonical_city} from a `fsa_city_map`-shaped DataFrame."""
     if df.empty or "fsa" not in df.columns or "city" not in df.columns:
         return {}
     return {
@@ -316,12 +386,8 @@ def load_fsa_city_map(db, table: str, schema: Optional[str]) -> dict:
     }
 
 
-def load_pc_city_map(db, table: str, schema: Optional[str]) -> dict:
-    """Load {full-6-char-postal-code -> city} (primary lookup). Empty if absent."""
-    try:
-        df = db.read_table(table, schema=schema)
-    except Exception:
-        return {}
+def pc_city_map_from_df(df: pd.DataFrame) -> dict:
+    """{full-6-char-postal-code -> city} from a `pc_city_map`-shaped DataFrame."""
     if df.empty or "postal_code" not in df.columns or "city" not in df.columns:
         return {}
     return {
@@ -331,17 +397,12 @@ def load_pc_city_map(db, table: str, schema: Optional[str]) -> dict:
     }
 
 
-def _load_point_map(db, table: str, schema: Optional[str], key_col: str,
-                    key_fn) -> dict:
-    """Load {key -> (latitude, longitude, radius_m)} from a point table.
+def point_map_from_df(df: pd.DataFrame, key_col: str, key_fn) -> dict:
+    """{key -> (latitude, longitude, radius_m)} from a point-map-shaped DataFrame.
 
     Built with zip() rather than iterrows(): these tables run to ~900k rows and
     iterrows() costs a minute of pipeline start-up on its own.
     """
-    try:
-        df = db.read_table(table, schema=schema)
-    except Exception:
-        return {}
     needed = {key_col, "latitude", "longitude"}
     if df.empty or not needed.issubset(df.columns):
         return {}
@@ -353,11 +414,67 @@ def _load_point_map(db, table: str, schema: Optional[str], key_col: str,
     }
 
 
+def address_point_map_from_df(df: pd.DataFrame) -> dict:
+    """{address_match_key -> (lat, lon, radius_m)} from an `address_point_map`-shaped
+    DataFrame. Composite key (postal_code, civic_number, street_key), so it can't
+    reuse `point_map_from_df`'s single-column key_fn."""
+    needed = {"postal_code", "civic_number", "street_key", "latitude", "longitude"}
+    if df.empty or not needed.issubset(df.columns):
+        return {}
+    radius = df["radius_m"] if "radius_m" in df.columns else pd.Series(0, index=df.index)
+    out = {}
+    for pc, civic, street, lat, lon, r in zip(
+        df["postal_code"], df["civic_number"], df["street_key"],
+        df["latitude"], df["longitude"], radius,
+    ):
+        if pd.isna(lat) or pd.isna(lon):
+            continue
+        key = address_match_key(pc, civic, street)
+        if key:
+            out[key] = (lat, lon, int(r) if pd.notna(r) else 0)
+    return out
+
+
+def load_fsa_city_map(db, table: str, schema: Optional[str]) -> dict:
+    """Load {fsa -> canonical_city} from the golden table. Empty if absent."""
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return fsa_city_map_from_df(df)
+
+
+def load_pc_city_map(db, table: str, schema: Optional[str]) -> dict:
+    """Load {full-6-char-postal-code -> city} (primary lookup). Empty if absent."""
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return pc_city_map_from_df(df)
+
+
 def load_pc_point_map(db, table: str, schema: Optional[str]) -> dict:
     """Load {full-6-char-postal-code -> (lat, lon, radius_m)} (primary geocode)."""
-    return _load_point_map(db, table, schema, "postal_code", pc_key)
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return point_map_from_df(df, "postal_code", pc_key)
 
 
 def load_fsa_point_map(db, table: str, schema: Optional[str]) -> dict:
     """Load {fsa -> (lat, lon, radius_m)} (fallback geocode)."""
-    return _load_point_map(db, table, schema, "fsa", lambda k: str(k).strip().upper())
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return point_map_from_df(df, "fsa", lambda k: str(k).strip().upper())
+
+
+def load_address_point_map(db, table: str, schema: Optional[str]) -> dict:
+    """Load {address_match_key -> (lat, lon, radius_m)} (most precise geocode)."""
+    try:
+        df = db.read_table(table, schema=schema)
+    except Exception:
+        return {}
+    return address_point_map_from_df(df)

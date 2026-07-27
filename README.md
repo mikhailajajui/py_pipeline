@@ -26,14 +26,14 @@ silver_layer/
 │       ├── pipeline.py       # wires the stages together
 │       ├── reference.py      # Canadian address data + pure string logic
 │       ├── build_fsa_map.py  # OpenAddresses → city reference tables
-│       ├── build_point_map.py# OpenAddresses → geocode reference tables
+│       ├── build_point_map.py# OpenAddresses → PC/FSA geocode reference tables
+│       ├── build_address_point_map.py # OpenAddresses → civic-address geocode table
 │       └── curate_cities.py  # human-in-the-loop FSA→city overrides
-├── ca/                       # OpenAddresses Canada dumps (large, not in git)
 ├── data/
+│   ├── ca/                   # OpenAddresses Canada dumps (large, not in git)
 │   ├── bronze/               # raw input samples
 │   ├── reference/            # generated lookup CSVs
-│   ├── review/               # human curation worksheets
-│   └── warehouse.db          # default local SQLite warehouse
+│   └── review/               # human curation worksheets
 ├── tests/                    # unit tests (conftest.py holds shared fixtures)
 ├── seed_bronze.py            # load hand-written edge-case rows for a demo
 └── main.py                   # CLI: run a pipeline by name
@@ -44,36 +44,38 @@ silver_layer/
 ```bash
 cd silver_layer
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt        # uncomment your DB driver in the file
+pip install -r requirements.txt
 cp .env.example .env                    # then edit values
 ```
 
-Out of the box `.env` uses a local **SQLite** file (`data/warehouse.db`), so it
-runs with zero external services. Point `DB_*` at Postgres/SQL Server/MySQL to use
-a real warehouse — see [SQL Server notes](#sql-server-notes).
+Targets **SQL Server only**, via Microsoft's [`mssql-python`](https://pypi.org/project/mssql-python/)
+driver — see [SQL Server notes](#sql-server-notes). Point `DB_*` at your instance;
+`DB_USER` blank means Windows/trusted auth.
 
 ## Run the address pipeline (Canada)
 
 City source of truth is the **full 6-char postal code**; the **FSA** (first 3
 chars) is a fallback for urban codes not present in the data. Rural FSAs (2nd char
-`0`) span many towns, so they get no FSA fallback. All four reference tables are
+`0`) span many towns, so they get no FSA fallback. All five reference tables are
 built from the OpenAddresses countrywide dump
-(`ca/countrywide-addresses-country.geojson`, 17.3M addresses):
+(`data/ca/countrywide-addresses-country.geojson`, 17.3M addresses):
 
 | table | rows | purpose |
 |---|---|---|
 | `pc_city_map` | 856,834 | full postal code → city. Primary. |
 | `fsa_city_map` | 1,672 | FSA → dominant city. Fallback. |
-| `pc_point_map` | 842,983 | full postal code → centroid + precision radius. Primary. |
-| `fsa_point_map` | 1,669 | FSA → centroid + precision radius. Fallback. |
+| `address_point_map` | — | full civic address (postal code + civic number + street) → the real OpenAddresses point. Most precise. |
+| `pc_point_map` | 842,983 | full postal code → centroid + precision radius. Primary geocode fallback. |
+| `fsa_point_map` | 1,669 | FSA → centroid + precision radius. Geocode fallback of last resort. |
 
 City resolution order: exact postal code (`CITY_FROM_PC`) → urban FSA
 (`CITY_FROM_FSA`) → rural miss (`RURAL_PC_UNRESOLVED`, flagged invalid).
 
 ```bash
 # 1. Build the golden reference tables from OpenAddresses (one-time, ~2 min each)
-python -m pipelines.address.build_fsa_map --load      # city maps
-python -m pipelines.address.build_point_map --load    # geocode maps
+python -m pipelines.address.build_fsa_map --load             # city maps
+python -m pipelines.address.build_point_map --load           # PC/FSA centroid geocode maps
+python -m pipelines.address.build_address_point_map --load   # civic-address geocode map
 
 # 2. Run the pipeline
 python seed_bronze.py         # hand-written edge cases -> bronze
@@ -87,15 +89,22 @@ Full edge-case catalog: [`docs/address_edge_cases.md`](docs/address_edge_cases.m
 
 ## Geocoding
 
-`geocode.py` runs after cleaning, so it geocodes the *corrected* postal code
-rather than whatever the user typed. It adds `latitude`, `longitude`,
-`geo_source`, and `geo_radius_m` to silver.
+`geocode.py` runs after cleaning, so it geocodes the *corrected* postal code and
+street rather than whatever the user typed. It adds `latitude`, `longitude`,
+`geo_source`, and `geo_radius_m` to silver, trying three tiers in order:
 
 | `geo_source` | meaning | typical precision |
 |---|---|---|
-| `PC` | exact 6-char postal code centroid | median 56 m, p90 188 m |
+| `ADDR` | exact civic address (postal code + civic number + street) matched against a real OpenAddresses point | the real point — `geo_radius_m` is 0 unless multiple source units share one entrance |
+| `PC` | exact 6-char postal code centroid (used when `ADDR` doesn't match) | median 56 m, p90 188 m |
 | `FSA` | FSA centroid (flagged `GEO_FROM_FSA`) | kilometres — a region marker |
 | `""` | no match (flagged `GEO_UNMATCHED`) | — |
+
+`ADDR` only fires once `build_address_point_map` has been run *and* the row's
+cleaned civic number + street name exactly match an OpenAddresses entry — most
+rows still resolve on `PC`. See
+[`docs/address_level_geocoding_design.md`](docs/address_level_geocoding_design.md)
+for the design.
 
 **`geo_radius_m` is not decoration.** It reports how far the farthest contributing
 address point sat from the published centroid. 1.6% of postal codes in the map
@@ -143,36 +152,49 @@ pytest --cov              # coverage config lives in pyproject.toml
 ```
 
 `tests/conftest.py` provides `make_row` / `make_frame` (bronze row factories) and
-`tmp_db` (a throwaway SQLite database per test).
+`tmp_db` (a `Database` pointed at a dedicated `pytest_tmp` database on the same
+SQL Server instance `.env` targets — there's no local-file/SQLite fallback).
 
 ## SQL Server notes
 
-SQLite is the local default; SQL Server is the intended target. `utils/database.py`
-adapts the write path per dialect, but three things are on you:
+The driver is [`mssql-python`](https://pypi.org/project/mssql-python/), Microsoft's
+DB-API 2.0 driver (built on DDBC, not the ODBC Driver Manager). It has **no
+SQLAlchemy dialect** — pandas' `to_sql`/`read_sql` only accept a SQLAlchemy
+connectable or a `sqlite3` connection, and error against a raw `mssql-python`
+connection (it falls back to SQLite-style introspection: `Invalid object name
+'sqlite_master'`). So `utils/database.py` doesn't use pandas' SQL I/O at all —
+it hand-rolls:
 
-- **Install the driver.** Uncomment `pyodbc>=5.0` in `requirements.txt`, set
-  `DB_DIALECT=mssql+pyodbc` and
-  `DB_EXTRA_ARGS=driver=ODBC+Driver+18+for+SQL+Server`.
-- **Create the schemas first.** `to_sql` will not issue `CREATE SCHEMA`; `bronze`
+- **Reads** via `cursor.execute(sql)` + `cursor.arrow().to_pandas()` (needs
+  `pyarrow`, also in `requirements.txt`), and `cursor.arrow_batch(n)` for
+  `read_batches`.
+- **Writes** via a hand-built `CREATE TABLE` (see `_sql_type`/`_create_table_sql`)
+  followed by `cursor.bulkcopy()` — a real bulk-load API, not batched
+  `executemany`, so there's no bind-parameter cap to chunk around.
+
+Three things are still on you:
+
+- **Create the schemas first.** Nothing here issues `CREATE SCHEMA`; `bronze`
   and `silver` must already exist or every write fails.
 - **`if_exists="replace"` drops and recreates the table**, losing indexes,
   constraints, and grants each run. Fine for a demo, not for a real warehouse —
   truncate-and-insert or a staging table plus `MERGE` is the normal pattern.
+- **Windows auth vs SQL auth.** Leave `DB_USER` blank for `Trusted_Connection=yes`;
+  set both `DB_USER`/`DB_PASSWORD` for SQL auth instead. `DB_EXTRA_ARGS` is
+  appended to the connection string as-is (semicolon-separated keywords, e.g.
+  `TrustServerCertificate=yes` for a self-signed local dev cert).
 
 Handled for you, and pinned by `tests/test_database.py`:
 
-- **Text columns are forced to `NVARCHAR`.** pandas defaults them to `TEXT`, which
-  SQL Server renders as the deprecated *non-Unicode* `TEXT` — it would mangle the
-  accents this pipeline exists to preserve (`MONTRÉAL`, `LA POCATIÈRE`).
-- **Bind-parameter limits.** SQL Server caps a statement at 2,100 parameters
-  (SQLite at 32,766). The writer switches SQL Server to executemany with
-  `fast_executemany=True` — parameters count per row, not per batch — and caps
-  chunksize elsewhere.
+- **Text columns are forced to `NVARCHAR`.** Left to a default, SQL Server's
+  non-Unicode `TEXT` would mangle the accents this pipeline exists to preserve
+  (`MONTRÉAL`, `LA POCATIÈRE`).
 
-None of this has been run against a live SQL Server instance; it is verified at
-the SQL-compilation level only. Reference-map loading also reads whole tables into
-memory (`pc_city_map` and `pc_point_map` are ~850k rows each), which is fine
-against a local file and questionable across a network.
+This has been run end-to-end against a live local SQL Server instance (seed →
+transform → silver write), not just verified at the SQL-compilation level.
+Reference-map loading still reads whole tables into memory (`pc_city_map` and
+`pc_point_map` are ~850k rows each), which is fine locally and questionable
+across a network.
 
 ## Design
 
@@ -185,9 +207,23 @@ extraction, country aliasing, plus per-row `quality_flags`, `is_valid`, and
 hook to add ML-assisted parsing (`usaddress` / libpostal) later for the fuzzy tail
 — rules first, ML only where they fall short.
 
+## customer_id and address_id
+
+Every bronze row survives into silver as its own row keyed by `customer_id`
+(from bronze `id`) — no row is ever dropped for sharing an address with
+another. `address_id` is a deterministic hash of the standardized
+(street, unit, city, region, postal_code); customers who genuinely share one
+address (e.g. a law firm's registered office used by many corporations) share
+one `address_id`. Group by `address_id` (e.g. in Power BI) to recover the
+address dimension without losing which customers live there. This used to be
+the other way — see git history / `tests/test_dedup.py` for the fixed
+"dedup silently drops rows" bug, where `drop_duplicates` on the standardized
+address key (without `id` in it) silently dropped 91 of 3,407 sample rows
+(255,239 of the full corpus).
+
 ## Known limitations
 
-Both are measured on the 3,407-row sample and reproduce at scale:
+Measured on the 3,407-row sample and reproduces at scale:
 
 - **City overwrite regresses ~6.5% of rows.** `CITY_FROM_PC` fires on 96% of rows,
   so `pc_city_map` overrides user input unconditionally — and OpenAddresses
@@ -196,13 +232,6 @@ Both are measured on the 3,407-row sample and reproduce at scale:
   `OTTAWA`→`GLOUCESTER` (14×), `MONTREAL`→`SAINT-LAURENT` (9×). The fix is to gate
   the overwrite on edit distance: accept the map when the typed city is close to
   it (a typo), keep user input when it is far (a valid alias).
-- **Dedup silently drops rows.** `transform.py` ends with a `drop_duplicates` on
-  the standardized address columns that does **not** include `id`, so two records
-  at one address collapse and an `id` disappears without a flag — 91 of 3,407
-  sample rows, 255,239 of the full corpus, because registered offices legitimately
-  repeat. If silver is an address dimension this is correct and the id→address
-  mapping belongs in a bridge table; if silver is per-record, it is data loss.
-  Current behaviour is pinned by `tests/test_dedup.py`.
 
 ## Add a new pipeline
 

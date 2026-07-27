@@ -17,7 +17,7 @@ class AddressPipeline(BasePipeline):
     name = "address"
 
     def _schema(self) -> str | None:
-        return settings.silver_schema if not self.db.url.startswith("sqlite") else None
+        return settings.silver_schema
 
     def extract(self) -> pd.DataFrame:
         # Load both golden maps once; keep them for transform().
@@ -37,9 +37,13 @@ class AddressPipeline(BasePipeline):
         self.fsa_point_map = ref.load_fsa_point_map(
             self.db, settings.fsa_point_map_table, self._schema()
         )
+        self.address_point_map = ref.load_address_point_map(
+            self.db, settings.address_point_map_table, self._schema()
+        )
         if self.pc_point_map or self.fsa_point_map:
-            self.log.info("Loaded %d postal-code->point (primary) and %d FSA->point (fallback) mappings",
-                          len(self.pc_point_map), len(self.fsa_point_map))
+            self.log.info("Loaded %d civic-address->point (most precise), "
+                          "%d postal-code->point (primary) and %d FSA->point (fallback) mappings",
+                          len(self.address_point_map), len(self.pc_point_map), len(self.fsa_point_map))
         else:
             self.log.warning(
                 "point maps are empty — run: python -m pipelines.address.build_point_map --load"
@@ -49,21 +53,23 @@ class AddressPipeline(BasePipeline):
             self.log.warning(
                 "fsa_city_map is empty — run: python -m pipelines.address.build_fsa_map --load"
             )
-        return extract_addresses(self.db)
+        return extract_addresses(self.bronze_db)
 
     def transform(self, df: pd.DataFrame) -> pd.DataFrame:
         clean = clean_addresses(
             df, fsa_city_map=self.fsa_city_map, pc_city_map=self.pc_city_map,
             default_country=settings.default_country,
         )
-        # Geocode the corrected postal code, not the one the user typed.
+        # Geocode the corrected postal code + street, not what the user typed.
         clean = geocode_addresses(
             clean, pc_point_map=self.pc_point_map, fsa_point_map=self.fsa_point_map,
+            address_point_map=self.address_point_map,
         )
         if not clean.empty:
             located = int(clean["latitude"].notna().sum())
-            self.log.info("Geocoded %d of %d rows (%d exact postal code, %d FSA fallback)",
+            self.log.info("Geocoded %d of %d rows (%d exact address, %d exact postal code, %d FSA fallback)",
                           located, len(clean),
+                          int((clean["geo_source"] == "ADDR").sum()),
                           int((clean["geo_source"] == "PC").sum()),
                           int((clean["geo_source"] == "FSA").sum()))
         if "is_valid" in clean and not clean.empty:

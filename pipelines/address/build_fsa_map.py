@@ -1,6 +1,6 @@
 """Build the city reference maps from the OpenAddresses countrywide file.
 
-The OpenAddresses Canada dump (`ca/countrywide-addresses-country.geojson`) is
+The OpenAddresses Canada dump (`data/ca/countrywide-addresses-country.geojson`) is
 line-delimited GeoJSON: one address Feature per line, with `city`, `postcode`
 and `region` properties (~17.3M lines / 5 GB). We stream it once and build:
 
@@ -38,7 +38,7 @@ from . import reference as ref
 
 log = get_logger("build_fsa_map")
 
-DEFAULT_SOURCE = ROOT_DIR / "ca" / "countrywide-addresses-country.geojson"
+DEFAULT_SOURCE = ROOT_DIR / "data" / "ca" / "countrywide-addresses-country.geojson"
 REF_DIR = ROOT_DIR / "data" / "reference"
 FSA_CSV = REF_DIR / "openaddresses_fsa_city.csv"
 PC_CSV = REF_DIR / "openaddresses_pc_city.csv"
@@ -126,7 +126,7 @@ def build(source: Path, limit: int | None = None) -> tuple[pd.DataFrame, pd.Data
 
 
 def load(db: Database, fsa_df: pd.DataFrame, pc_df: pd.DataFrame) -> tuple[int, int]:
-    schema = settings.silver_schema if not db.url.startswith("sqlite") else None
+    schema = settings.silver_schema
     now = datetime.now(timezone.utc).isoformat()
 
     fsa_golden = fsa_df[["fsa", "city", "region"]].copy()

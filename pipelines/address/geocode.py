@@ -1,8 +1,13 @@
 """Geocode step for the address pipeline: attach a lat/lon to cleaned rows.
 
-Runs after `clean_addresses`, so it geocodes the *corrected* postal code rather
-than whatever the user typed. Two tiers, most precise first:
+Runs after `clean_addresses`, so it geocodes the *corrected* postal code (and
+street) rather than whatever the user typed. Three tiers, most precise first:
 
+  ADDR full civic address (postal code + civic number + street name) ->
+       the real OpenAddresses point for that house, from `address_point_map`.
+       Only fires when the row has both a civic number and street name AND
+       that exact address exists in the source; most bronze rows won't hit
+       this tier until `build_address_point_map` has been run.
   PC   full 6-char postal code -> centroid from `pc_point_map`.
   FSA  first 3 chars -> centroid from `fsa_point_map`. Only worth trusting for
        urban FSAs; a rural FSA (2nd char 0) spans whole regions, so its centroid
@@ -10,7 +15,8 @@ than whatever the user typed. Two tiers, most precise first:
        `radius_m`, and flagged GEO_FROM_FSA so callers can filter it out.
 
 `geo_radius_m` is the source spread, not a guarantee: it says how far the
-farthest contributing address point sat from the centroid we publish.
+farthest contributing address point sat from the centroid we publish (0 for a
+single-point ADDR match).
 """
 from __future__ import annotations
 
@@ -22,10 +28,12 @@ GEO_COLS = ["latitude", "longitude", "geo_source", "geo_radius_m"]
 
 
 def geocode_addresses(df: pd.DataFrame, pc_point_map: dict | None = None,
-                      fsa_point_map: dict | None = None) -> pd.DataFrame:
+                      fsa_point_map: dict | None = None,
+                      address_point_map: dict | None = None) -> pd.DataFrame:
     """Add latitude/longitude/geo_source/geo_radius_m to a cleaned frame."""
     pc_points = pc_point_map or {}
     fsa_points = fsa_point_map or {}
+    address_points = address_point_map or {}
 
     if df.empty:
         for c in GEO_COLS:
@@ -37,10 +45,26 @@ def geocode_addresses(df: pd.DataFrame, pc_point_map: dict | None = None,
     sources: list[str] = []
     radii: list[int | None] = []
 
-    for pc_value in df.get("postal_code", pd.Series([""] * len(df))):
+    n = len(df)
+    pc_values = df.get("postal_code", pd.Series([""] * n, index=df.index))
+    civic_values = df.get("civic_number", pd.Series([""] * n, index=df.index))
+    street_values = df.get("street_name", pd.Series([""] * n, index=df.index))
+
+    for pc_value, civic_value, street_value in zip(pc_values, civic_values, street_values):
         pc = ref.pc_key(pc_value)
-        hit = pc_points.get(pc) if len(pc) == 6 else None
-        source = "PC"
+        hit = None
+        source = ""
+
+        if address_points:
+            addr_key = ref.address_match_key(pc_value, civic_value, street_value)
+            if addr_key:
+                hit = address_points.get(addr_key)
+                if hit is not None:
+                    source = "ADDR"
+
+        if hit is None:
+            hit = pc_points.get(pc) if len(pc) == 6 else None
+            source = "PC"
         if hit is None:
             hit = fsa_points.get(pc[:3]) if len(pc) >= 3 else None
             source = "FSA"
@@ -67,7 +91,7 @@ def geocode_addresses(df: pd.DataFrame, pc_point_map: dict | None = None,
     if "quality_flags" in df.columns:
         df["quality_flags"] = [
             _add_flag(flags, "GEO_FROM_FSA" if src == "FSA" else "GEO_UNMATCHED")
-            if src != "PC" else flags
+            if src not in ("PC", "ADDR") else flags
             for flags, src in zip(df["quality_flags"], df["geo_source"])
         ]
     return df

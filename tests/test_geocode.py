@@ -1,4 +1,8 @@
-"""Geocode step: postal-code point, FSA fallback, and the unmatched case."""
+"""Geocode step: postal-code point, FSA fallback, and the unmatched case.
+
+Runs on already-cleaned (post-`clean_addresses`) frames, using the plain
+silver column names (the SL_ prefix lives on the table name, not columns).
+"""
 import pandas as pd
 
 from pipelines.address.geocode import GEO_COLS, geocode_addresses
@@ -8,11 +12,21 @@ PC_POINTS = {"M5V3L9": (43.64263, -79.38510, 0),
              "V6C2X8": (49.28534, -123.11950, 40)}
 FSA_POINTS = {"M5V": (43.6440, -79.3900, 900),
               "A0A": (47.5000, -52.9000, 61000)}
+ADDRESS_POINTS = {"M5V3L9|123|BRANT ST": (43.64300, -79.38520, 0)}
 
 
 def _frame(*postal_codes, flags=""):
     return pd.DataFrame([{"postal_code": pc, "quality_flags": flags}
                          for pc in postal_codes])
+
+
+def _address_frame(rows, flags=""):
+    """rows: list of (postal_code, civic_number, street_name) tuples."""
+    return pd.DataFrame([
+        {"postal_code": pc, "civic_number": civic, "street_name": street,
+         "quality_flags": flags}
+        for pc, civic, street in rows
+    ])
 
 
 def test_exact_postal_code_wins():
@@ -92,3 +106,47 @@ def test_input_frame_is_not_mutated():
     df = _frame("M5V 3L9")
     geocode_addresses(df, PC_POINTS, FSA_POINTS)
     assert "latitude" not in df.columns
+
+
+# ---------------------------------------------------------------------------
+# ADDR tier — the most precise geocode, wins over PC when both are present.
+# ---------------------------------------------------------------------------
+def test_exact_civic_address_wins_over_postal_code_centroid():
+    df = _address_frame([("M5V 3L9", "123", "BRANT ST")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "ADDR"
+    assert (r["latitude"], r["longitude"]) == (43.64300, -79.38520)
+
+
+def test_addr_miss_falls_back_to_pc():
+    """Same postal code, different civic number -- not in address_point_map."""
+    df = _address_frame([("M5V 3L9", "999", "BRANT ST")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "PC"
+    assert (r["latitude"], r["longitude"]) == (43.64263, -79.38510)
+
+
+def test_addr_tier_normalizes_street_before_matching():
+    """Row's street_name comes pre-normalized from transform, but the map
+    lookup itself must still match on the canonical form."""
+    df = _address_frame([("m5v3l9", "123", "Brant Street")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "ADDR"
+
+
+def test_addr_tier_does_not_add_a_flag():
+    r = geocode_addresses(_address_frame([("M5V 3L9", "123", "BRANT ST")], flags="UNIT_EXTRACTED"),
+                          PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
+    assert r["quality_flags"] == "UNIT_EXTRACTED"
+
+
+def test_no_address_map_loaded_falls_back_to_pc():
+    """The pipeline must still run before build_address_point_map has been executed."""
+    df = _address_frame([("M5V 3L9", "123", "BRANT ST")])
+    r = geocode_addresses(df, PC_POINTS, FSA_POINTS).iloc[0]
+    assert r["geo_source"] == "PC"
+
+
+def test_missing_civic_number_column_does_not_crash_and_skips_addr_tier():
+    r = geocode_addresses(_frame("M5V 3L9"), PC_POINTS, FSA_POINTS, ADDRESS_POINTS).iloc[0]
+    assert r["geo_source"] == "PC"

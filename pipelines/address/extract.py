@@ -17,5 +17,5 @@ def extract_addresses(db: Database) -> pd.DataFrame:
         return db.read_table(settings.address_bronze_table, schema=settings.bronze_schema)
     except Exception:  # table missing / first run
         return pd.DataFrame(
-            columns=["id", "address_line1", "address_line2", "city", "province", "postal_code", "country"]
+            columns=["id", "addr1", "addr2", "addr3", "region ", "pc", "country"]
         )

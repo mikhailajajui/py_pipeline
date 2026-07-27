@@ -54,13 +54,43 @@ Postal code shape: `A1A 1A1` = `L D L D L D` (letter/digit alternating).
 | Missing | `` | `MISSING_STREET`, `is_valid=False` |
 | Embedded unit | `45 King St Apt 12`, `#4` | split to line 2 → `UNIT_EXTRACTED` |
 | Unit-civic hyphen | `4-123 Brant St` (unit 4) | leading unit split off |
-| Range civic | `123-125 Main St` | preserved (not a unit) |
+| Letter-prefixed unit | `B5-2370 Midland Ave` (unit B5) | leading unit split off |
+| Pure-letter unit (no digit at all) | `D-99 Crestway` (unit D) | leading unit split off |
+| Multi-letter unit prefix | `PH3-50 Ruddington Dr` (unit PH3) | leading unit split off |
+| Dangling connector after a keyword unit | `Suite 200 - 290 Bremner Blvd` | stray `-`/`,` left behind by the keyword extraction is stripped so the civic number still recovers |
+| Civic-comma-street (Quebec convention) | `2393, Blvd des Oiseaux` | comma treated as noise, not left stuck to the civic number |
+| Unit-hyphen-civic-comma-street | `1-300, Rue Goyer` | unit split off, comma dropped |
+| Unit-comma-civic-hyphen-street (Calgary tower convention) | `1400, 888 - 3rd St SW` | unit split off, civic recovered |
+| Numbered-street-grid convention (Edmonton/Calgary) | `11111-82nd Ave NW` | `82ND` recognized as the **start of the street name**, not a second civic/unit number |
+| Dangling trailing hyphen, no unit ever filled in | `255- Kristen Grove` | stray hyphen stripped, civic recovered |
+| Floor descriptor (numeral or word ordinal; hyphen or comma) | `30th Floor - 360 Main St`, `Third Floor, 14505 Bannister Rd SE` | floor split to unit (`FLR 30TH` / `FLR THIRD`), civic recovered |
+| Range civic | `123-125 Main St`, `44-41 Earlscourt Terr` | preserved as one string (not split); **valid**, no `NO_CIVIC` — a range legitimately has no single civic number, which is different from failing to parse one |
+| Same-digit-length unit-civic, not a range | `1007-2770 Windwood Dr`, `4040-5005 Blvd Lapinière` | disambiguated from a range by absolute numeric gap, not just matching digit-count (see below) |
 | Fractional/alpha civic | `123A`, `123 ½` | preserved |
-| No civic number | `Main St` | `NO_CIVIC` |
+| No civic number recognized by any rule above | `Main St`, `Rear of Main St` | `NO_CIVIC`, `is_valid=False` |
 | Suffixes (EN+FR) | `Street/St`, `Rue`, `Boul`→`BLVD` | standardized |
 | Directionals (EN+FR) | `Ouest`/`O` = **West** | `O` never treated as `0` |
 | PO Box / RR / GD | `PO BOX 123`, `RR 2`, `CP` | `delivery_type` tagged |
 | Noise | `same as above` | `SUSPECT_STREET` |
+
+**Range vs. unit-civic disambiguation** (`_is_civic_range` in `transform.py`): a
+hyphenated `N-N` pair needs matching digit-length to even be considered a
+range, but that alone isn't enough — `1007-2770` and `406-180` are both
+same-length yet obviously unrelated magnitudes, not genuine ranges. Real
+ranges sit close together (`123-125` differs by 2, `44-41` by 3), so the
+check also requires the two numbers to be within a small absolute gap (≤20)
+— a fixed gap rather than a percentage, because a relative cutoff (e.g. 20%)
+still misclassifies `4040-5005` (19% apart, but unit 4040 / civic 5005, not
+a ~1000-address range).
+
+**`civic_number` / `street_name`**: every row also carries these two fields,
+split out of the cleaned `street` (used as the ADDR geocode tier's exact-match
+key — see [`address_level_geocoding_design.md`](address_level_geocoding_design.md)).
+`NO_CIVIC` is driven by whether `civic_number` actually came back non-empty,
+not by a cheaper "does the raw string start with a digit" proxy check — the
+proxy let ordinals (`30TH FLOOR...`) and unparsed hyphen/comma blobs
+(`1-300, Rue Goyer` before its rule existed) silently pass as "valid" even
+though no real civic number had been isolated.
 
 ## 4. Unit / line 2
 Keywords standardized: `Apt/Apartment/App`, `Unit/Unité`, `Suite/Ste/Bureau`,
@@ -78,10 +108,24 @@ Aliases (`Canada/CAN/CA`) → `CA`; missing → default `CA`; other → `NON_CA_
 
 ## 7. Data-entry / structural / encoding
 Null tokens (`NULL/N-A/-/.//UNKNOWN/XXX/TBD`) → empty; whitespace/case normalized;
-mojibake repair (planned `ENCODING_FIXED`); exact dedupe on standardized key;
-`PC_RELOCATED`/`FIELDS_RESLOTTED` for recovered/shifted fields.
+mojibake repair (planned `ENCODING_FIXED`); `PC_RELOCATED`/`FIELDS_RESLOTTED` for
+recovered/shifted fields. No row is ever dropped for sharing an address with
+another — see `address_id` below.
 
 ## 8. Validity
 `is_valid=True` requires: well-formed PC, FSA resolved in map, street present with
 civic (for STREET deliveries), city present, province consistent with FSA,
 country `CA`. Otherwise `is_valid=False` with the blocking flags set.
+
+A recognized civic range (`123-125 Main St`) is **not** blocked by `NO_CIVIC` —
+it legitimately has no single civic number, which the pipeline treats as
+different from failing to parse one at all.
+
+## 9. customer_id vs address_id
+Every bronze row survives as its own silver row, keyed by `customer_id` (from
+bronze `id`) — no row is ever dropped for sharing an address with another.
+`address_id` is a deterministic hash of the standardized
+(street, unit, city, region, postal_code); customers who genuinely share one
+address (e.g. a law firm's registered office used by many corporations) share
+one `address_id`, so it is the join key for recovering the address dimension
+(e.g. grouping in Power BI) without losing which customers live there.

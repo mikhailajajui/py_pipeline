@@ -1,13 +1,10 @@
 # Core ETL
 pandas>=2.0
-SQLAlchemy>=2.0
 python-dotenv>=1.0
 
-# --- Database drivers (install the one you use) ---
-# psycopg2-binary>=2.9      # PostgreSQL
-# pyodbc>=5.0               # SQL Server
-# pymysql>=1.1             # MySQL
-# (sqlite is built into Python — no driver needed)
+# --- Database (SQL Server only) ---
+mssql-python>=1.0
+pyarrow>=17.0                # required by mssql-python's cursor.arrow()/read path
 
 # --- Optional: ML-assisted address parsing (add later if rules fall short) ---
 # usaddress>=0.5.10        # probabilistic US address parser
@@ -17,3 +14,9 @@ python-dotenv>=1.0
 # Required to run the test suite: python -m pytest
 pytest>=8.0
 pytest-cov>=5.0
+
+# --- Dev: research notebook (research_pipeline.ipynb) ---
+jupyter>=1.0
+nbformat>=5.10
+nbclient>=0.11
+ipykernel>=6.0

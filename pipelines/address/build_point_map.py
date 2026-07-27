@@ -39,7 +39,7 @@ from . import reference as ref
 
 log = get_logger("build_point_map")
 
-DEFAULT_SOURCE = ROOT_DIR / "ca" / "countrywide-addresses-country.geojson"
+DEFAULT_SOURCE = ROOT_DIR / "data" / "ca" / "countrywide-addresses-country.geojson"
 REF_DIR = ROOT_DIR / "data" / "reference"
 PC_POINT_CSV = REF_DIR / "openaddresses_pc_point.csv"
 FSA_POINT_CSV = REF_DIR / "openaddresses_fsa_point.csv"
@@ -138,7 +138,7 @@ def build(source: Path, limit: int | None = None) -> tuple[pd.DataFrame, pd.Data
 
 
 def load(db: Database, pc_df: pd.DataFrame, fsa_df: pd.DataFrame) -> tuple[int, int]:
-    schema = settings.silver_schema if not db.url.startswith("sqlite") else None
+    schema = settings.silver_schema
     now = datetime.now(timezone.utc).isoformat()
 
     pc_points = pc_df.copy()

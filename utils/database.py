@@ -1,31 +1,24 @@
-"""Database access layer: read and write DataFrames against any SQLAlchemy DB.
+"""Database access layer: read and write DataFrames against SQL Server.
 
-Connection details come entirely from `.env` via `config.settings`, so the
-same code works for SQLite (default), PostgreSQL, SQL Server, MySQL, etc.
+Connection details come entirely from `.env` via `config.settings`. The
+driver is `mssql-python` (Microsoft's DB-API 2.0 driver, built on DDBC rather
+than the ODBC Driver Manager) — it has no SQLAlchemy dialect, so reads/writes
+are hand-rolled here instead of going through `pandas.to_sql`/`read_sql`
+(which only accept a SQLAlchemy connectable or a `sqlite3` connection; a raw
+mssql-python connection fails pandas' generic DBAPI2 fallback, which assumes
+SQLite-style introspection).
 """
 from __future__ import annotations
 
-from typing import Iterator, Optional
+from typing import Iterator, Optional, Sequence
 
+import mssql_python
 import pandas as pd
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
 
 from config import settings
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
-
-# Bind parameters allowed in ONE statement, per backend. `method="multi"` folds
-# chunksize * n_columns parameters into a single INSERT, so these set the real
-# ceiling on chunksize. SQL Server's 2100 is by far the tightest.
-MAX_BIND_PARAMS = {
-    "sqlite": 32766,      # SQLITE_MAX_VARIABLE_NUMBER (999 before SQLite 3.32)
-    "mssql": 2100,        # hard server limit, and it counts every parameter
-    "postgresql": 65535,  # int16 parameter count in the wire protocol
-    "mysql": 65535,
-}
-DEFAULT_MAX_BIND_PARAMS = 2000
 
 # NVARCHAR buckets for SQL Server. Fixed buckets rather than the observed max
 # so an `append` of longer values later doesn't overflow the column, and so the
@@ -34,55 +27,56 @@ NVARCHAR_BUCKETS = (255, 4000)
 
 
 class Database:
-    """Thin wrapper around a SQLAlchemy engine for read/write of DataFrames."""
+    """Thin wrapper around an mssql-python connection for read/write of DataFrames."""
 
-    def __init__(self, url: Optional[str] = None) -> None:
-        self.url = url or settings.database_url
-        self._engine: Optional[Engine] = None
-
-    @property
-    def engine(self) -> Engine:
-        if self._engine is None:
-            logger.info("Opening database engine (%s)", self.url.split("://")[0])
-            kwargs = {}
-            if self.url.startswith("mssql+pyodbc"):
-                # Turns pyodbc's row-at-a-time executemany into a parameter-array
-                # bulk insert. Without it, loading the ~840k-row reference maps
-                # means ~840k round trips.
-                kwargs["fast_executemany"] = True
-            self._engine = create_engine(self.url, future=True, **kwargs)
-        return self._engine
+    def __init__(self, connection_string: Optional[str] = None) -> None:
+        self.connection_string = connection_string or settings.connection_string
+        self._conn = None
 
     @property
-    def backend(self) -> str:
-        """Dialect name only: 'sqlite', 'mssql', 'postgresql', ..."""
-        return self.url.split("://")[0].split("+")[0]
+    def conn(self) -> "mssql_python.Connection":
+        if self._conn is None:
+            logger.info("Opening SQL Server connection")
+            self._conn = mssql_python.connect(self.connection_string)
+        return self._conn
 
-    def _supports_schema(self) -> bool:
-        # SQLite has no real schemas; skip the schema argument for it.
-        return not self.url.startswith("sqlite")
+    @staticmethod
+    def _qualify(table: str, schema: Optional[str] = None) -> str:
+        return f"{schema}.{table}" if schema else table
 
     # --- READ ---------------------------------------------------------------
     def read_table(self, table: str, schema: Optional[str] = None) -> pd.DataFrame:
         """Read an entire table into a DataFrame."""
-        schema = schema if self._supports_schema() else None
-        logger.info("Reading table %s.%s", schema or "", table)
-        return pd.read_sql_table(table, self.engine, schema=schema)
+        qualified = self._qualify(table, schema)
+        logger.info("Reading table %s", qualified)
+        return self.read_query(f"SELECT * FROM {qualified}")
 
-    def read_query(self, sql: str, params: Optional[dict] = None) -> pd.DataFrame:
+    def read_query(self, sql: str, params: Optional[Sequence] = None) -> pd.DataFrame:
         """Read the result of an arbitrary SQL query into a DataFrame."""
         logger.info("Running read query")
-        return pd.read_sql_query(text(sql), self.engine, params=params)
+        cursor = self.conn.cursor()
+        try:
+            cursor.execute(sql, *(params or ()))
+            return cursor.arrow().to_pandas()
+        finally:
+            cursor.close()
 
     def read_batches(
         self, table: str, schema: Optional[str] = None, batch_size: Optional[int] = None
     ) -> Iterator[pd.DataFrame]:
         """Yield the table in chunks — useful for large bronze tables."""
-        schema = schema if self._supports_schema() else None
         size = batch_size or settings.batch_size
-        qualified = f"{schema}.{table}" if schema else table
-        for chunk in pd.read_sql(f"SELECT * FROM {qualified}", self.engine, chunksize=size):
-            yield chunk
+        qualified = self._qualify(table, schema)
+        cursor = self.conn.cursor()
+        try:
+            cursor.execute(f"SELECT * FROM {qualified}")
+            while True:
+                batch = cursor.arrow_batch(size)
+                if batch is None or batch.num_rows == 0:
+                    break
+                yield batch.to_pandas()
+        finally:
+            cursor.close()
 
     # --- WRITE --------------------------------------------------------------
     def write_table(
@@ -92,72 +86,102 @@ class Database:
         schema: Optional[str] = None,
         if_exists: str = "replace",
     ) -> int:
-        """Write a DataFrame to a table. Returns the number of rows written."""
-        schema = schema if self._supports_schema() else None
-        logger.info("Writing %d rows -> %s.%s (%s)", len(df), schema or "", table, if_exists)
-        df.to_sql(
-            table,
-            self.engine,
-            schema=schema,
-            if_exists=if_exists,
-            index=False,
-            chunksize=self._chunksize(df),
-            method=self._insert_method(),
-            dtype=self._dtype_overrides(df),
-        )
+        """Write a DataFrame to a table. Returns the number of rows written.
+
+        `schema` must already exist — this does not issue `CREATE SCHEMA`.
+        """
+        qualified = self._qualify(table, schema)
+        logger.info("Writing %d rows -> %s (%s)", len(df), qualified, if_exists)
+
+        cursor = self.conn.cursor()
+        try:
+            if if_exists == "replace":
+                cursor.execute(
+                    f"IF OBJECT_ID(N'{qualified}', N'U') IS NOT NULL DROP TABLE {qualified}"
+                )
+                cursor.execute(self._create_table_sql(qualified, df))
+            elif if_exists == "append":
+                cursor.execute(
+                    f"IF OBJECT_ID(N'{qualified}', N'U') IS NULL {self._create_table_sql(qualified, df)}"
+                )
+            else:
+                raise ValueError(f"Unsupported if_exists: {if_exists!r}")
+            self.conn.commit()
+
+            if if_exists == "append":
+                # bulkcopy inserts by ordinal position with no column-name
+                # awareness at all, so a column-count OR column-order mismatch
+                # against the table that was already there silently shifts
+                # every value into the wrong field instead of erroring.
+                existing = self._table_columns(cursor, qualified)
+                if list(df.columns) != existing:
+                    raise ValueError(
+                        f"Cannot append to {qualified}: DataFrame columns {list(df.columns)} "
+                        f"do not match the table's existing columns {existing} "
+                        "(bulkcopy is positional, so a mismatch would silently corrupt data)"
+                    )
+
+            if not df.empty:
+                cursor.bulkcopy(qualified, self._rows_for_bulkcopy(df), batch_size=settings.batch_size)
+                self.conn.commit()
+        finally:
+            cursor.close()
         return len(df)
 
-    def _insert_method(self) -> Optional[str]:
-        """How pandas should build the INSERT.
+    def execute(self, sql: str, params: Optional[Sequence] = None) -> None:
+        """Run a statement that returns no rows (DDL, DELETE, etc.)."""
+        cursor = self.conn.cursor()
+        try:
+            cursor.execute(sql, *(params or ()))
+            self.conn.commit()
+        finally:
+            cursor.close()
 
-        `"multi"` packs many rows into one statement — good everywhere except
-        SQL Server, whose 2100-parameter cap would force ~160-row statements.
-        There, plain executemany plus `fast_executemany` is both faster and
-        immune to the cap, since parameters are counted per row, not per batch.
+    def close(self) -> None:
+        if self._conn is not None:
+            self._conn.close()
+            self._conn = None
+
+    # --- schema helpers -------------------------------------------------------
+    @staticmethod
+    def _table_columns(cursor, qualified_table: str) -> list[str]:
+        """Column names of an existing table, in physical order, no rows fetched."""
+        cursor.execute(f"SELECT TOP 0 * FROM {qualified_table}")
+        return [d[0] for d in cursor.description]
+
+    @classmethod
+    def _create_table_sql(cls, qualified_table: str, df: pd.DataFrame) -> str:
+        columns_sql = ", ".join(f"[{col}] {cls._sql_type(df[col])}" for col in df.columns)
+        return f"CREATE TABLE {qualified_table} ({columns_sql})"
+
+    @staticmethod
+    def _sql_type(series: pd.Series) -> str:
+        """Map a DataFrame column to a SQL Server column type.
+
+        Text columns get `NVARCHAR`, never the deprecated non-Unicode `TEXT` —
+        this pipeline exists to preserve accents (`MONTRÉAL`, `LA POCATIÈRE`),
+        which non-Unicode `TEXT` would mangle.
         """
-        return None if self.backend == "mssql" else "multi"
-
-    def _chunksize(self, df: pd.DataFrame) -> int:
-        """Rows per INSERT, capped so one statement stays under the backend's
-        bind-parameter limit.
-
-        With `method="multi"` pandas sends chunksize * n_columns parameters in a
-        single statement, so BATCH_SIZE alone overflows on wide tables — SQLite
-        raises "too many SQL variables", SQL Server "too many parameters".
-        """
-        size = settings.batch_size
-        if self._insert_method() != "multi":
-            return size
-        limit = MAX_BIND_PARAMS.get(self.backend, DEFAULT_MAX_BIND_PARAMS)
-        n_cols = max(len(df.columns), 1)
-        return min(size, max(limit // n_cols, 1))
-
-    def _dtype_overrides(self, df: pd.DataFrame) -> Optional[dict]:
-        """Column types to force on write. SQL Server only.
-
-        Left alone, pandas types every text column as TEXT, which SQL Server
-        renders as the deprecated non-Unicode TEXT: it mangles the accents this
-        pipeline exists to preserve (MONTRÉAL, LA POCATIÈRE) and cannot be
-        indexed. NVARCHAR keeps them intact.
-        """
-        if self.backend != "mssql":
-            return None
-        from sqlalchemy.dialects.mssql import NVARCHAR
-
-        overrides = {}
-        for col in df.columns:
-            if not _is_text_column(df[col]):
-                continue
-            longest = df[col].astype("string").str.len().max()
+        if _is_text_column(series):
+            longest = series.astype("string").str.len().max()
             widest = int(longest) if pd.notna(longest) else 0
             length = next((b for b in NVARCHAR_BUCKETS if widest <= b), None)
-            overrides[col] = NVARCHAR(length) if length else NVARCHAR("max")
-        return overrides or None
+            return f"NVARCHAR({length})" if length else "NVARCHAR(MAX)"
+        if pd.api.types.is_bool_dtype(series):
+            return "BIT"
+        if pd.api.types.is_integer_dtype(series):
+            return "BIGINT"
+        if pd.api.types.is_float_dtype(series):
+            return "FLOAT"
+        if pd.api.types.is_datetime64_any_dtype(series):
+            return "DATETIME2"
+        return "NVARCHAR(MAX)"
 
-    def execute(self, sql: str, params: Optional[dict] = None) -> None:
-        """Run a statement that returns no rows (DDL, DELETE, etc.)."""
-        with self.engine.begin() as conn:
-            conn.execute(text(sql), params or {})
+    @staticmethod
+    def _rows_for_bulkcopy(df: pd.DataFrame) -> list:
+        """`bulkcopy` wants NULL, not NaN/NaT, and plain Python objects."""
+        prepped = df.astype(object).where(pd.notna(df), None)
+        return list(prepped.itertuples(index=False, name=None))
 
 
 def _is_text_column(series: pd.Series) -> bool:

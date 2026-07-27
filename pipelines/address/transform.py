@@ -28,10 +28,84 @@ _UNIT_KEYWORD_RE = re.compile(
     r"\b(APT|APARTMENT|APP|APPARTEMENT|UNIT|UNITE|SUITE|STE|BUREAU|PH|PENTHOUSE)\b\.?\s*#?\s*([0-9]+[A-Z]?(?:-[0-9]+[A-Z]?)?)",
 )
 _HASH_UNIT_RE = re.compile(r"#\s*([0-9]+[A-Z]?)")
-# Leading "N-N Street" Canadian form: 4-123 Main St (unit 4, civic 123) or a
-# civic range 123-125 Main St — disambiguated in parse_street().
-_UNIT_CIVIC_RE = re.compile(r"^\s*([0-9]+[A-Z]?)\s*-\s*([0-9]+[A-Z]?)\s+(.*)$")
+# A unit designator: a letter prefix (one or more letters, e.g. "PH") plus
+# digits (PH3), digits with an optional single trailing letter (4, 123A), a
+# single optional leading letter plus digits (B5), or pure letters with no
+# digit at all (D, AB -- e.g. "D-99 Crestway", a lettered building/block
+# designator). The civic side is always digit-led: it's a house number,
+# never a unit designator.
+_UNIT_TOKEN = r"(?:[A-Z]+[0-9]+[A-Z]?|[A-Z]+|[A-Z]?[0-9]+[A-Z]?)"
+_CIVIC_TOKEN = r"[0-9]+[A-Z]?"
+# Leading "N-N Street" Canadian form: 4-123 Main St (unit 4, civic 123),
+# B5-2370 Main St (unit B5, civic 2370), D-99 Crestway (unit D, civic 99), or
+# a civic range 123-125 Main St — disambiguated in parse_street().
+_UNIT_CIVIC_RE = re.compile(rf"^\s*({_UNIT_TOKEN})\s*-\s*({_CIVIC_TOKEN})\s+(.*)$")
+# "N-N, Street": same unit-civic hyphen form, but followed by a comma instead
+# of running straight into the street name -- e.g. "1-300, Rue Goyer" (Quebec
+# convention: unit 1, civic 300, Rue Goyer).
+_UNIT_CIVIC_COMMA_STREET_RE = re.compile(rf"^\s*({_UNIT_TOKEN})\s*-\s*({_CIVIC_TOKEN})\s*,\s*(.*)$")
+# "N, N - Street": comma-separated unit before a hyphen-separated civic-street,
+# e.g. "1400, 888 - 3rd St SW" (Calgary downtown-tower convention: suite 1400
+# at 888 - 3rd St SW). Checked before the plain hyphen forms above so the
+# comma doesn't get treated as noise and the "888" doesn't get misread as
+# the civic number's own unit-hyphen split.
+_UNIT_COMMA_CIVIC_RE = re.compile(r"^\s*([0-9]+[A-Z]?)\s*,\s*([0-9]+[A-Z]?)\s*-\s*(.*)$")
+# "N, Street": a bare civic number followed by a comma before the street name
+# -- a common Quebec convention (e.g. "2393, Blvd des Oiseaux"). Checked last
+# since it has no second number to disambiguate against.
+_CIVIC_COMMA_STREET_RE = re.compile(r"^\s*([0-9]+[A-Z]?)\s*,\s*(.*)$")
+# "Civic-Nth Street": the token after the hyphen is an ordinal that is itself
+# the START of the street name, not a civic/unit number -- Edmonton/Calgary's
+# numbered-street-grid convention, e.g. "11111-82nd Ave NW" (civic 11111 on
+# 82 Avenue). Distinguished from a unit-civic split by the two-letter
+# ordinal suffix stuck directly to the number with no space, which a real
+# civic/unit number never has.
+_CIVIC_HYPHEN_ORDINAL_STREET_RE = re.compile(r"^\s*([0-9]+[A-Z]?)\s*-\s*([0-9]+(?:ST|ND|RD|TH)\b.*)$")
+# A civic number with a dangling trailing hyphen and no unit number ever
+# filled in after it -- e.g. "255- Kristen Grove". Requires the hyphen to be
+# followed directly by the street name (a letter), not a digit, so it can
+# never misfire on a genuine "4-123 Brant St" unit-civic pair.
+_CIVIC_TRAILING_HYPHEN_RE = re.compile(r"^\s*([0-9]+[A-Z]?)\s*-\s*([A-Z].*)$")
+# A leading floor descriptor before the real civic number: "30th Floor - 360
+# Main St" or "Third Floor, 14505 Bannister Rd SE". Ordinal can be numeric
+# (30TH) or spelled out (English only for now -- no French spelled-out
+# ordinal has shown up in the data yet); separator can be a hyphen, a comma,
+# or nothing at all.
+_ORDINAL_WORDS = ("FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH",
+                  "SEVENTH", "EIGHTH", "NINTH", "TENTH")
+_FLOOR_RE = re.compile(
+    rf"^\s*(\d+(?:ST|ND|RD|TH)|{'|'.join(_ORDINAL_WORDS)})\s+"
+    rf"(?:FLOOR|FLR|ETAGE|ÉTAGE)\b\.?\s*[,\-]?\s*(.*)$"
+)
 _SUSPECT_STREET = {"SAME AS ABOVE", "SEE ABOVE", "SEE LINE 2", "SAME"}
+
+
+# Real civic ranges sit close together -- consecutive odd/even numbering on
+# one block or a small duplex pair (123-125, diff 2; 44-41, diff 3). Every
+# same-digit-length pair observed so far that is NOT a genuine range (a unit
+# number next to an unrelated civic number) differs by hundreds or more
+# (406-180 diff 226; 1007-2770 diff 1763; 4040-5005 diff 965 -- close enough
+# in *relative* terms, 19%, to slip past a percentage-based cutoff, which is
+# why this is a fixed gap rather than a ratio).
+_CIVIC_RANGE_MAX_GAP = 20
+
+
+def _is_civic_range(left: str, right: str) -> bool:
+    """True if a hyphenated "N-N" pair reads as a civic range (123-125) rather
+    than a unit-civic split (1007-2770 = unit 1007, civic 2770).
+
+    Two-part heuristic: same digit-length is necessary (a range's two ends
+    are civic numbers of comparable magnitude) but not sufficient on its own
+    -- same-length pairs can still be a unit-civic split (see
+    _CIVIC_RANGE_MAX_GAP above for real examples), so also require the two
+    numbers to be within a small absolute gap of each other.
+    """
+    left_digits = re.sub(r"\D", "", left)
+    right_digits = re.sub(r"\D", "", right)
+    if not left_digits or not right_digits or len(left_digits) != len(right_digits):
+        return False
+    a, b = int(left_digits), int(right_digits)
+    return abs(a - b) <= _CIVIC_RANGE_MAX_GAP
 
 
 # ---------------------------------------------------------------------------
@@ -55,7 +129,8 @@ def parse_street(value) -> dict:
 
     Returns {street, unit, delivery_type, flags:list}.
     """
-    out = {"street": "", "unit": "", "delivery_type": "STREET", "flags": []}
+    out = {"street": "", "unit": "", "delivery_type": "STREET", "flags": [],
+           "civic_number": "", "street_name": ""}
     v = ref.norm_ws(value)
     v = v.replace(".", " ")
     v = re.sub(r"\s+", " ", v).strip()
@@ -70,47 +145,101 @@ def parse_street(value) -> dict:
 
     out["delivery_type"] = _detect_delivery_type(v)
 
-    # Pull "Apt 4" / "Unit 5" / "#4" style units out of the line.
-    m = _UNIT_KEYWORD_RE.search(v)
-    if m:
-        out["unit"] = f"{ref.SECONDARY_DESIGNATORS.get(m.group(1), m.group(1))} {m.group(2)}"
-        v = (v[: m.start()] + " " + v[m.end():]).strip()
+    # Pull a leading floor descriptor out first ("3rd Floor, 123 Main St"),
+    # so its own comma/hyphen separator doesn't get mistaken for one of the
+    # civic-number forms checked further down.
+    mf = _FLOOR_RE.match(v)
+    if mf:
+        out["unit"] = f"FLR {mf.group(1)}"
         out["flags"].append("UNIT_EXTRACTED")
-    else:
-        mh = _HASH_UNIT_RE.search(v)
-        if mh:
-            out["unit"] = f"UNIT {mh.group(1)}"
-            v = (v[: mh.start()] + " " + v[mh.end():]).strip()
-            out["flags"].append("UNIT_EXTRACTED")
+        v = mf.group(2).strip()
 
-    # Leading "N-N Street": either a unit-civic (4-123 = unit 4) or a civic
-    # range (123-125). Heuristic: same digit-length on both sides => range
-    # (keep as-is); different length => unit-civic (split the unit off).
+    # Pull "Apt 4" / "Unit 5" / "#4" style units out of the line (unless a
+    # floor descriptor already claimed the unit slot above).
+    if not out["unit"]:
+        m = _UNIT_KEYWORD_RE.search(v)
+        if m:
+            out["unit"] = f"{ref.SECONDARY_DESIGNATORS.get(m.group(1), m.group(1))} {m.group(2)}"
+            v = (v[: m.start()] + " " + v[m.end():]).strip()
+            out["flags"].append("UNIT_EXTRACTED")
+        else:
+            mh = _HASH_UNIT_RE.search(v)
+            if mh:
+                out["unit"] = f"UNIT {mh.group(1)}"
+                v = (v[: mh.start()] + " " + v[mh.end():]).strip()
+                out["flags"].append("UNIT_EXTRACTED")
+    if out["unit"]:
+        # A unit pulled from the middle/end of the line can leave a dangling
+        # connector in front of the real civic number, e.g. "Suite 200 - 290
+        # Main St" -> "- 290 MAIN ST". Strip it so the civic number is still
+        # recognized instead of silently falling through as NO_CIVIC.
+        v = re.sub(r"^[\s,\-]+", "", v)
+
+    # A recognized civic range (123-125 Main St) legitimately has no single
+    # civic number -- that's different from failing to parse one, so it must
+    # not trip NO_CIVIC/is_valid=False below.
+    is_recognized_range = False
+
+    # Leading "N-N Street" / "N-N, Street" / "N, N - Street" / "N, Street"
+    # forms, disambiguated, checked most-specific (two numbers) first:
     if out["delivery_type"] == "STREET":
-        muc = _UNIT_CIVIC_RE.match(v)
-        if muc:
-            unit_no, civic_no, rest = muc.group(1), muc.group(2), muc.group(3)
-            left_digits = re.sub(r"\D", "", unit_no)
-            right_digits = re.sub(r"\D", "", civic_no)
-            is_range = len(left_digits) == len(right_digits)
-            if not is_range:
-                if not out["unit"]:
-                    out["unit"] = f"UNIT {unit_no}"
-                    out["flags"].append("UNIT_EXTRACTED")
-                v = f"{civic_no} {rest}".strip()
+        mucc = _UNIT_COMMA_CIVIC_RE.match(v)
+        if mucc:
+            unit_no, civic_no, rest = mucc.group(1), mucc.group(2), mucc.group(3)
+            if not out["unit"]:
+                out["unit"] = f"UNIT {unit_no}"
+                out["flags"].append("UNIT_EXTRACTED")
+            v = f"{civic_no} {rest}".strip()
+        else:
+            muhc = _UNIT_CIVIC_COMMA_STREET_RE.match(v)
+            muc = muhc or _UNIT_CIVIC_RE.match(v)
+            if muc:
+                unit_no, civic_no, rest = muc.group(1), muc.group(2), muc.group(3)
+                # Either a unit-civic (4-123 = unit 4) or a civic range
+                # (123-125) -- see _is_civic_range for the heuristic.
+                if _is_civic_range(unit_no, civic_no):
+                    is_recognized_range = True
+                    # Preserve as a range either way; just drop a stray comma
+                    # if that's the form it was written in ("123-125, Main
+                    # St" -> "123-125 Main St").
+                    if muhc:
+                        v = f"{unit_no}-{civic_no} {rest}".strip()
+                else:
+                    if not out["unit"]:
+                        out["unit"] = f"UNIT {unit_no}"
+                        out["flags"].append("UNIT_EXTRACTED")
+                    v = f"{civic_no} {rest}".strip()
+            else:
+                mcs = _CIVIC_COMMA_STREET_RE.match(v)
+                if mcs:
+                    v = f"{mcs.group(1)} {mcs.group(2)}".strip()
+                else:
+                    mos = _CIVIC_HYPHEN_ORDINAL_STREET_RE.match(v)
+                    if mos:
+                        v = f"{mos.group(1)} {mos.group(2)}".strip()
+                    else:
+                        mth = _CIVIC_TRAILING_HYPHEN_RE.match(v)
+                        if mth:
+                            v = f"{mth.group(1)} {mth.group(2)}".strip()
 
     # Standardize directionals + suffixes (token-wise). Directionals handled
     # here (before any PC OCR logic elsewhere) so FR 'O'=Ouest stays West.
-    tokens = v.split(" ")
-    tokens = [ref.DIRECTIONALS.get(t, t) if t in ref.DIRECTIONALS else t for t in tokens]
-    tokens = [ref.STREET_SUFFIXES.get(t, t) for t in tokens]
-    v = " ".join(tokens).strip()
-
-    # Civic-number presence check (STREET deliveries only).
-    if out["delivery_type"] == "STREET" and not re.match(r"^\d", v):
-        out["flags"].append("NO_CIVIC")
+    # Shared with build_address_point_map.py so the ADDR geocode tier's
+    # offline build and this runtime cleaning canonicalize identically.
+    v = ref.normalize_street_for_match(v)
 
     out["street"] = re.sub(r"\s+", " ", v).strip()
+    out["civic_number"], out["street_name"] = ref.split_civic_number(out["street"])
+
+    # Civic-number presence check (STREET deliveries only) -- based on
+    # whether a civic number was actually isolated, not on whether the raw
+    # string merely starts with a digit. An ordinal like "30TH FLOOR - 360
+    # Main St" or an unparsed "1-300, Rue Goyer" both start with a digit but
+    # are not a real civic number; checking the string instead of the actual
+    # extraction result let both silently pass as "valid" before.
+    if out["delivery_type"] == "STREET" and not out["civic_number"] and not is_recognized_range:
+        out["flags"].append("NO_CIVIC")
+
     return out
 
 
@@ -163,18 +292,20 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
         flags.append("NON_CA_COUNTRY")
 
     # --- Street + unit ---
-    parsed = parse_street(row.get("address_line1"))
+    parsed = parse_street(row.get("addr1"))
     flags.extend(parsed["flags"])
     street = parsed["street"]
-    unit = parsed["unit"] or clean_unit(row.get("address_line2"))
+    unit = parsed["unit"] or clean_unit(row.get("addr2"))
     delivery_type = parsed["delivery_type"]
+    civic_number = parsed["civic_number"]
+    street_name = parsed["street_name"]
 
     # --- Postal code / FSA ---
     pc_info = normalize_pc_field(row, flags)
     fsa = pc_info["fsa"]
 
     # --- City (source of truth: FSA for urban, full postal code for rural) ---
-    city_original = ref.norm_ws(row.get("city"))
+    city_original = ref.norm_ws(row.get("addr3"))
     if ref.is_null_token(city_original):
         city_original = ""
     city = city_original
@@ -202,7 +333,9 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     # (no fsa -> MISSING_PC/BAD_PC already flagged; city left as normalized)
 
     # --- Province (derive/correct from FSA) ---
-    province_original = clean_province(row.get("province") if "province" in row else row.get("state"))
+    # Bronze's raw header has a trailing space ("region ") — a real quirk of
+    # the source export, preserved as-is rather than normalized away.
+    province_original = clean_province(row.get("region "))
     province = province_original
     fsa_prov = ref.province_from_fsa(fsa)
     if fsa_prov:
@@ -228,14 +361,17 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
     is_valid = not blocking
 
     return pd.Series({
-        "id": row.get("id"),
-        "address_line1": street,
-        "address_line2": unit,
+        "customer_id": row.get("id"),
+        "address_id": ref.address_id(street, unit, city, province, pc_info["pc"]),
+        "street": street,
+        "civic_number": civic_number,
+        "street_name": street_name,
+        "unit": unit,
         "delivery_type": delivery_type,
         "city": city,
         "city_original": city_original,
-        "province": province,
-        "province_original": province_original,
+        "region": province,
+        "region_original": province_original,
         "postal_code": pc_info["pc"],
         "fsa": fsa,
         "country": country,
@@ -245,11 +381,11 @@ def _transform_row(row: pd.Series, fsa_city_map: dict, pc_city_map: dict,
 
 
 def normalize_pc_field(row: pd.Series, flags: list) -> dict:
-    """Normalize the postal_code column; if empty, try to recover from street/city."""
-    info = ref.normalize_pc(row.get("postal_code"))
+    """Normalize the pc column; if empty, try to recover from street/city."""
+    info = ref.normalize_pc(row.get("pc"))
     if not info["fsa"]:
         # try to recover a PC embedded in other free-text fields
-        for col in ("address_line1", "address_line2", "city"):
+        for col in ("addr1", "addr2", "addr3"):
             recovered = ref.extract_pc_from_text(ref.norm_ws(row.get(col)))
             if recovered:
                 info = ref.normalize_pc(recovered)
@@ -269,9 +405,10 @@ def clean_addresses(df: pd.DataFrame, fsa_city_map: dict | None = None,
     """
     fsa_city_map = fsa_city_map or {}
     pc_city_map = pc_city_map or {}
-    cols = ["id", "address_line1", "address_line2", "delivery_type", "city",
-            "city_original", "province", "province_original", "postal_code",
-            "fsa", "country", "quality_flags", "is_valid"]
+    cols = ["customer_id", "address_id", "street", "civic_number", "street_name", "unit",
+            "delivery_type", "city", "city_original", "region",
+            "region_original", "postal_code", "fsa", "country",
+            "quality_flags", "is_valid"]
     if df.empty:
         return pd.DataFrame(columns=cols)
 
@@ -279,7 +416,9 @@ def clean_addresses(df: pd.DataFrame, fsa_city_map: dict | None = None,
         lambda r: _transform_row(r, fsa_city_map, pc_city_map, default_country), axis=1
     )
 
-    # Drop exact duplicates on the standardized key columns.
-    key = ["address_line1", "address_line2", "city", "province", "postal_code"]
-    out = out.drop_duplicates(subset=key).reset_index(drop=True)
-    return out[cols]
+    # No address-level dedup: every customer_id survives as its own row.
+    # `address_id` is the shared key for customers who genuinely share one
+    # address (e.g. a law firm's registered office used by many
+    # corporations) -- collapsing rows here would silently drop customer
+    # records instead (see docs/address_edge_cases.md).
+    return out[cols].reset_index(drop=True)
