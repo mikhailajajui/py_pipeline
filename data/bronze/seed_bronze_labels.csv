@@ -1,0 +1,3408 @@
+id,defects,pc_truth_city,pc_truth_ratio
+1127934,city_variant_vs_pc,SAINTE VICTOIRE DE SOREL,0.933
+237485,pc_missing_space,,0.0
+1183800,city_variant_vs_pc,SAINT CLET,0.824
+367427,ws_internal_double,SAINT LEONARD,0.87
+372617,pc_missing_space,,0.0
+397342,ws_internal_double,QUEBEC,0.154
+411167,pc_missing_space,LAVAL,0.526
+416134,ws_internal_double,,0.0
+422886,pc_missing_space,MONT ROYAL,0.952
+438154,city_variant_vs_pc,SAINT DOMINIQUE,0.889
+453731,ws_internal_double,,0.0
+629154,city_variant_vs_pc,MONT ROYAL,0.952
+634280,pc_missing_space,,0.0
+4257332,case_all_caps,COTE SAINT LUC,0.88
+4264967,case_all_caps,,0.0
+757578,pc_missing_space,,0.0
+791539,ws_internal_double,,0.0
+2269503,pc_missing_space,,0.0
+2293714,pc_missing_space,,0.0
+6302271,city_has_prov_or_pc,MISSISSAUGA,0.88
+2212986,case_all_caps,,0.0
+1266691,pc_missing_space,,0.0
+2364948,city_variant_vs_pc,SAINT HUBERT,0.857
+2366002,pc_missing_space,,0.0
+1347268,a1_empty,SAINT SEVERIN DE BEAUCE,0.722
+2392747,ws_internal_double,,0.0
+2789159,pc_missing_space,SAINT HYACINTHE,0.889
+1819372,pc_missing_space,,0.0
+2805588,city_variant_vs_pc,SAINT LAURENT,0.87
+1842226,city_variant_vs_pc,SAINT LEONARD,0.87
+2812100,pc_missing_space,,0.0
+2167735,a1_empty,,0.0
+3557553,clean,,0.0
+2899264,pc_missing_space,COTE SAINT LUC,0.88
+2919672,po_box,,0.0
+3223086,pc_missing_space,,0.0
+1630288,a1_empty,,0.0
+1666045,a1_empty,,0.0
+1672983,pc_missing_space,,0.0
+3262995,city_variant_vs_pc,SAINT LEONARD,0.87
+3266966,pc_missing_space,,0.0
+2525828,ws_internal_double,,0.0
+2614936,pc_missing_space,,0.0
+3323765,pc_missing_space,,0.0
+3337294,pc_missing_space;ws_internal_double,,0.0
+3338541,pc_missing_space,,0.0
+3492061,pc_missing_space,,0.0
+3377628,pc_missing_space,MONT ROYAL,0.69
+3592928,pc_missing_space,,0.0
+3389642,pc_missing_space,,0.0
+3605329,city_variant_vs_pc,SAINT LAZARE,0.857
+3410528,ws_internal_double,,0.0
+3428273,ws_internal_double,,0.0
+3524388,pc_missing_space,,0.0
+3499138,a1_empty,,0.0
+4376722,city_variant_vs_pc,SAINT LEONARD,0.87
+6173560,a1_has_unit,,0.0
+6183450,city_variant_vs_pc,SAINT LAURENT,0.87
+3980138,po_box,,0.0
+6397913,city_has_prov_or_pc,OTTAWA,0.8
+6400124,city_conflict_vs_pc,ETOBICOKE,0.375
+6568505,city_variant_vs_pc,SAINT BASILE LE GRAND,0.923
+852309,case_all_caps,,0.0
+875520,pc_missing_space,,0.0
+890332,pc_missing_space,VAUDREUIL DORION,0.72
+991490,pc_missing_space,MONTREAL EST,0.8
+1008773,a1_empty,,0.0
+43346,pc_missing_space,,0.0
+1084119,ws_internal_double,,0.0
+1104161,pc_missing_space,SAINTE GENEVIEVE,0.897
+1140051,pc_missing_space,,0.0
+2060213,a1_empty,,0.0
+1379372,case_all_caps,,0.0
+1417258,ws_internal_double,SAINT GEORGES,0.667
+1426087,pc_missing_space;ws_internal_double,,0.0
+1453734,po_box,,0.0
+1472518,ws_internal_double,SAINT JEROME,0.857
+1897951,ws_internal_double,,0.0
+3126978,city_has_prov_or_pc,CHAMBLY,0.824
+2470187,a1_empty,,0.0
+3138224,pc_missing_space,NORTH YORK,0.353
+2509504,pc_missing_space,MONTREAL,0.214
+2550920,pc_missing_space,,0.0
+3181324,a1_empty,SAINTE THERESE DE GASPE,0.93
+3181391,a1_empty,SAINTE THERESE DE GASPE,0.93
+2555654,pc_missing_space,SAINT LEONARD,0.87
+3188035,pc_missing_space,,0.0
+3191834,pc_missing_space,,0.0
+2596342,pc_missing_space,,0.0
+3329453,pc_missing_space,,0.0
+2623731,city_variant_vs_pc,MONT ROYAL,0.952
+3557979,ws_internal_double,,0.0
+2777720,po_box,,0.0
+2822652,city_typo_vs_pc,SAINTE ANNE DE BELLEVUE,0.85
+2999293,ws_internal_double,HAMMONDS PLAINS,0.091
+3010929,pc_missing_space,SAINT LAURENT,0.69
+3021751,pc_missing_space,GATINEAU,0.167
+3867871,city_typo_vs_pc,SAINT ANDRE AVELLIN,0.919
+3053202,case_all_caps,,0.0
+3065065,ws_internal_double,,0.0
+3077047,ws_internal_double,,0.0
+3078965,city_variant_vs_pc,SAINTE GENEVIEVE,0.897
+6779506,city_variant_vs_pc,SAINT LEONARD,0.87
+4080254,city_variant_vs_pc,SAINT LAURENT,0.87
+4137515,case_all_caps,,0.0
+4327403,case_all_caps,OUTREMONT,0.471
+4472764,clean,,0.0
+6793274,po_box,,0.0
+7169833,a1_has_unit,,0.0
+6810322,clean,,0.0
+2719321,ws_internal_double,SAINT LAURENT,0.87
+6865321,po_box,,0.0
+3594475,city_typo_vs_pc,L ILE BIZARD,0.909
+4363990,case_all_caps,,0.0
+3036405,pc_missing_space,LAVAL,0.526
+6433766,city_conflict_vs_pc,SCARBOROUGH,0.231
+6932002,po_box,,0.0
+3089363,city_variant_vs_pc,SAINT EUSTACHE,0.88
+7797656,care_of,,0.0
+1296442,a2_looks_like_street,COTE SAINT LUC,0.364
+7869380,clean,,0.0
+7911793,a2_looks_like_street,,0.0
+7000626,clean,,0.0
+7982810,city_has_prov_or_pc,VANCOUVER,0.857
+7987986,clean,,0.0
+8263108,po_box,,0.0
+1839098,city_variant_vs_pc,SAINT LEONARD,0.87
+8417881,clean,,0.0
+8635943,city_has_prov_or_pc,OAKVILLE,0.842
+7798130,a2_looks_like_street,,0.0
+8876932,a2_looks_like_street,,0.0
+8491658,clean,,0.0
+2203880,clean,,0.0
+1682938,city_variant_vs_pc,SAINTE MARTINE,0.88
+8987866,city_has_prov_or_pc,CHARLOTTETOWN,0.897
+8745463,a1_has_unit,,0.0
+9277056,clean,,0.0
+7869649,clean,,0.0
+1232185,ws_internal_double,,0.0
+487317,city_typo_vs_pc,L ILE BIZARD,0.909
+9191275,po_box,,0.0
+9208488,a1_has_unit,,0.0
+4538099,clean,,0.0
+9234217,prov_not_code,,0.0
+4424344,city_variant_vs_pc,SAINTE SOPHIE,0.87
+3985334,case_all_caps,,0.0
+1297228,city_variant_vs_pc,SAINT LAMBERT DE LAUZON,0.93
+2627655,ws_internal_double,,0.0
+8803625,a1_has_unit,,0.0
+9487425,a2_looks_like_street,,0.0
+9703993,clean,,0.0
+1886941,case_all_caps,,0.0
+9517685,clean,,0.0
+6883443,case_all_caps,,0.0
+9987223,care_of,,0.0
+9904352,city_variant_vs_pc,SAINTE CECILE DE MASHAM,0.93
+9561170,city_typo_vs_pc,L ILE BIZARD,0.909
+7300395,case_all_caps,,0.0
+9247424,a2_looks_like_street,,0.0
+2188899,city_variant_vs_pc,SAINT HUBERT,0.857
+7276451,a2_looks_like_street,,0.0
+7708084,po_box,,0.0
+6926258,case_all_caps,,0.0
+6009549,city_variant_vs_pc,COTE SAINT LUC,0.88
+8249458,case_all_caps,,0.0
+10395501,case_all_caps,,0.0
+7294972,case_all_caps,,0.0
+10408751,clean,,0.0
+10109363,a1_has_unit,,0.0
+326381,po_box,NORTH YORK,0.353
+10423971,clean,,0.0
+10442186,clean,,0.0
+9839763,clean,,0.0
+7962711,a2_looks_like_street,,0.0
+10675539,po_box,,0.0
+10687740,city_typo_vs_pc,EMBRUN,0.833
+10297399,care_of,,0.0
+10546569,a2_looks_like_street,,0.0
+10709786,city_variant_vs_pc,MONTREAL OUEST,0.889
+8860068,clean,,0.0
+11107755,a2_looks_like_street,,0.0
+7825935,clean,,0.0
+11161989,city_conflict_vs_pc,ETOBICOKE,0.375
+8121869,clean,,0.0
+11166280,a2_looks_like_street,,0.0
+11089544,po_box,,0.0
+11189492,clean,,0.0
+9397396,prov_not_code,PORT AU PORT,0.357
+3476235,city_has_prov_or_pc,PREVOST,0.824
+8341583,clean,,0.0
+11265598,city_conflict_vs_pc,NORTH YORK,0.353
+10722804,prov_not_code,,0.0
+3468151,city_variant_vs_pc,SAINTE AGATHE DES MONTS,0.93
+11289039,prov_not_code,,0.0
+4521048,a2_looks_like_street,,0.0
+11305077,a2_looks_like_street,,0.0
+6881661,clean,,0.0
+12053977,clean,,0.0
+11406248,city_has_prov_or_pc;po_box,,0.0
+11495771,city_has_prov_or_pc,,0.0
+2938863,clean,,0.0
+11594052,city_conflict_vs_pc,ETOBICOKE,0.375
+11624814,a1_has_unit,,0.0
+7216611,city_conflict_vs_pc,NORTH YORK,0.353
+11956795,clean,,0.0
+10690830,po_box,,0.0
+11689193,clean,,0.0
+1220934,ws_internal_double,ROCKCLIFFE,0.125
+11716476,city_typo_vs_pc,TROIS RIVIERES,0.963
+11989367,a1_has_unit,,0.0
+11731181,clean,,0.0
+9263250,city_typo_vs_pc,GLOUCESTER,0.947
+12163349,city_variant_vs_pc,ST ALBERT,0.857
+12171406,city_typo_vs_pc,MISSISSAUGA,0.909
+6647791,case_all_caps,,0.0
+3842380,city_has_prov_or_pc,KITCHENER,0.182
+12187132,city_typo_vs_pc,CALGARY,0.824
+8725039,city_variant_vs_pc,SAINT JEAN DE MATHA,0.914
+11578901,clean,,0.0
+8296081,prov_not_code,WILTONDALE,0.143
+12678969,clean,,0.0
+12323796,city_typo_vs_pc,SAINTE MADELEINE,0.842
+2746476,ws_internal_double,SAINTE THERESE DE GASPE,0.93
+10919365,prov_not_code,,0.0
+11669265,clean,,0.0
+9531530,clean,,0.0
+11081292,clean,,0.0
+12460921,clean,,0.0
+7856903,city_typo_vs_pc,TOTTENHAM,0.941
+12485923,clean,,0.0
+12624711,a2_looks_like_street,EAST YORK,0.375
+11728113,po_box,,0.0
+12771799,prov_not_code,,0.0
+12797631,prov_not_code,WAREHAM CENTREVILLE,0.478
+8159963,a1_has_unit,,0.0
+12590476,clean,,0.0
+12857448,clean,,0.0
+12586355,clean,,0.0
+12938774,clean,,0.0
+12012979,city_typo_vs_pc,RICHMOND HILL,0.897
+8812080,po_box,,0.0
+1565001,po_box,,0.0
+12997118,prov_not_code,,0.0
+10735795,city_conflict_vs_pc,NORTH YORK,0.353
+13046079,care_of,,0.0
+13067548,clean,,0.0
+12978938,po_box,RAVENNA,0.636
+13090825,clean,,0.0
+13429407,city_has_prov_or_pc,SURREY,0.8
+13572641,clean,,0.0
+13578810,clean,,0.0
+9681698,clean,,0.0
+65561,clean,,0.0
+13228177,case_all_caps,EAST YORK,0.375
+13614310,case_all_caps;city_has_prov_or_pc,CONCORD,0.235
+6267025,prov_not_code,,0.0
+9621423,city_typo_vs_pc,VAUDREUIL DORION,0.909
+13249387,a1_has_unit,,0.0
+13272800,city_conflict_vs_pc,HANMER,0.286
+13285821,city_typo_vs_pc,L ILE BIZARD,0.909
+10339636,city_variant_vs_pc,SAINT LAMBERT,0.87
+13320529,a2_looks_like_street,ETOBICOKE,0.375
+13315215,a1_has_unit,,0.0
+13514382,ws_internal_double,,0.0
+2618940,prov_not_code,,0.0
+9503579,city_typo_vs_pc,MAIDSTONE,0.941
+13663175,a1_has_unit,,0.0
+10861553,prov_not_code,,0.0
+13694283,clean,,0.0
+13727009,clean,,0.0
+13740579,case_all_caps,,0.0
+14202023,case_all_caps,,0.0
+13804852,prov_not_code,,0.0
+13502066,a1_has_unit,,0.0
+14344154,a2_looks_like_street,,0.0
+13896161,a2_looks_like_street,,0.0
+2578085,city_variant_vs_pc,SAINT ANDRE AVELLIN,0.914
+14352131,clean,,0.0
+13885551,clean,,0.0
+14235819,city_typo_vs_pc,RICHMOND,0.941
+10238520,clean,,0.0
+11210637,care_of,MILTON STATION,0.6
+14251351,clean,,0.0
+13970698,po_box,,0.0
+13982491,clean,,0.0
+14263171,clean,,0.0
+14263618,city_typo_vs_pc,HAWKESBURY,0.952
+13746879,care_of,,0.0
+14067045,clean,,0.0
+14060598,po_box,,0.0
+11466593,clean,,0.0
+14109171,clean,,0.0
+14113985,prov_not_code,ST JOHN S,0.276
+14156480,care_of,,0.0
+14127714,city_conflict_vs_pc,SCARBOROUGH,0.333
+14136446,a1_has_unit,,0.0
+14138619,clean,,0.0
+14435061,clean,,0.0
+3544222,a1_has_unit,,0.0
+3111024,city_typo_vs_pc,SAINTE MARTHE SUR LE LAC,0.958
+14460634,city_conflict_vs_pc,NEPEAN,0.167
+6039812,care_of,,0.0
+3750540,prov_not_code,,0.0
+10837547,clean,,0.0
+14867327,clean,,0.0
+15161371,clean,,0.0
+9594060,city_typo_vs_pc,SAINT LIN LAURENTIDES,0.837
+14518241,po_box,,0.0
+14521978,clean,,0.0
+14566718,clean,,0.0
+14856236,clean,,0.0
+11708368,clean,,0.0
+14696786,clean,,0.0
+14710070,city_typo_vs_pc,STEINBACH,0.941
+4044240,a2_looks_like_street,,0.0
+9632735,clean,,0.0
+13277933,ws_internal_double,,0.0
+12024209,care_of,,0.0
+14643526,clean,,0.0
+11731629,city_conflict_vs_pc,LASALLE,0.267
+6835295,clean,,0.0
+8212538,a1_has_unit,,0.0
+12669498,city_conflict_vs_pc,CAVAN MONAGHAN,0.231
+14738021,city_has_prov_or_pc,,0.0
+15168821,a2_looks_like_street,,0.0
+9075852,clean,,0.0
+14870182,clean,,0.0
+14841239,city_variant_vs_pc,WEST ST PAUL,0.889
+14872347,clean,,0.0
+14961463,po_box,,0.0
+7074531,city_conflict_vs_pc,SAINT LAURENT,0.381
+15031290,city_conflict_vs_pc,SCARBOROUGH,0.333
+15026539,a1_has_unit,,0.0
+4526937,clean,,0.0
+15102723,clean,,0.0
+14978412,city_conflict_vs_pc,CAMBRIDGE,0.348
+14963920,clean,,0.0
+15411211,clean,,0.0
+15389844,city_typo_vs_pc,L ILE PERROT,0.889
+12568268,a1_has_unit,,0.0
+1916963,ws_internal_double,BECANCOUR,0.667
+7829230,city_conflict_vs_pc,NORTH YORK,0.353
+15299667,ws_internal_double,,0.0
+15497698,ws_edge,,0.0
+9546499,clean,,0.0
+15340934,clean,,0.0
+15353459,clean,,0.0
+15300584,clean,,0.0
+15428637,clean,,0.0
+15344841,city_conflict_vs_pc,NORTH YORK,0.353
+15347670,prov_not_code,,0.0
+15762227,case_all_caps,,0.0
+15729858,a1_has_unit,,0.0
+15392837,clean,,0.0
+11924621,a2_looks_like_street,,0.0
+15567246,po_box,,0.0
+15659230,case_all_caps,,0.0
+15762391,a1_has_unit,SAINT LAURENT,0.381
+15576008,clean,,0.0
+15465907,city_has_prov_or_pc,,0.0
+9735151,care_of,,0.0
+15509220,clean,,0.0
+15680905,clean,,0.0
+10408352,city_typo_vs_pc,BOLTON,0.909
+15646227,clean,,0.0
+15507081,a2_looks_like_street,,0.0
+9371303,clean,,0.0
+15617871,clean,,0.0
+15875544,clean,,0.0
+12735369,care_of,,0.0
+8815453,a2_looks_like_street,,0.0
+10167347,care_of,,0.0
+11269780,clean,,0.0
+14366409,a1_has_unit,,0.0
+13927245,a2_looks_like_street,,0.0
+13255786,clean,,0.0
+16044905,clean,,0.0
+15898188,clean,,0.0
+15973317,care_of,,0.0
+16585680,clean,,0.0
+15964784,city_typo_vs_pc,MISSISSAUGA,0.957
+16488986,clean,,0.0
+16073140,care_of,UNIONVILLE,0.0
+15960983,prov_not_code,,0.0
+15949599,clean,,0.0
+15961076,a1_has_unit,,0.0
+15941466,a2_looks_like_street,,0.0
+16125026,clean,,0.0
+16124542,clean,,0.0
+16404812,clean,,0.0
+16091261,care_of,,0.0
+16012191,city_has_prov_or_pc,,0.0
+16143148,a1_has_unit,,0.0
+16478573,clean,,0.0
+16060625,a2_looks_like_street,,0.0
+15896347,prov_not_code,,0.0
+10763888,clean,,0.0
+10724670,care_of,,0.0
+13142281,clean,,0.0
+4457668,care_of,,0.0
+15237122,a1_has_unit,,0.0
+8387087,case_all_caps,,0.0
+16187544,clean,,0.0
+15169917,po_box,,0.0
+16363580,clean,,0.0
+16326501,clean,,0.0
+16431011,clean,,0.0
+16284744,clean,,0.0
+14181638,a2_looks_like_street,NORTH YORK,0.353
+16299121,a2_looks_like_street,,0.0
+7956100,ws_edge,,0.0
+10398012,a1_has_unit,,0.0
+13781356,clean,,0.0
+16639861,a1_has_unit,,0.0
+15054494,clean,,0.0
+14046285,city_conflict_vs_pc,ETOBICOKE,0.375
+16213766,case_all_caps,,0.0
+15764963,a2_looks_like_street,,0.0
+12067145,care_of,,0.0
+16574271,clean,,0.0
+16355064,city_conflict_vs_pc,SCARBOROUGH,0.333
+16263631,city_conflict_vs_pc,EAST YORK,0.375
+16275478,city_conflict_vs_pc,KANATA,0.632
+16523285,a1_has_unit,NORTH YORK,0.353
+16525644,clean,,0.0
+16316760,prov_not_code,,0.0
+13179541,clean,,0.0
+16254993,care_of,KANATA,0.333
+16535844,clean,,0.0
+16377866,care_of,,0.0
+16385991,city_has_prov_or_pc,,0.0
+16554431,clean,,0.0
+16575773,clean,,0.0
+16368361,city_conflict_vs_pc,ETOBICOKE,0.375
+15467888,a1_has_unit,,0.0
+16537481,clean,,0.0
+16441343,clean,,0.0
+17032871,clean,,0.0
+16727760,city_typo_vs_pc,MARKHAM,0.833
+16773214,clean,,0.0
+2426501,clean,,0.0
+17032790,city_typo_vs_pc,FORT WILLIAM FIRST NATION,0.98
+16647227,clean,,0.0
+16610421,ws_internal_double,,0.0
+11300873,care_of,,0.0
+11089617,care_of,,0.0
+17051581,city_has_prov_or_pc,,0.0
+16698476,care_of,,0.0
+16747221,a2_looks_like_street,,0.0
+3696880,care_of,,0.0
+16782787,clean,,0.0
+16642187,city_conflict_vs_pc,MANOTICK,0.286
+16634508,clean,,0.0
+15795222,clean,,0.0
+16843654,case_all_caps,NEW WESTMINSTER,0.095
+17228911,city_conflict_vs_pc,ORLEANS,0.308
+2171775,care_of,,0.0
+16922899,city_variant_vs_pc,MONTREAL OUEST,0.889
+17070594,clean,,0.0
+17011873,a1_has_unit,,0.0
+14543327,clean,,0.0
+14554388,care_of,,0.0
+17406592,clean,,0.0
+16959296,clean,,0.0
+16965245,clean,,0.0
+12313316,clean,,0.0
+16816959,prov_not_code,,0.0
+17279604,clean,,0.0
+17086253,clean,,0.0
+17045867,clean,,0.0
+17243537,clean,,0.0
+16869718,a1_has_unit,ORLEANS,0.308
+10526703,clean,,0.0
+16972021,prov_not_code,,0.0
+17275463,clean,,0.0
+15209340,clean,,0.0
+17266570,case_all_caps,,0.0
+16340091,clean,,0.0
+17083866,clean,,0.0
+17148933,clean,,0.0
+17127618,prov_not_code,,0.0
+16453601,care_of,,0.0
+16748309,clean,,0.0
+13188264,clean,,0.0
+17792948,a2_looks_like_street,,0.0
+17333757,prov_not_code,,0.0
+363308,city_has_prov_or_pc,,0.0
+15278350,clean,,0.0
+17371829,clean,,0.0
+14578741,clean,,0.0
+16260055,care_of,,0.0
+15267480,a2_looks_like_street,,0.0
+13434095,clean,,0.0
+10369144,a2_looks_like_street,,0.0
+17350597,clean,,0.0
+17297246,clean,,0.0
+17958927,clean,,0.0
+2731991,clean,,0.0
+17394519,prov_not_code,,0.0
+17330286,a1_has_unit,,0.0
+17290721,clean,,0.0
+11576976,clean,,0.0
+11071653,a1_has_unit,NEPEAN,0.167
+6147194,prov_not_code,,0.0
+17500017,clean,,0.0
+18072663,clean,,0.0
+17608357,clean,,0.0
+12225581,clean,,0.0
+17927258,case_all_caps,,0.0
+16673333,prov_not_code,,0.0
+7266375,city_variant_vs_pc,SAINT HYACINTHE,0.889
+17521260,clean,,0.0
+17463065,city_has_prov_or_pc,,0.0
+17467184,clean,,0.0
+18080267,clean,,0.0
+12166046,a2_looks_like_street,,0.0
+17842643,clean,,0.0
+17927223,a2_looks_like_street,,0.0
+2548747,a1_has_unit,,0.0
+17477759,clean,,0.0
+11694324,clean,,0.0
+17600500,clean,,0.0
+18053740,clean,,0.0
+17746407,clean,,0.0
+13865843,case_all_caps,,0.0
+11551515,case_all_caps,,0.0
+12300591,care_of,,0.0
+16760325,city_conflict_vs_pc,NORTH YORK,0.353
+17556594,city_has_prov_or_pc,HALIFAX,0.583
+4460553,city_typo_vs_pc,MONTREAL,0.933
+14756461,a1_has_unit,,0.0
+13167062,clean,,0.0
+17659075,city_has_prov_or_pc,,0.0
+17761759,prov_not_code,,0.0
+17757298,clean,,0.0
+16793711,clean,,0.0
+17848951,prov_not_code,,0.0
+4308638,city_typo_vs_pc,SAINTE MADELEINE,0.842
+17798415,care_of,,0.0
+17785241,clean,,0.0
+17745567,clean,,0.0
+17853891,case_all_caps,,0.0
+17710208,a1_has_unit,,0.0
+17039972,care_of,,0.0
+17724233,clean,,0.0
+17874324,city_conflict_vs_pc,TOTTENHAM,0.273
+17763441,clean,,0.0
+18066710,clean,,0.0
+17670745,case_all_caps,,0.0
+11229010,clean,,0.0
+17693265,prov_not_code,PORT REXTON,0.261
+14641523,a2_looks_like_street,,0.0
+14850475,a2_looks_like_street,,0.0
+17918135,clean,,0.0
+18080054,clean,,0.0
+17935561,clean,,0.0
+18065420,a1_has_unit,,0.0
+14005147,clean,,0.0
+75558,ws_internal_double,,0.0
+144860,city_variant_vs_pc,BAIE SAINT PAUL,0.889
+157708,a1_empty,SAINT LUDGER,0.857
+165522,pc_missing_space,,0.0
+220591,city_variant_vs_pc,SAINTE CLAIRE,0.87
+1172336,pc_missing_space,SAINT MICHEL,0.857
+264393,ws_internal_double,,0.0
+413381,ws_internal_double,SAINT LAMBERT,0.87
+1217984,ws_internal_double,,0.0
+1242580,case_all_caps,,0.0
+541371,ws_internal_double,,0.0
+559253,pc_missing_space,,0.0
+816876,city_variant_vs_pc,SAINTE AGATHE DES MONTS,0.93
+663352,a1_empty,,0.0
+680184,ws_internal_double,,0.0
+694959,pc_missing_space,SAINT LAURENT,0.87
+714968,ws_internal_double,SAINT JEAN SUR RICHELIEU,0.452
+760633,pc_missing_space,CARIGNAN,0.571
+2254026,pc_missing_space,,0.0
+2310996,ws_internal_double,,0.0
+6304648,case_all_caps,YORK,0.364
+2330679,a1_empty,,0.0
+2346931,ws_internal_double,,0.0
+2347083,ws_internal_double,,0.0
+6379923,city_has_prov_or_pc,,0.0
+1319876,pc_missing_space,,0.0
+1636391,pc_missing_space,,0.0
+1646516,city_variant_vs_pc,SAINTE MARTINE,0.88
+1674340,city_variant_vs_pc,SAINT HYACINTHE,0.889
+2740621,case_all_caps,,0.0
+1731904,pc_missing_space,,0.0
+1820028,ws_internal_double,,0.0
+2177498,case_all_caps,,0.0
+2842122,ws_internal_double,,0.0
+3516172,pc_missing_space,,0.0
+2906228,ws_internal_double,,0.0
+2910713,city_variant_vs_pc,SAINT ADOLPHE D HOWARD,0.927
+196967,pc_missing_space;ws_internal_double,,0.0
+714861,ws_internal_double,MANAWAN,0.435
+3241505,pc_missing_space,,0.0
+2182939,ws_internal_double,,0.0
+2291207,a1_empty,,0.0
+3311139,case_all_caps,,0.0
+3168751,case_all_caps,,0.0
+3293271,pc_missing_space,,0.0
+3376915,po_box,,0.0
+3491412,a1_empty,,0.0
+3345653,city_variant_vs_pc,SAINT LAMBERT,0.87
+3578798,city_variant_vs_pc,SAINT MARC SUR RICHELIEU,0.933
+3369251,pc_missing_space,,0.0
+3601188,a1_empty,,0.0
+3424782,pc_missing_space,,0.0
+3645738,city_typo_vs_pc,L ILE BIZARD,0.909
+3453286,po_box,,0.0
+3488187,prov_not_code,WABUSH,0.571
+4208234,ws_internal_double,,0.0
+4352521,case_all_caps,,0.0
+1013718,ws_internal_double,,0.0
+4365852,po_box,,0.0
+3947149,city_has_prov_or_pc,ETOBICOKE,0.182
+3950182,po_box,,0.0
+6189199,city_typo_vs_pc,CAISTOR CENTRE,0.963
+6196543,a2_looks_like_street;po_box,CARDINAL,0.667
+840441,pc_missing_space,,0.0
+841161,po_box,,0.0
+4166990,prov_not_code,,0.0
+878995,pc_missing_space,,0.0
+904791,po_box,,0.0
+973785,pc_missing_space,,0.0
+2433648,pc_missing_space,,0.0
+1913409,po_box,,0.0
+6711677,po_box,,0.0
+20931,case_all_caps,,0.0
+848948,city_has_prov_or_pc,MONT ROYAL,0.833
+875228,city_typo_vs_pc,CHUTE AUX OUTARDES,0.973
+2022737,a1_empty,,0.0
+2048621,ws_internal_double,,0.0
+1390066,pc_missing_space,,0.0
+1392123,case_all_caps,,0.0
+1412001,po_box,SAINT LEONARD D ASTON,0.923
+1414135,ws_internal_double,,0.0
+1521730,pc_missing_space,,0.0
+1545728,pc_missing_space,,0.0
+2407132,pc_malformed,,0.0
+1739981,pc_missing_space,,0.0
+2467984,a1_empty,,0.0
+2470454,ws_internal_double,SAINTE MADELEINE,0.897
+2540681,city_variant_vs_pc,SAINT LEONARD,0.87
+2547473,pc_missing_space,,0.0
+2581221,ws_internal_double,L ILE BIZARD,0.909
+2632667,po_box,,0.0
+2653311,pc_missing_space,,0.0
+3794466,city_variant_vs_pc,SAINT LAMBERT,0.87
+2842696,case_all_caps,,0.0
+2867745,pc_missing_space,,0.0
+3809897,pc_malformed,,0.0
+3824632,a2_looks_like_street,,0.0
+2963698,pc_missing_space,SAINT LAURENT,0.87
+3849961,case_all_caps,,0.0
+3021181,pc_missing_space,LAVAL,0.0
+3046958,pc_missing_space,SAINT LEONARD,0.87
+3931137,case_all_caps,,0.0
+6074286,city_has_prov_or_pc,PIERREFONDS,0.0
+6011110,a2_looks_like_street,NORTH YORK,0.353
+6089038,po_box,,0.0
+4059930,po_box,,0.0
+6155073,city_variant_vs_pc,COTE SAINT LUC,0.88
+4130804,po_box,,0.0
+6426298,city_has_prov_or_pc,VANIER,0.25
+6431771,city_variant_vs_pc,NORTH YORK,0.947
+4178904,po_box,,0.0
+4194284,po_box,,0.0
+4465741,city_has_prov_or_pc,,0.0
+6772226,clean,,0.0
+6772706,clean,,0.0
+6871313,city_variant_vs_pc,SAINT LEONARD,0.87
+6880258,clean,,0.0
+7284985,city_conflict_vs_pc,STITTSVILLE,0.235
+7030487,clean,,0.0
+4466306,po_box,,0.0
+2277565,po_box,OTTER LAKE,0.556
+7865929,po_box,,0.0
+4278607,city_typo_vs_pc,METCALFE,0.875
+3408523,city_variant_vs_pc,SAINT LAURENT,0.87
+4331648,case_all_caps,GLOUCESTER,0.25
+6458459,a1_has_unit,,0.0
+7555016,clean,,0.0
+3750558,prov_not_code,,0.0
+9136606,case_all_caps,,0.0
+8101434,city_typo_vs_pc,L ILE BIZARD,0.909
+8235384,clean,,0.0
+4191994,ws_internal_double,,0.0
+2213737,city_typo_vs_pc,SAINT BASILE LE GRAND,0.895
+8333491,city_has_prov_or_pc,EDMONTON,0.842
+8217378,clean,,0.0
+2033372,po_box,,0.0
+8347727,clean,,0.0
+8170410,po_box,,0.0
+8019363,case_all_caps,VANIER,0.167
+8261504,clean,,0.0
+8228949,prov_not_code,,0.0
+632473,ws_internal_double,,0.0
+7688750,clean,,0.0
+9624686,city_variant_vs_pc,COTE SAINT LUC,0.88
+8409293,clean,,0.0
+8446709,city_has_prov_or_pc,,0.0
+9009574,a2_looks_like_street,,0.0
+8481261,clean,,0.0
+8771189,clean,,0.0
+6709427,clean,,0.0
+8589950,city_variant_vs_pc,BARRYS BAY,0.952
+9118535,city_has_prov_or_pc,WOODBRIDGE,0.87
+9786678,city_has_prov_or_pc,,0.0
+9169288,clean,,0.0
+8104204,city_typo_vs_pc,L ILE BIZARD,0.909
+9105204,care_of,,0.0
+6339000,city_has_prov_or_pc,,0.0
+9047212,a2_looks_like_street,,0.0
+2025493,city_conflict_vs_pc,LASALLE,0.267
+8863075,clean,,0.0
+7581157,clean,,0.0
+9085645,clean,,0.0
+9264361,clean,,0.0
+10266957,city_has_prov_or_pc,BRANTFORD,0.857
+1810049,clean,,0.0
+9701630,case_all_caps,NORTH YORK,0.353
+9472924,city_conflict_vs_pc,YORK,0.364
+9487794,clean,,0.0
+8490341,po_box,,0.0
+9510923,a2_looks_like_street,NORTH YORK,0.353
+9536728,city_typo_vs_pc,L ILE BIZARD,0.909
+9603352,ws_internal_double,EAST YORK,0.375
+4001958,case_all_caps,,0.0
+3935418,clean,,0.0
+7774729,city_has_prov_or_pc,,0.0
+9653724,city_typo_vs_pc,ELIZABETHTOWN,0.923
+7668872,case_all_caps,,0.0
+9904131,prov_not_code,,0.0
+7099819,city_has_prov_or_pc,MARKHAM,0.824
+9692045,prov_not_code,,0.0
+10075817,city_variant_vs_pc,MONTREAL OUEST,0.889
+10400262,city_conflict_vs_pc,WOODBRIDGE,0.118
+10095257,city_has_prov_or_pc,,0.0
+10106968,clean,,0.0
+10124885,clean,,0.0
+8796351,a1_has_unit,NORTH YORK,0.353
+10640239,city_has_prov_or_pc,,0.0
+10486892,a2_looks_like_street;care_of,,0.0
+3046079,po_box,,0.0
+10497312,case_all_caps,,0.0
+10511714,case_all_caps,,0.0
+10372757,clean,,0.0
+6168281,clean,,0.0
+9311602,po_box,,0.0
+10567744,city_conflict_vs_pc,ETOBICOKE,0.375
+10580210,clean,,0.0
+10584916,city_variant_vs_pc,COTE SAINT LUC,0.88
+8672156,clean,,0.0
+11309358,prov_not_code,,0.0
+10319015,prov_not_code,,0.0
+8104115,city_conflict_vs_pc,SAINT LEONARD,0.286
+11320572,clean,,0.0
+8857644,city_conflict_vs_pc,GLOUCESTER,0.25
+6953808,clean,,0.0
+6506496,clean,,0.0
+9118675,clean,,0.0
+10882623,prov_not_code,,0.0
+11181653,a2_looks_like_street,,0.0
+10756644,po_box,,0.0
+11206427,prov_not_code,,0.0
+10934771,a2_looks_like_street,,0.0
+3361012,a2_looks_like_street,,0.0
+10835684,prov_not_code,,0.0
+11042122,a1_has_unit,,0.0
+1920316,case_all_caps,,0.0
+11050508,clean,,0.0
+9990631,city_has_prov_or_pc,,0.0
+9387382,a2_looks_like_street,,0.0
+11446312,a2_looks_like_street,,0.0
+1462121,city_typo_vs_pc,SAINT LAZARE,0.96
+11483145,po_box,,0.0
+11495658,city_has_prov_or_pc,,0.0
+9371915,city_variant_vs_pc,SAINT AUGUSTIN DE DESMAURES,0.941
+1939904,ws_internal_double,,0.0
+9385452,a2_looks_like_street,,0.0
+9349227,city_conflict_vs_pc,ETOBICOKE,0.375
+9325824,a2_looks_like_street,,0.0
+6170153,clean,,0.0
+10568201,care_of,,0.0
+11666673,clean,,0.0
+11680072,po_box,,0.0
+11680692,clean,,0.0
+8351546,clean,,0.0
+3996263,case_all_caps,,0.0
+11749021,clean,,0.0
+11107666,city_typo_vs_pc,NORTH YORK,0.87
+12026147,clean,,0.0
+11795139,a1_has_unit,,0.0
+4163184,a1_has_unit,,0.0
+12217937,city_variant_vs_pc,MONT ROYAL,0.952
+12831708,city_conflict_vs_pc,HAMILTON,0.273
+12280353,city_variant_vs_pc,ST THOMAS,0.857
+9781404,a2_looks_like_street,,0.0
+2500116,ws_internal_double,,0.0
+8681791,clean,,0.0
+12159988,a1_has_unit,YORK,0.364
+12623218,city_has_prov_or_pc;city_typo_vs_pc,TORONTO,0.824
+12734141,clean,,0.0
+7690037,prov_not_code,,0.0
+12460106,city_typo_vs_pc,SAINTE MADELEINE,0.842
+9067175,care_of,,0.0
+3710084,city_has_prov_or_pc,TORONTO,0.824
+12529921,clean,,0.0
+8846421,clean,,0.0
+4118278,a2_looks_like_street,,0.0
+6951350,city_variant_vs_pc,SAINTE ANNE DES PLAINES,0.978
+12921201,clean,,0.0
+12480875,clean,,0.0
+12937379,a1_has_unit,NORTH YORK,0.353
+12937565,a1_has_unit,,0.0
+12945428,city_variant_vs_pc,MONTREAL OUEST,0.889
+9400311,clean,,0.0
+12978351,case_all_caps,,0.0
+13545636,case_all_caps,,0.0
+12980941,city_typo_vs_pc,ORLEANS,0.857
+12969891,city_conflict_vs_pc,NORTH YORK,0.353
+12976897,city_conflict_vs_pc,SCARBOROUGH,0.333
+13013553,a2_looks_like_street,,0.0
+1298291,a2_looks_like_street,,0.0
+9626867,city_variant_vs_pc,LASALLE,0.933
+13407942,city_typo_vs_pc,RICHMOND HILL,0.897
+13041671,city_typo_vs_pc,KLEINBURG,0.889
+13429687,clean,,0.0
+11202910,clean,,0.0
+13092704,clean,,0.0
+13088286,prov_not_code,CONCEPTION BAY SOUTH,0.261
+11177559,a2_looks_like_street,,0.0
+10420743,clean,,0.0
+13131122,clean,,0.0
+13452514,clean,,0.0
+2388995,city_variant_vs_pc,SAINT JEROME,0.857
+311880,clean,,0.0
+11023233,prov_not_code,,0.0
+13463494,clean,,0.0
+9804889,a1_has_unit,,0.0
+9787976,city_has_prov_or_pc,GATINEAU,0.842
+13233341,city_variant_vs_pc,SAULT STE MARIE,0.966
+13251411,prov_not_code,NORMANS COVE,0.686
+13500764,prov_not_code,HILLVIEW,0.111
+10355941,clean,,0.0
+13292843,clean,,0.0
+13293874,clean,,0.0
+13628311,clean,,0.0
+11799703,ws_edge,,0.0
+13338592,case_all_caps,,0.0
+13662039,city_has_prov_or_pc,,0.0
+13679730,city_typo_vs_pc,NEPEAN,0.833
+14198069,city_has_prov_or_pc,,0.0
+6326242,a2_looks_like_street,,0.0
+1940660,city_variant_vs_pc,SAINT SAUVEUR,0.87
+13815901,care_of,,0.0
+13818233,clean,,0.0
+8606854,prov_not_code,,0.0
+13827305,clean,,0.0
+9048421,city_typo_vs_pc,ORANGEVILLE,0.88
+13870901,city_typo_vs_pc,SPRINGWATER,0.846
+13865096,a1_has_unit,,0.0
+13887782,clean,,0.0
+13889742,clean,,0.0
+14148819,clean,,0.0
+14333420,clean,,0.0
+14363221,city_variant_vs_pc,SAINT LAURENT,0.87
+7525605,city_variant_vs_pc,SAINTE JULIE,0.957
+12973871,po_box,,0.0
+14379420,clean,,0.0
+8465932,case_all_caps,,0.0
+13253546,clean,,0.0
+14398335,clean,,0.0
+14092261,clean,,0.0
+14097050,clean,,0.0
+14097777,ws_internal_double,,0.0
+9762752,city_has_prov_or_pc,MISSISSAUGA,0.88
+14132327,clean,,0.0
+10177245,ws_edge,EDMONTON,0.842
+14450469,clean,,0.0
+14493249,care_of,,0.0
+14679563,clean,,0.0
+12009595,city_conflict_vs_pc,NORTH YORK,0.353
+14738926,clean,,0.0
+14514394,a1_has_unit,,0.0
+12875811,clean,,0.0
+14521269,a2_looks_like_street,SCARBOROUGH,0.333
+11200780,a2_looks_like_street,,0.0
+10882968,a1_has_unit,,0.0
+14758536,a2_looks_like_street,,0.0
+10993565,clean,,0.0
+15185254,clean,,0.0
+15020549,city_conflict_vs_pc,ETOBICOKE,0.375
+14616936,clean,,0.0
+15129036,clean,,0.0
+14959507,a2_looks_like_street,,0.0
+15080428,clean,,0.0
+14751868,clean,,0.0
+12569370,clean,,0.0
+14839391,clean,,0.0
+14737156,prov_not_code,,0.0
+15188547,po_box,,0.0
+14800583,case_all_caps,,0.0
+14750853,clean,,0.0
+14815688,clean,,0.0
+14852451,clean,,0.0
+14822200,city_variant_vs_pc,RICHMOND HILL,0.96
+12080516,clean,,0.0
+15138850,clean,,0.0
+15040175,city_conflict_vs_pc,SCARBOROUGH,0.333
+15098777,clean,,0.0
+15047340,clean,,0.0
+15059119,prov_not_code,ST GEORGES,0.737
+15235014,clean,,0.0
+15389968,city_has_prov_or_pc,,0.0
+15873860,clean,,0.0
+13181430,po_box,,0.0
+15309751,city_has_prov_or_pc,MISSISSAUGA,0.88
+15298172,city_typo_vs_pc,CALGARY,0.857
+15691940,city_conflict_vs_pc,SCARBOROUGH,0.333
+8911827,a2_looks_like_street,,0.0
+11527541,case_all_caps,ETOBICOKE,0.375
+15149908,clean,,0.0
+15207274,po_box,,0.0
+15795397,clean,,0.0
+15804990,a1_has_unit,,0.0
+15237807,clean,,0.0
+9856579,clean,,0.0
+12048698,care_of,,0.0
+15854547,clean,,0.0
+15291763,clean,,0.0
+11799738,a1_has_unit,,0.0
+15227674,clean,,0.0
+13948994,clean,,0.0
+12829185,case_all_caps,,0.0
+12711141,prov_not_code,PETTY HARBOUR,0.684
+15788587,clean,,0.0
+15442826,clean,,0.0
+11887041,a2_looks_like_street,,0.0
+15656524,city_conflict_vs_pc,SCARBOROUGH,0.333
+15442061,clean,,0.0
+11983423,a1_has_unit,,0.0
+11582038,a1_has_unit,,0.0
+15439396,clean,,0.0
+15136954,clean,,0.0
+13758826,clean,,0.0
+15632447,clean,,0.0
+15462738,po_box,,0.0
+15563569,clean,,0.0
+12152371,clean,,0.0
+15622115,prov_not_code,,0.0
+15144957,clean,,0.0
+15682053,clean,,0.0
+15890012,city_typo_vs_pc,MISSISSAUGA,0.909
+15890713,clean,,0.0
+15677661,city_typo_vs_pc,BRAMPTON,0.875
+14227476,city_has_prov_or_pc,NORTH YORK,0.286
+10618667,clean,,0.0
+7341881,po_box,,0.0
+15076722,clean,,0.0
+16559514,clean,,0.0
+16500901,prov_not_code,,0.0
+15983975,a1_has_unit,,0.0
+16115403,clean,,0.0
+11679155,care_of,,0.0
+16574815,city_variant_vs_pc,ST ISIDORE,0.87
+16038051,clean,,0.0
+16089216,a1_has_unit,SAINT LEONARD,0.87
+10688983,ws_edge,,0.0
+16062695,city_has_prov_or_pc,,0.0
+16033121,city_has_prov_or_pc,,0.0
+16142991,clean,,0.0
+16120911,care_of,,0.0
+8885885,clean,,0.0
+16015417,prov_not_code,,0.0
+372757,a1_has_unit,QUEBEC,0.706
+16139523,clean,,0.0
+16420095,clean,,0.0
+16491685,po_box,,0.0
+16580289,case_all_caps,,0.0
+15875943,city_variant_vs_pc,ST JOHN S,0.941
+16101151,clean,,0.0
+16289371,po_box,,0.0
+14236831,care_of,,0.0
+8735328,a2_looks_like_street,,0.0
+9280731,ws_internal_double,,0.0
+4194845,city_conflict_vs_pc,LASALLE,0.267
+8892423,city_has_prov_or_pc,,0.0
+16343694,clean,,0.0
+12416361,city_variant_vs_pc,RICHMOND HILL,0.96
+15295947,clean,,0.0
+16359205,clean,,0.0
+13680096,clean,,0.0
+16268072,clean,,0.0
+16218270,clean,,0.0
+16148859,city_has_prov_or_pc,MISSISSAUGA,0.88
+16339891,care_of,,0.0
+16110959,clean,,0.0
+16180744,clean,,0.0
+16283845,a2_looks_like_street,,0.0
+16646051,a1_has_unit,,0.0
+9042717,care_of,,0.0
+14277562,city_has_prov_or_pc,,0.0
+12857197,a1_has_unit,,0.0
+16503128,a1_has_unit,,0.0
+11747428,clean,,0.0
+16542140,care_of,,0.0
+16524044,prov_not_code,PORTUGAL COVE ST PHILIPS,0.98
+7604351,care_of,,0.0
+16424988,clean,,0.0
+16493157,clean,,0.0
+11111442,city_has_prov_or_pc,,0.0
+16787100,clean,,0.0
+17132794,clean,,0.0
+4137591,city_typo_vs_pc,SAINT JEAN SUR RICHELIEU,0.909
+9496947,clean,,0.0
+17156308,city_conflict_vs_pc,CONCORD,0.143
+8860408,po_box,,0.0
+16762140,city_has_prov_or_pc,BRAMPTON,0.593
+13898962,clean,,0.0
+10001350,clean,,0.0
+17147937,a2_looks_like_street,,0.0
+14817605,clean,,0.0
+11548875,care_of,NEPEAN,0.167
+9000216,prov_not_code,,0.0
+14970489,clean,,0.0
+11302060,clean,,0.0
+16787177,city_conflict_vs_pc,SCARBOROUGH,0.333
+17175761,prov_not_code,,0.0
+16735592,clean,,0.0
+16737587,prov_not_code,,0.0
+16971245,city_conflict_vs_pc,SAINT LAURENT,0.381
+16927092,clean,,0.0
+17076851,case_all_caps,,0.0
+13300412,care_of,,0.0
+12306972,clean,,0.0
+16970893,a1_has_unit,,0.0
+16852084,clean,,0.0
+16071082,clean,,0.0
+17340109,clean,,0.0
+17112459,care_of,,0.0
+16900747,clean,,0.0
+16952003,a1_has_unit,,0.0
+17338481,prov_not_code,,0.0
+16992765,clean,,0.0
+4418433,clean,,0.0
+6838260,city_variant_vs_pc,MCKEES MILLS,0.96
+16914853,prov_not_code,,0.0
+16940960,a1_has_unit,,0.0
+2389495,po_box,,0.0
+15847419,clean,,0.0
+14378105,prov_not_code,,0.0
+17346930,clean,,0.0
+16902251,city_has_prov_or_pc;city_typo_vs_pc,PORT ELGIN,0.87
+16898611,prov_not_code,,0.0
+17068859,city_conflict_vs_pc,STITTSVILLE,0.235
+17134622,ws_internal_double,,0.0
+17081928,clean,,0.0
+17083769,case_all_caps,EAST YORK,0.375
+13419690,clean,,0.0
+17153791,care_of,,0.0
+13233944,clean,,0.0
+17241968,clean,,0.0
+6527124,city_variant_vs_pc,SAINT LAURENT,0.87
+17242000,clean,,0.0
+17061277,a1_has_unit,,0.0
+14179382,clean,,0.0
+17031530,clean,,0.0
+17133189,clean,,0.0
+17295022,clean,,0.0
+17905262,a2_looks_like_street,,0.0
+17301782,clean,,0.0
+9418849,city_has_prov_or_pc,,0.0
+17901551,a1_has_unit,,0.0
+17426861,clean,,0.0
+18048681,a2_looks_like_street,,0.0
+15155673,city_conflict_vs_pc,MAPLE,0.167
+17409745,clean,,0.0
+17264321,clean,,0.0
+17361823,clean,,0.0
+17633645,clean,,0.0
+17593252,clean,,0.0
+17670150,clean,,0.0
+17520557,clean,,0.0
+17458932,clean,,0.0
+17648995,care_of,,0.0
+17926499,clean,,0.0
+17479026,clean,,0.0
+17501382,care_of,,0.0
+17604955,clean,,0.0
+9539174,care_of,,0.0
+14362462,a1_has_unit,,0.0
+357804,clean,,0.0
+12105322,clean,,0.0
+17582811,clean,,0.0
+18087873,clean,,0.0
+11283936,city_has_prov_or_pc;ws_edge,MARKHAM,0.824
+17485921,clean,,0.0
+14485271,city_typo_vs_pc,ETOBICOKE,0.889
+17719019,clean,,0.0
+17846207,city_has_prov_or_pc,,0.0
+15764831,clean,,0.0
+17964587,a1_has_unit,,0.0
+17719141,clean,,0.0
+9975985,case_all_caps,STOUGHTON,0.323
+8876045,clean,,0.0
+18091480,clean,,0.0
+17824807,city_conflict_vs_pc,NEPEAN,0.167
+17678819,clean,,0.0
+12659913,clean,,0.0
+16981275,clean,,0.0
+17795718,prov_not_code,,0.0
+17862644,a1_has_unit,NORTH YORK,0.353
+17623151,clean,,0.0
+17837992,city_has_prov_or_pc,GALIANO ISLAND,0.903
+17727836,care_of,,0.0
+17745915,clean,,0.0
+17702663,prov_not_code,,0.0
+17847777,prov_not_code,MIDDLE COVE,0.524
+17675429,a2_looks_like_street,,0.0
+14720717,clean,,0.0
+18086656,a1_has_unit,,0.0
+14036603,a1_has_unit,,0.0
+18007322,prov_not_code,CLARKES BEACH,0.963
+17948239,clean,,0.0
+17951876,clean,,0.0
+16716989,city_conflict_vs_pc,MAPLE,0.167
+18110689,clean,,0.0
+17930801,clean,,0.0
+18046336,clean,,0.0
+18002568,clean,,0.0
+12503778,clean,,0.0
+4159268,a2_looks_like_street,,0.0
+17072953,a1_has_unit,,0.0
+17992025,clean,,0.0
+18040770,po_box,,0.0
+11418459,city_variant_vs_pc,NORTH YORK,0.947
+1134698,ws_internal_double,,0.0
+1165135,ws_internal_double,SAINT LAURENT,0.87
+311375,ws_internal_double,,0.0
+321460,a1_has_unit,,0.0
+321672,pc_missing_space,,0.0
+475572,ws_internal_double,,0.0
+1255592,ws_internal_double,,0.0
+636215,ws_internal_double,,0.0
+657794,city_variant_vs_pc,SAINT LAURENT,0.87
+1649108,pc_missing_space,,0.0
+2234459,po_box,,0.0
+2311755,pc_missing_space,,0.0
+6332200,po_box,,0.0
+2350254,pc_missing_space,SAINT JULES,0.19
+1344129,pc_missing_space,,0.0
+1659901,pc_missing_space,,0.0
+2702436,pc_missing_space,SAINT LEONARD,0.87
+2739453,pc_missing_space,,0.0
+2757036,pc_missing_space,,0.0
+1818783,ws_internal_double,,0.0
+3526101,pc_missing_space,,0.0
+3503143,case_all_caps,,0.0
+2877929,ws_internal_double,MONTREAL,0.762
+3554406,po_box,,0.0
+2891107,ws_internal_double,,0.0
+3203271,city_typo_vs_pc,MONTREAL NORD,0.889
+3205533,case_all_caps,,0.0
+3265706,ws_internal_double,,0.0
+2377578,pc_missing_space,,0.0
+2612488,ws_internal_double,,0.0
+3296083,ws_internal_double,MONT ROYAL,0.952
+3348415,pc_missing_space,,0.0
+3358623,pc_malformed,,0.0
+3592961,ws_internal_double,,0.0
+3391795,case_all_caps,,0.0
+3392601,ws_internal_double,,0.0
+3409481,po_box,,0.0
+3454541,ws_internal_double,,0.0
+3457150,city_variant_vs_pc,SAINT ANDRE D ARGENTEUIL,0.933
+3484505,ws_internal_double,,0.0
+4205022,city_variant_vs_pc,SAINT LAURENT,0.87
+3749339,case_all_caps,,0.0
+1006444,pc_missing_space,BROSSARD,0.64
+4397606,city_conflict_vs_pc,COTE SAINT LUC,0.364
+4405447,city_variant_vs_pc,COTE SAINT LUC,0.88
+3947670,city_conflict_vs_pc,NORTH YORK,0.353
+6170111,city_variant_vs_pc,SAINT LAURENT,0.87
+3968278,city_typo_vs_pc,L ILE PERROT,0.909
+6209670,po_box,,0.0
+6673155,prov_not_code,,0.0
+1982435,pc_missing_space,,0.0
+723681,po_box,,0.0
+1087886,city_has_prov_or_pc,SAINT JOSEPH DU LAC,0.842
+2060205,a1_empty,,0.0
+1377078,pc_missing_space,,0.0
+2086921,pc_missing_space,,0.0
+2100991,pc_missing_space,,0.0
+1506927,ws_internal_double,,0.0
+1533614,city_variant_vs_pc,SAINTE CATHERINE DE HATLEY,0.939
+2411989,ws_internal_double,,0.0
+2464586,pc_missing_space;ws_internal_double,MONT ROYAL,0.778
+2557347,ws_internal_double,SAINT EUSTACHE,0.88
+3242986,pc_missing_space,MONT SAINT HILAIRE,0.909
+2627515,a1_empty,,0.0
+2695286,pc_missing_space,,0.0
+3831272,city_variant_vs_pc,ST FRANCOIS XAVIER DE BROMPTON,0.952
+3050114,pc_missing_space,,0.0
+3054551,pc_missing_space,,0.0
+3080129,city_variant_vs_pc,SAINT LEONARD,0.87
+6003079,case_all_caps,,0.0
+4077903,case_all_caps,,0.0
+4106679,po_box,,0.0
+6162665,case_all_caps,SAINT LAURENT,0.381
+4136454,case_all_caps,SAINT LAURENT,0.87
+4183100,city_variant_vs_pc,COTE SAINT LUC,0.88
+6493211,a2_looks_like_street,,0.0
+9107720,care_of,,0.0
+6739296,city_variant_vs_pc,SAINT LAMBERT,0.87
+4461860,case_all_caps,,0.0
+7173954,clean,,0.0
+2674611,ws_internal_double,,0.0
+7210761,po_box,,0.0
+1230964,ws_internal_double,WESTMOUNT,0.471
+6992692,a1_has_unit,,0.0
+6485944,clean,,0.0
+7066333,a2_looks_like_street,,0.0
+6087825,city_conflict_vs_pc,KANATA,0.333
+1531689,case_all_caps,SAINT LAURENT,0.381
+7501129,pc_lowercase,,0.0
+7651970,a2_looks_like_street,,0.0
+6061397,clean,,0.0
+8279802,a2_looks_like_street,,0.0
+7599978,clean,,0.0
+7704399,case_all_caps,,0.0
+7244231,city_typo_vs_pc,WOODBRIDGE,0.947
+3034232,clean,,0.0
+7754787,po_box,,0.0
+3308189,city_variant_vs_pc,HAVRE SAINT PIERRE,0.909
+7889313,city_has_prov_or_pc,,0.0
+6680763,city_has_prov_or_pc,,0.0
+8323046,po_box,,0.0
+8607761,ws_edge,,0.0
+8216967,clean,,0.0
+4018303,prov_not_code,,0.0
+6092969,case_all_caps,,0.0
+4538382,city_variant_vs_pc,SAINT LAURENT,0.87
+9092056,clean,,0.0
+8776822,a2_looks_like_street,BURNABY,0.211
+8407380,clean,,0.0
+8409161,city_conflict_vs_pc,GLOUCESTER,0.25
+8654468,clean,,0.0
+8468516,case_all_caps,,0.0
+8187240,clean,,0.0
+8703825,care_of,,0.0
+8703841,a2_looks_like_street,,0.0
+7862296,city_variant_vs_pc,SAINT LAURENT,0.87
+2661594,city_variant_vs_pc,AYER S CLIFF,0.957
+8809399,clean,,0.0
+9145184,po_box,,0.0
+3900274,city_typo_vs_pc,WHITEHORSE,0.952
+9158901,city_typo_vs_pc,MONTREAL,0.933
+9055681,city_has_prov_or_pc,CUMBERLAND,0.87
+9060758,clean,,0.0
+9227717,a2_looks_like_street,,0.0
+9236279,prov_not_code,,0.0
+9082808,city_variant_vs_pc,SAINT LAURENT,0.87
+9937536,city_variant_vs_pc,COTE SAINT LUC,0.88
+8660719,a2_looks_like_street,,0.0
+9513639,city_has_prov_or_pc,,0.0
+9953132,city_variant_vs_pc,SAINT DONAT DE MONTCALM,0.93
+6959636,clean,,0.0
+3922090,city_has_prov_or_pc,,0.0
+8847053,care_of,,0.0
+9856978,care_of,REGINA,0.19
+7092270,case_all_caps,,0.0
+9884327,city_typo_vs_pc,L ANGE GARDIEN,0.923
+2209799,city_variant_vs_pc,SAINT HYACINTHE,0.889
+9652663,clean,,0.0
+9674691,city_has_prov_or_pc;city_typo_vs_pc,CALGARY,0.824
+9169083,clean,,0.0
+9036172,a2_looks_like_street,,0.0
+8962448,case_all_caps,,0.0
+10061808,a2_looks_like_street,,0.0
+10601136,clean,,0.0
+10123226,clean,,0.0
+2012863,a2_looks_like_street,,0.0
+10630250,clean,,0.0
+8547386,city_conflict_vs_pc,KANATA,0.333
+6001688,po_box,,0.0
+10470830,case_all_caps,,0.0
+8629641,clean,,0.0
+9407251,city_has_prov_or_pc,,0.0
+10479527,case_all_caps,THORNHILL,0.5
+10516970,po_box,,0.0
+10374318,a2_looks_like_street;care_of,,0.0
+10534862,clean,,0.0
+4506871,care_of,,0.0
+10772577,clean,,0.0
+8844526,clean,,0.0
+11350161,case_all_caps,NEPEAN,0.167
+10867497,city_conflict_vs_pc,CONCORD,0.143
+10842354,case_all_caps,,0.0
+11336142,city_typo_vs_pc,BRESLAU,0.933
+10875040,clean,,0.0
+3464741,clean,,0.0
+3591387,clean,,0.0
+3312828,ws_internal_double,,0.0
+10416916,clean,,0.0
+10901237,prov_not_code,,0.0
+7889046,clean,,0.0
+10849227,city_typo_vs_pc,NOMININGUE,0.947
+11220420,clean,,0.0
+6942229,city_variant_vs_pc,SAINT LEONARD,0.87
+10916331,clean,,0.0
+11224522,a2_looks_like_street,,0.0
+11393090,care_of,,0.0
+10941417,a1_has_unit,,0.0
+11229338,city_has_prov_or_pc,,0.0
+10973360,city_conflict_vs_pc,EAST YORK,0.375
+10821837,prov_not_code,,0.0
+10936057,clean,,0.0
+11264133,clean,,0.0
+502359,ws_internal_double,,0.0
+11035991,clean,,0.0
+8186235,a2_looks_like_street,,0.0
+3108406,city_typo_vs_pc,L ORIGNAL,0.947
+7213603,clean,,0.0
+11854739,clean,,0.0
+11483102,prov_not_code,,0.0
+11487353,clean,,0.0
+11492233,city_conflict_vs_pc,WOODBRIDGE,0.118
+11861859,case_all_caps,,0.0
+7964536,clean,,0.0
+11879103,po_box,,0.0
+1426800,care_of,,0.0
+11886991,city_typo_vs_pc,SAINT COLOMBAN,0.929
+9656197,a2_looks_like_street,,0.0
+11316427,city_conflict_vs_pc,NORTH YORK,0.353
+12101394,clean,,0.0
+10998532,a1_has_unit,,0.0
+11672894,case_all_caps,,0.0
+10314528,clean,,0.0
+9381252,city_has_prov_or_pc,LAVAL,0.769
+11975765,prov_not_code,,0.0
+11701886,clean,,0.0
+11705610,city_conflict_vs_pc,PIERREFONDS,0.211
+11717545,city_conflict_vs_pc,NORTH YORK,0.353
+12147939,clean,,0.0
+2973979,clean,,0.0
+12177293,a2_looks_like_street,,0.0
+11813811,a1_has_unit,,0.0
+11818686,city_variant_vs_pc,SAINT JOSEPH DE KENT,0.919
+10177768,clean,,0.0
+7216386,clean,,0.0
+9258116,city_has_prov_or_pc,,0.0
+12202964,clean,,0.0
+12828154,city_typo_vs_pc,DOLLARD DES ORMEAUX,0.944
+12126532,clean,,0.0
+12667568,city_has_prov_or_pc,GUELPH,0.522
+12315424,clean,,0.0
+2807246,ws_internal_double,,0.0
+4341431,clean,,0.0
+12854457,city_typo_vs_pc,NORTH YORK,0.9
+12034638,city_typo_vs_pc,MISSISSAUGA,0.957
+10120758,city_typo_vs_pc,VAUDREUIL DORION,0.938
+12861127,clean,,0.0
+12394634,clean,,0.0
+9334912,clean,,0.0
+12404486,city_conflict_vs_pc,NORTH YORK,0.353
+11783807,city_variant_vs_pc,OAKHILL,0.933
+12414309,city_has_prov_or_pc,,0.0
+12430461,care_of,,0.0
+2013916,case_all_caps,,0.0
+6660231,clean,,0.0
+12478269,city_has_prov_or_pc,NORTH YORK,0.87
+3550907,po_box,,0.0
+12487454,city_has_prov_or_pc,ST MARYS,0.667
+3973832,city_conflict_vs_pc,SCARBOROUGH,0.333
+12781638,clean,,0.0
+12560747,city_variant_vs_pc,SAINT LAURENT,0.87
+12783045,city_conflict_vs_pc,SCARBOROUGH,0.333
+8877327,po_box,,0.0
+4040538,clean,,0.0
+7121849,clean,,0.0
+8857245,city_variant_vs_pc,LAC SAINTE MARIE,0.897
+13547124,ws_internal_double,,0.0
+13384241,clean,,0.0
+12966581,clean,,0.0
+13391116,clean,,0.0
+12994470,city_has_prov_or_pc,MONTREAL,0.842
+13360202,city_typo_vs_pc,SHAWNIGAN LAKE,0.897
+13573303,clean,,0.0
+13645843,clean,,0.0
+4477341,city_variant_vs_pc,SAINTE JULIE,0.857
+13579140,prov_not_code,,0.0
+615617,a1_has_unit,WESTMOUNT,0.471
+8675708,clean,,0.0
+13596001,clean,,0.0
+13191265,care_of,,0.0
+13200841,city_conflict_vs_pc,WOODBRIDGE,0.118
+3385248,po_box,,0.0
+13510255,clean,,0.0
+13634507,clean,,0.0
+13527654,a2_looks_like_street,,0.0
+11075896,care_of,,0.0
+14173252,clean,,0.0
+14324722,po_box,,0.0
+12123959,city_has_prov_or_pc,,0.0
+11870165,po_box,,0.0
+13761151,a1_has_unit,,0.0
+13790584,care_of,QUEBEC,0.706
+13790631,care_of,QUEBEC,0.706
+13866238,clean,,0.0
+12648369,case_all_caps,,0.0
+13891747,clean,,0.0
+10373648,care_of,SCARBOROUGH,0.333
+13954889,clean,,0.0
+13934276,clean,,0.0
+13972968,a1_has_unit,VANIER,0.167
+14254791,clean,,0.0
+6115683,care_of,,0.0
+13987825,city_variant_vs_pc,BRIGHT S GROVE,0.963
+13981401,city_conflict_vs_pc,STOUFFVILLE,0.667
+10857432,clean,,0.0
+13995593,clean,,0.0
+13996841,clean,,0.0
+9170740,city_variant_vs_pc,MONT ROYAL,0.952
+10782572,a1_has_unit,,0.0
+14279964,clean,,0.0
+9286144,clean,,0.0
+14084942,a2_looks_like_street,ETOBICOKE,0.375
+8833966,clean,,0.0
+14125347,city_conflict_vs_pc,MAPLE,0.167
+11920464,care_of,,0.0
+14442296,clean,,0.0
+14451368,clean,,0.0
+15058368,prov_not_code,,0.0
+14495560,clean,,0.0
+14503333,city_typo_vs_pc,RAPIDES DES JOACHIMS,0.976
+13188442,care_of,,0.0
+3461246,clean,,0.0
+10133825,a1_has_unit,SAINT HUBERT,0.286
+14529804,clean,,0.0
+14531353,clean,,0.0
+14837975,clean,,0.0
+11651714,case_all_caps,,0.0
+15135087,city_typo_vs_pc,MISSISSAUGA,0.952
+12640643,city_conflict_vs_pc,NORTH YORK,0.353
+14755316,ws_edge,,0.0
+12035537,city_conflict_vs_pc,NORTH YORK,0.353
+2624885,city_variant_vs_pc,SAINT IGNACE DE STANBRIDGE,0.939
+15144914,ws_edge,,0.0
+14584775,clean,,0.0
+14641183,city_conflict_vs_pc,THORNHILL,0.25
+14345410,a2_looks_like_street,,0.0
+14518535,po_box,,0.0
+14541090,clean,,0.0
+14574800,clean,,0.0
+3910237,city_has_prov_or_pc,VANCOUVER,0.857
+14921747,clean,,0.0
+14835808,care_of,,0.0
+8751374,clean,,0.0
+256064,clean,,0.0
+15086604,city_conflict_vs_pc,SCARBOROUGH,0.333
+14001699,care_of,,0.0
+9259856,clean,,0.0
+14841263,clean,,0.0
+14891694,city_typo_vs_pc,TILLSONBURG,0.909
+14317327,city_typo_vs_pc,ST CATHARINES,0.923
+14911172,city_conflict_vs_pc,ETOBICOKE,0.375
+9791710,clean,,0.0
+15258359,clean,,0.0
+15205883,clean,,0.0
+15811872,clean,,0.0
+2716836,ws_internal_double,SAINT JEAN BAPTISTE,0.914
+15865913,clean,,0.0
+15293731,clean,,0.0
+14901207,clean,,0.0
+11755293,city_variant_vs_pc,SAINT LAURENT,0.87
+15315387,clean,,0.0
+15537321,a1_has_unit,,0.0
+15217580,clean,,0.0
+10573043,clean,,0.0
+15779952,prov_not_code,DANIELS HARBOUR,0.968
+15772354,city_typo_vs_pc,MISSISSAUGA,0.957
+13124151,clean,,0.0
+12649616,po_box,,0.0
+14509234,clean,,0.0
+11613146,a1_has_unit,,0.0
+15842425,city_typo_vs_pc,BRAMPTON,0.941
+15669090,clean,,0.0
+15441722,a2_looks_like_street,,0.0
+14708521,prov_not_code,,0.0
+15644895,city_has_prov_or_pc,UXBRIDGE,0.842
+15439884,a1_has_unit,,0.0
+3447910,clean,,0.0
+10403679,clean,,0.0
+8804753,clean,,0.0
+15550645,a2_looks_like_street,,0.0
+15445311,city_conflict_vs_pc,GREELY,0.0
+6474659,city_typo_vs_pc,SALABERRY DE VALLEYFIELD,0.98
+15642442,a2_looks_like_street,,0.0
+15439850,clean,,0.0
+15648840,city_conflict_vs_pc,VANIER,0.167
+14506855,a1_has_unit,,0.0
+15539994,clean,,0.0
+15463688,clean,,0.0
+14260457,city_typo_vs_pc,CALGARY,0.824
+13612091,clean,,0.0
+15502471,clean,,0.0
+9966323,po_box,,0.0
+15502799,clean,,0.0
+15582199,clean,,0.0
+15822424,prov_not_code,,0.0
+15572193,city_has_prov_or_pc,BARRIE,0.8
+15794170,city_typo_vs_pc,ST CATHARINES,0.923
+15634831,prov_not_code,PORTUGAL COVE ST PHILIPS,0.98
+15479991,clean,,0.0
+15467098,city_conflict_vs_pc,CARP,0.2
+15659108,clean,,0.0
+15743737,clean,,0.0
+15872880,city_typo_vs_pc,SHEGUIANDAH,0.909
+15723230,prov_not_code,PORTUGAL COVE ST PHILIPS,0.588
+8380970,po_box,,0.0
+12848619,city_typo_vs_pc,KELOWNA,0.857
+16397182,case_all_caps,,0.0
+15927501,clean,,0.0
+15944066,clean,,0.0
+16080430,clean,,0.0
+7043503,ws_internal_double,,0.0
+16043747,clean,,0.0
+16563317,clean,,0.0
+15976448,prov_not_code,,0.0
+15926947,city_conflict_vs_pc,NORTH YORK,0.353
+8143498,clean,,0.0
+13424511,city_has_prov_or_pc,SYDNEY,0.8
+6204015,a2_looks_like_street,,0.0
+16153321,city_typo_vs_pc,GUELPH,0.833
+16153208,city_conflict_vs_pc,NORTH YORK,0.353
+16001611,clean,,0.0
+16484476,clean,,0.0
+16003761,clean,,0.0
+16088511,clean,,0.0
+6180035,clean,,0.0
+13065898,clean,,0.0
+16084958,clean,,0.0
+15933846,city_has_prov_or_pc,,0.0
+12394570,clean,,0.0
+6850928,clean,,0.0
+15143527,clean,,0.0
+15974283,city_conflict_vs_pc,NORTH YORK,0.353
+9809252,clean,,0.0
+16104037,case_all_caps,,0.0
+15957435,city_conflict_vs_pc,SCARBOROUGH,0.333
+15983011,a2_looks_like_street,,0.0
+16193684,clean,,0.0
+12370174,po_box,,0.0
+16198899,a2_looks_like_street;care_of,,0.0
+11383809,clean,,0.0
+10114235,clean,,0.0
+7999445,prov_not_code,,0.0
+16129005,case_all_caps,,0.0
+16542239,city_typo_vs_pc,MISSISSAUGA,0.909
+9850406,care_of,,0.0
+16191363,prov_not_code,,0.0
+16322344,prov_not_code,,0.0
+16168817,prov_not_code,PORTUGAL COVE ST PHILIPS,0.98
+16601600,clean,,0.0
+8762961,care_of,,0.0
+15803365,a1_has_unit,,0.0
+16653782,care_of,,0.0
+16465242,care_of,,0.0
+10130087,clean,,0.0
+14386426,care_of,,0.0
+16284612,care_of,,0.0
+12653478,clean,,0.0
+16417281,city_typo_vs_pc,MOUNT BRYDGES,0.923
+16513972,a2_looks_like_street,,0.0
+12603179,prov_not_code,,0.0
+9484655,a2_looks_like_street,,0.0
+10624365,prov_not_code,,0.0
+16534040,clean,,0.0
+12388251,city_conflict_vs_pc,LASALLE,0.267
+16548261,clean,,0.0
+16628109,clean,,0.0
+11900587,clean,,0.0
+12490251,city_typo_vs_pc,CARLETON PLACE,0.929
+17132727,prov_not_code,,0.0
+16802389,city_typo_vs_pc,SCARBOROUGH,0.952
+17127189,clean,,0.0
+17220031,prov_not_code,,0.0
+16735037,a1_has_unit,,0.0
+17053479,clean,,0.0
+16804331,city_conflict_vs_pc,NORTH YORK,0.353
+16751041,clean,,0.0
+11964534,prov_not_code,,0.0
+16759891,a1_has_unit,,0.0
+12825759,a1_has_unit,,0.0
+13166538,clean,,0.0
+12168812,clean,,0.0
+16357351,a2_looks_like_street,WOODBRIDGE,0.118
+16736572,clean,,0.0
+16673783,city_conflict_vs_pc,VANIER,0.167
+10244139,care_of,,0.0
+16791638,clean,,0.0
+16635369,city_conflict_vs_pc,SCARBOROUGH,0.333
+16412653,clean,,0.0
+16595987,city_variant_vs_pc,NEW TECUMSETH,0.96
+17126042,clean,,0.0
+17069871,city_conflict_vs_pc,NORTH YORK,0.353
+6197523,clean,,0.0
+16919642,clean,,0.0
+16986757,clean,,0.0
+16951503,prov_not_code,,0.0
+13295443,clean,,0.0
+16813186,clean,,0.0
+16891241,clean,,0.0
+16618855,city_has_prov_or_pc,MISSISSAUGA,0.88
+17009402,case_all_caps,ROCKY VIEW COUNTY,0.971
+16860249,city_has_prov_or_pc,,0.0
+16848966,clean,,0.0
+9676368,clean,,0.0
+17272766,clean,,0.0
+16952879,clean,,0.0
+17006578,care_of,,0.0
+16936792,city_conflict_vs_pc,SCARBOROUGH,0.333
+13255522,care_of,,0.0
+12592894,care_of,,0.0
+12774534,a1_has_unit,,0.0
+16880738,prov_not_code,,0.0
+16954677,city_variant_vs_pc,WEST ST PAUL,0.889
+4029879,city_variant_vs_pc,SAINT LAURENT,0.87
+17032811,prov_not_code,,0.0
+17360941,clean,,0.0
+9581707,clean,,0.0
+6952208,clean,,0.0
+17139004,a1_has_unit,,0.0
+16027458,case_all_caps,,0.0
+17112751,clean,,0.0
+17123094,ws_internal_double,,0.0
+17033541,clean,,0.0
+16943071,clean,,0.0
+17203934,case_all_caps,,0.0
+17028091,clean,,0.0
+17161654,care_of,,0.0
+17277458,care_of,,0.0
+17165773,clean,,0.0
+15311331,prov_not_code,,0.0
+17431147,care_of,,0.0
+11896881,care_of,,0.0
+17319410,clean,,0.0
+16080189,care_of,,0.0
+17305265,city_conflict_vs_pc,GLOUCESTER,0.25
+10940771,care_of,,0.0
+17734212,clean,,0.0
+17392273,city_has_prov_or_pc,VANCOUVER,0.182
+17414137,city_has_prov_or_pc,,0.0
+17280386,prov_not_code,,0.0
+17681739,a2_looks_like_street,,0.0
+17241941,city_conflict_vs_pc,GLOUCESTER,0.25
+17429908,clean,,0.0
+17401400,city_conflict_vs_pc,THORNHILL,0.25
+17089619,clean,,0.0
+16382266,care_of,,0.0
+17231946,clean,,0.0
+17997884,clean,,0.0
+17363524,city_typo_vs_pc,THORNHILL,0.941
+17410824,clean,,0.0
+17761511,clean,,0.0
+16901271,clean,,0.0
+17937083,a1_has_unit,,0.0
+10674800,care_of,,0.0
+14614241,clean,,0.0
+17578971,prov_not_code,,0.0
+17897251,clean,,0.0
+13497020,prov_not_code,,0.0
+7628951,a1_has_unit,SAINT LAURENT,0.69
+17502991,a1_has_unit,,0.0
+17653204,prov_not_code,,0.0
+17545339,clean,,0.0
+15172543,a2_looks_like_street,,0.0
+9893113,city_conflict_vs_pc,ETOBICOKE,0.375
+1979418,care_of,,0.0
+17460546,city_has_prov_or_pc,COTE SAINT LUC,0.786
+12712695,city_variant_vs_pc,SAINT LAZARE,0.857
+17954964,clean,,0.0
+17463090,clean,,0.0
+13279731,clean,,0.0
+17803931,city_has_prov_or_pc,OAKVILLE,0.842
+17914792,prov_not_code,,0.0
+11945432,city_has_prov_or_pc,,0.0
+6957129,care_of,NORTH YORK,0.353
+14524322,a1_has_unit,,0.0
+11916670,clean,,0.0
+17845286,po_box,,0.0
+13744582,prov_not_code,,0.0
+10578304,clean,,0.0
+17767731,clean,,0.0
+16973396,a2_looks_like_street,,0.0
+18080321,clean,,0.0
+17724306,clean,,0.0
+17733909,city_has_prov_or_pc,,0.0
+1557475,city_variant_vs_pc,SAINT JEAN SUR RICHELIEU,0.933
+17738374,clean,,0.0
+17679955,prov_not_code,,0.0
+17692340,clean,,0.0
+14553683,city_conflict_vs_pc,ETOBICOKE,0.375
+13639177,a1_has_unit,,0.0
+17884656,prov_not_code,,0.0
+17961171,clean,,0.0
+9129855,clean,,0.0
+17910452,clean,,0.0
+18055009,a1_has_unit,,0.0
+18083444,prov_not_code,,0.0
+16267548,a1_has_unit,,0.0
+17883862,clean,,0.0
+16342787,clean,,0.0
+17908253,a1_has_unit,,0.0
+18095841,clean,,0.0
+18010358,clean,,0.0
+17903901,clean,,0.0
+78077,po_box,,0.0
+144975,ws_internal_double,LAVAL,0.526
+1163566,a1_empty,,0.0
+1171771,pc_missing_space,SAINT ALEXANDRE D IBERVILLE,0.615
+286176,pc_missing_space,LAVAL,0.526
+346055,po_box,,0.0
+449016,pc_missing_space,,0.0
+489832,pc_missing_space,,0.0
+506966,case_all_caps,,0.0
+592102,case_all_caps,,0.0
+648744,ws_internal_double,SAINT HUBERT,0.857
+735809,ws_internal_double,,0.0
+786152,city_typo_vs_pc,TROIS RIVIERES,0.824
+2238373,pc_missing_space,,0.0
+2268329,pc_missing_space,,0.0
+2306387,pc_missing_space,,0.0
+2346834,a1_empty,NEMISCAU,0.32
+2349981,a1_empty,,0.0
+2353181,ws_internal_double,,0.0
+6376941,city_has_prov_or_pc,TORONTO,0.824
+1271750,clean,,0.0
+1296485,ws_internal_double,,0.0
+1302302,ws_internal_double,SAINTE MARTHE,0.5
+2754037,pc_missing_space,,0.0
+1782088,case_all_caps,LACHINE,0.182
+1808559,pc_missing_space,COTE SAINT LUC,0.88
+1809181,po_box,,0.0
+1844571,a1_empty,,0.0
+1863134,pc_missing_space,,0.0
+2180154,pc_missing_space,PIERREFONDS,0.273
+3544354,city_variant_vs_pc,SAINT HUBERT,0.857
+3558177,ws_internal_double,,0.0
+3559475,city_variant_vs_pc,SAINT HYACINTHE,0.889
+2902231,pc_missing_space,,0.0
+2906686,pc_missing_space,,0.0
+1678825,pc_missing_space,,0.0
+3257657,pc_missing_space,,0.0
+3258459,pc_missing_space,,0.0
+3259978,po_box,,0.0
+3291278,pc_missing_space,,0.0
+3324648,ws_internal_double,,0.0
+3344827,ws_internal_double,,0.0
+3573826,pc_missing_space,,0.0
+3574733,city_variant_vs_pc,COTE SAINT LUC,0.88
+3362043,pc_missing_space,,0.0
+3593461,pc_missing_space,SAINT HUBERT,0.857
+3411893,pc_missing_space,,0.0
+1014641,case_all_caps;ws_internal_double,,0.0
+6178189,city_variant_vs_pc,SAINT COLOMBAN,0.88
+6206280,po_box,,0.0
+4004485,case_all_caps,,0.0
+1035797,ws_internal_double,SAINT HUBERT,0.857
+861235,pc_missing_space,,0.0
+1105442,city_variant_vs_pc,SAINT LEONARD,0.87
+1006932,pc_missing_space,,0.0
+1908405,pc_missing_space,,0.0
+1050923,city_variant_vs_pc,SAINT BRUNO,0.842
+1075250,city_variant_vs_pc,SAINT EUSTACHE,0.88
+2031931,pc_missing_space,,0.0
+1360612,ws_internal_double,,0.0
+1408798,pc_missing_space,,0.0
+1416723,ws_internal_double,,0.0
+1443356,pc_missing_space,LACHINE,0.182
+2110580,ws_internal_double,,0.0
+2307294,ws_internal_double,,0.0
+1616625,ws_internal_double,,0.0
+2418525,ws_internal_double,,0.0
+2443911,city_typo_vs_pc,POINTE CLAIRE,0.87
+3122298,ws_internal_double,,0.0
+2491460,ws_internal_double,,0.0
+2494663,po_box,,0.0
+3159272,a1_empty,,0.0
+2519861,ws_internal_double,,0.0
+3188027,ws_internal_double,,0.0
+3292959,ws_internal_double,,0.0
+2630729,ws_internal_double,,0.0
+3525481,city_variant_vs_pc,MONTREAL OUEST,0.889
+2870070,pc_missing_space,,0.0
+2987775,pc_missing_space,,0.0
+3852750,pc_malformed,,0.0
+3033309,ws_internal_double,,0.0
+3045498,city_variant_vs_pc,SAINT HYACINTHE,0.889
+3048764,ws_internal_double,COTE SAINT LUC,0.88
+6050409,case_all_caps,,0.0
+6155430,clean,,0.0
+6485669,po_box,,0.0
+6733174,a1_empty,,0.0
+9171061,clean,,0.0
+4504755,a1_empty,,0.0
+4530781,city_variant_vs_pc,SAINT LAURENT,0.87
+6206646,city_has_prov_or_pc,NEPEAN,0.8
+7263775,a1_has_unit,,0.0
+7270674,case_all_caps,ETOBICOKE,0.375
+4276566,case_all_caps,,0.0
+9633618,clean,,0.0
+7507020,pc_lowercase,,0.0
+7510772,clean,,0.0
+2981441,a2_looks_like_street,,0.0
+7823100,city_typo_vs_pc,MONTREAL NORD,0.846
+6777244,city_variant_vs_pc,SAINT LAURENT,0.87
+3361781,ws_internal_double,SAINT LAURENT,0.381
+3399966,ws_internal_double,,0.0
+4475348,clean,,0.0
+8163278,clean,,0.0
+7737602,clean,,0.0
+4488491,case_all_caps,,0.0
+7579110,city_typo_vs_pc,PIERREFONDS,0.952
+7258224,a2_looks_like_street,,0.0
+3809188,po_box,,0.0
+8571716,po_box,,0.0
+1530950,case_all_caps,KNOWLTON,0.235
+8484724,case_all_caps,,0.0
+8214697,city_typo_vs_pc,STITTSVILLE,0.952
+8959803,clean,,0.0
+8233390,city_conflict_vs_pc,SAINT GEORGES,0.722
+8376948,clean,,0.0
+8364435,clean,,0.0
+7935722,ws_internal_double,,0.0
+8270813,a2_looks_like_street,,0.0
+2192209,case_all_caps,,0.0
+8643059,clean,,0.0
+6503802,a2_looks_like_street,,0.0
+2739186,ws_internal_double,THORNHILL,0.25
+8944814,po_box,,0.0
+3321479,a2_looks_like_street,,0.0
+42587,case_all_caps,,0.0
+190896,clean,,0.0
+8508810,clean,,0.0
+9008683,a2_looks_like_street,,0.0
+7214936,po_box,,0.0
+9068252,case_all_caps,,0.0
+7003242,clean,,0.0
+9247980,prov_not_code,,0.0
+7120761,city_has_prov_or_pc,,0.0
+9444521,a2_looks_like_street,,0.0
+9960295,case_all_caps,,0.0
+8532648,care_of,,0.0
+9791876,city_typo_vs_pc,PETERBOROUGH,0.957
+7950098,po_box,,0.0
+9812407,clean,,0.0
+9812466,city_variant_vs_pc,SAINT LAURENT,0.87
+9561498,city_variant_vs_pc,SAINTE MARTHE,0.87
+8058172,po_box,,0.0
+8021228,clean,,0.0
+8354669,po_box,,0.0
+9894799,a2_looks_like_street,,0.0
+2040352,city_typo_vs_pc,ABBOTSFORD,0.833
+10051616,clean,,0.0
+10051870,case_all_caps,,0.0
+10589497,city_conflict_vs_pc,SCARBOROUGH,0.333
+10067253,clean,,0.0
+10102571,prov_not_code,,0.0
+10619272,a2_looks_like_street,,0.0
+10135429,clean,,0.0
+10434698,prov_not_code,,0.0
+4092171,city_variant_vs_pc,SAINT HIPPOLYTE,0.889
+10172260,prov_not_code,CARTERS COVE,0.96
+10188204,city_has_prov_or_pc,,0.0
+10218383,a1_has_unit,,0.0
+10620858,clean,,0.0
+10487929,clean,,0.0
+4491661,city_typo_vs_pc,L ILE PERROT,0.909
+10543802,a2_looks_like_street,,0.0
+10326526,case_all_caps,,0.0
+10327352,clean,,0.0
+11091158,clean,,0.0
+11317792,city_variant_vs_pc,ST FRANCOIS XAVIER DE BROMPTON,0.952
+8201722,city_typo_vs_pc,KLEINBURG,0.889
+11151983,prov_not_code,SPANIARDS BAY,0.963
+11148532,care_of,,0.0
+10858544,clean,,0.0
+8108854,care_of,LA PRAIRIE,0.947
+11373595,clean,,0.0
+11376489,clean,,0.0
+10580929,clean,,0.0
+7178484,city_typo_vs_pc,L ILE BIZARD,0.909
+8680477,clean,,0.0
+11420305,clean,,0.0
+8950920,clean,,0.0
+11431218,city_typo_vs_pc,ORFORD,0.909
+11294121,city_typo_vs_pc,BRADFORD,0.875
+11441337,clean,,0.0
+12044358,a2_looks_like_street,,0.0
+11503154,clean,,0.0
+11528106,city_has_prov_or_pc;city_typo_vs_pc,MISSISSAUGA,0.88
+11890867,a2_looks_like_street,NORTH YORK,0.353
+7125097,a2_looks_like_street,,0.0
+11606492,prov_not_code,BADGERS QUAY,0.96
+9974440,po_box,,0.0
+12110326,po_box,,0.0
+11652621,clean,,0.0
+12119609,clean,,0.0
+12141370,po_box,,0.0
+11726439,clean,,0.0
+10271853,care_of,,0.0
+3069826,clean,,0.0
+11741012,city_has_prov_or_pc,,0.0
+11771329,clean,,0.0
+11773437,clean,,0.0
+12174464,clean,,0.0
+9874330,city_has_prov_or_pc,,0.0
+10628069,clean,,0.0
+12633248,clean,,0.0
+12818752,prov_not_code,,0.0
+12827891,clean,,0.0
+12828821,city_conflict_vs_pc,ETOBICOKE,0.375
+12275520,clean,,0.0
+12227231,clean,,0.0
+12671735,city_variant_vs_pc,SAINT HUBERT,0.857
+9743600,a1_has_unit,,0.0
+12672588,clean,,0.0
+12825074,a1_has_unit,,0.0
+10563803,clean,,0.0
+12304431,clean,,0.0
+10497223,clean,,0.0
+12682176,city_conflict_vs_pc,INGLEWOOD,0.375
+11780328,city_variant_vs_pc,SAINT DENIS DE BROMPTON,0.93
+9228276,a1_has_unit,,0.0
+8252408,clean,,0.0
+10751685,po_box,,0.0
+12707446,clean,,0.0
+12859068,clean,,0.0
+4276558,clean,,0.0
+1887866,clean,,0.0
+9929312,city_has_prov_or_pc,,0.0
+12483149,case_all_caps,,0.0
+12501414,ws_internal_double,,0.0
+10219835,clean,,0.0
+9650377,city_conflict_vs_pc,CONCORD,0.143
+12591138,prov_not_code,JOE BATTS ARM,0.188
+7290349,po_box,,0.0
+12976579,ws_edge,ETOBICOKE,0.375
+9735879,a1_has_unit,,0.0
+8632405,city_has_prov_or_pc,SCARBOROUGH,0.88
+13394816,case_all_caps,,0.0
+13410897,clean,,0.0
+13043924,case_all_caps,,0.0
+13421694,clean,,0.0
+13078957,clean,,0.0
+9979999,a1_has_unit,,0.0
+7540531,clean,,0.0
+8372683,clean,,0.0
+13112110,clean,,0.0
+13177815,clean,,0.0
+13197051,clean,,0.0
+13215610,prov_not_code,,0.0
+12237288,clean,,0.0
+13240118,clean,,0.0
+13243001,clean,,0.0
+13290107,ws_internal_double,ETOBICOKE,0.375
+13306739,a1_has_unit,,0.0
+9614478,clean,,0.0
+13337146,a2_looks_like_street,CONCORD,0.143
+13342166,clean,,0.0
+14291506,clean,,0.0
+13684377,city_typo_vs_pc,POINTE CLAIRE,0.96
+14315294,po_box,,0.0
+12443244,clean,,0.0
+14321260,prov_not_code,,0.0
+9162330,city_has_prov_or_pc,ST DAVIDS,0.071
+10978981,case_all_caps,,0.0
+13780171,prov_not_code,,0.0
+13140377,clean,,0.0
+13797899,city_typo_vs_pc,MISSISSAUGA,0.952
+8046034,a2_looks_like_street,,0.0
+13013600,clean,,0.0
+10325201,city_has_prov_or_pc,,0.0
+12063921,city_variant_vs_pc,SAINT JOSEPH DU LAC,0.914
+13868443,clean,,0.0
+9516115,a2_looks_like_street,,0.0
+13891208,clean,,0.0
+14365739,clean,,0.0
+6742700,clean,,0.0
+13926311,city_has_prov_or_pc,TORONTO,0.824
+13927997,clean,,0.0
+9222057,clean,,0.0
+7244851,po_box,,0.0
+12813441,clean,,0.0
+13993264,clean,,0.0
+13994376,clean,,0.0
+14026373,a1_has_unit,,0.0
+14034601,prov_not_code,,0.0
+13762483,care_of,,0.0
+8303878,a2_looks_like_street;care_of,,0.0
+14412265,clean,,0.0
+14125053,clean,,0.0
+10359319,city_has_prov_or_pc,MONTREAL,0.37
+14921861,a2_looks_like_street,,0.0
+15151481,clean,,0.0
+14907396,ws_internal_double,,0.0
+10487716,clean,,0.0
+8670706,clean,,0.0
+9491104,city_has_prov_or_pc,BURLINGTON,0.87
+10476021,clean,,0.0
+14497562,clean,,0.0
+14520611,case_all_caps,,0.0
+14521722,clean,,0.0
+9768742,clean,,0.0
+14521421,ws_internal_double,,0.0
+14546822,a1_has_unit,ETOBICOKE,0.375
+14999207,city_has_prov_or_pc,SCARBOROUGH,0.688
+14703821,clean,,0.0
+14712030,city_has_prov_or_pc,,0.0
+11488538,clean,,0.0
+14651723,city_conflict_vs_pc,MOUNT ALBERT,0.357
+14571312,a1_has_unit,,0.0
+15070538,prov_not_code,,0.0
+14677617,clean,,0.0
+6187412,po_box,,0.0
+14690231,prov_not_code,,0.0
+12937255,care_of,,0.0
+8515174,clean,,0.0
+14666887,clean,,0.0
+8155950,clean,,0.0
+14765290,clean,,0.0
+14827040,city_conflict_vs_pc,SAINT LAURENT,0.381
+14957202,case_all_caps,,0.0
+10794848,city_has_prov_or_pc,MAPLE RIDGE,0.88
+14819071,a2_looks_like_street,,0.0
+15094658,clean,,0.0
+6154581,clean,,0.0
+12941775,care_of,,0.0
+827932,city_variant_vs_pc,SAINT JEAN SUR RICHELIEU,0.933
+14755651,clean,,0.0
+15009065,case_all_caps,,0.0
+14823605,city_has_prov_or_pc,CALGARY,0.143
+14857623,clean,,0.0
+14929489,clean,,0.0
+14749600,clean,,0.0
+15162327,city_has_prov_or_pc,,0.0
+15034876,clean,,0.0
+14871537,clean,,0.0
+15126029,clean,,0.0
+15145686,case_all_caps,,0.0
+15010985,clean,,0.0
+15847117,clean,,0.0
+8738211,city_conflict_vs_pc,COTE SAINT LUC,0.364
+1231022,city_has_prov_or_pc,SASKATOON,0.857
+15798604,clean,,0.0
+6878610,city_conflict_vs_pc,SAINT LEONARD,0.286
+15400171,city_has_prov_or_pc,,0.0
+15703417,po_box,,0.0
+10041246,care_of,,0.0
+12484137,care_of,,0.0
+1026003,a2_looks_like_street,,0.0
+15275491,clean,,0.0
+10380997,care_of,,0.0
+10571920,clean,,0.0
+15901103,po_box,,0.0
+15254779,city_typo_vs_pc,RICHMOND HILL,0.923
+15721768,case_all_caps,,0.0
+10013170,clean,,0.0
+15759129,care_of,,0.0
+2586959,po_box,,0.0
+15255651,clean,,0.0
+15389488,city_has_prov_or_pc,LONDON,0.8
+15669448,clean,,0.0
+15544572,clean,,0.0
+15561833,a2_looks_like_street,,0.0
+15778131,clean,,0.0
+15853451,clean,,0.0
+13328562,clean,,0.0
+14480821,clean,,0.0
+15865433,clean,,0.0
+13794300,clean,,0.0
+9611436,city_conflict_vs_pc,STONEY CREEK,0.3
+15631777,clean,,0.0
+15693861,city_typo_vs_pc,NOTRE DAME DE LA SALETTE,0.864
+15877431,clean,,0.0
+13387127,city_has_prov_or_pc,ETOBICOKE,0.857
+15591686,city_typo_vs_pc,THORNHILL,0.941
+15789141,prov_not_code,,0.0
+15713021,clean,,0.0
+15697751,a1_has_unit,,0.0
+16013597,prov_not_code,,0.0
+15805333,city_typo_vs_pc,ST CATHARINES,0.923
+7151543,clean,,0.0
+15672929,prov_not_code,,0.0
+16050727,case_all_caps,,0.0
+10483907,a2_looks_like_street,,0.0
+859214,clean,,0.0
+15979374,clean,,0.0
+16080979,clean,,0.0
+16469515,clean,,0.0
+16041167,a1_has_unit,NORTH YORK,0.353
+16458033,clean,,0.0
+15949700,clean,,0.0
+16140751,clean,,0.0
+12025957,care_of,,0.0
+13594157,care_of,,0.0
+10917168,city_conflict_vs_pc,GLOUCESTER,0.25
+6557228,clean,,0.0
+16500501,a2_looks_like_street,,0.0
+16390935,clean,,0.0
+16144187,a1_has_unit,,0.0
+16552676,clean,,0.0
+10506303,clean,,0.0
+10650323,clean,,0.0
+10802441,city_typo_vs_pc,THORNHILL,0.824
+16076114,clean,,0.0
+13751970,city_conflict_vs_pc,NORTH YORK,0.353
+16190031,city_conflict_vs_pc,THORNHILL,0.25
+16176887,clean,,0.0
+12014076,care_of,,0.0
+16182861,clean,,0.0
+16476163,city_conflict_vs_pc,ORLEANS,0.308
+13511057,clean,,0.0
+10966355,a1_has_unit,,0.0
+15396603,ws_internal_double,,0.0
+16307574,clean,,0.0
+8432945,clean,,0.0
+16170242,care_of,,0.0
+16334041,city_conflict_vs_pc,CHICOUTIMI,0.111
+13283674,clean,,0.0
+16233015,clean,,0.0
+16184596,clean,,0.0
+11534084,clean,,0.0
+16210945,a1_has_unit,,0.0
+13322351,prov_not_code,,0.0
+16401031,clean,,0.0
+12717310,clean,,0.0
+16551173,city_conflict_vs_pc,ORLEANS,0.308
+16375286,a2_looks_like_street,,0.0
+16569366,a2_looks_like_street,,0.0
+6171508,a1_has_unit,,0.0
+16490824,clean,,0.0
+16452663,ws_edge,,0.0
+16064655,care_of,,0.0
+16734286,clean,,0.0
+16631631,clean,,0.0
+16691480,clean,,0.0
+16702040,city_conflict_vs_pc,GLOUCESTER,0.25
+3900070,city_typo_vs_pc,BELLEVILLE,0.87
+9156372,case_all_caps,,0.0
+16796401,city_typo_vs_pc,CALEDON,0.933
+16653936,clean,,0.0
+16792332,clean,,0.0
+16588123,city_has_prov_or_pc,,0.0
+16629601,clean,,0.0
+16712592,clean,,0.0
+16802656,prov_not_code,,0.0
+16674798,clean,,0.0
+9118632,clean,,0.0
+9388095,city_conflict_vs_pc,LACHINE,0.267
+9099484,case_all_caps,SCARBOROUGH,0.952
+16940463,a1_has_unit,,0.0
+10670472,clean,,0.0
+16624545,clean,,0.0
+16884113,clean,,0.0
+16844120,clean,,0.0
+12590905,a1_has_unit,,0.0
+16998763,clean,,0.0
+16970281,clean,,0.0
+16982506,clean,,0.0
+8896186,po_box,,0.0
+16962831,a2_looks_like_street,,0.0
+16940021,clean,,0.0
+17047878,clean,,0.0
+16906940,city_variant_vs_pc,WEST ST PAUL,0.889
+17390165,prov_not_code,,0.0
+14780566,clean,,0.0
+6053530,clean,,0.0
+16839843,a1_has_unit,NEPEAN,0.167
+16988342,city_conflict_vs_pc,MOUNT HOPE,0.222
+17266103,city_conflict_vs_pc,MCDOUGALL,0.138
+16883702,city_conflict_vs_pc,SCARBOROUGH,0.333
+13886239,city_typo_vs_pc,CALGARY,0.824
+10657468,care_of,,0.0
+17448058,city_typo_vs_pc,STONY RAPIDS,0.96
+17002068,city_conflict_vs_pc,ORLEANS,0.308
+16990690,city_typo_vs_pc,NIAGARA FALLS,0.96
+17423110,clean,,0.0
+16885390,city_conflict_vs_pc,CONCORD,0.143
+17024339,city_has_prov_or_pc,PEFFERLAW,0.3
+16956581,case_all_caps,,0.0
+14971141,clean,,0.0
+16806082,city_conflict_vs_pc,ELIZABETHTOWN,0.174
+10364118,a2_looks_like_street,,0.0
+17053843,clean,,0.0
+17254997,clean,,0.0
+17090111,clean,,0.0
+17407467,prov_not_code,,0.0
+17084412,clean,,0.0
+17139713,clean,,0.0
+17053533,city_has_prov_or_pc,,0.0
+17062664,clean,,0.0
+17032706,city_has_prov_or_pc,,0.0
+17119526,city_conflict_vs_pc,ETOBICOKE,0.375
+17261675,city_typo_vs_pc,MARKHAM,0.923
+17218184,care_of,,0.0
+17059191,po_box,,0.0
+17369433,clean,,0.0
+17373198,a1_has_unit,,0.0
+17323247,city_typo_vs_pc,SCARBOROUGH,0.952
+17251696,clean,,0.0
+17254644,a2_looks_like_street,,0.0
+3921174,city_conflict_vs_pc,KANATA,0.333
+17277857,clean,,0.0
+12841941,care_of,,0.0
+18003033,city_has_prov_or_pc,,0.0
+17293852,prov_not_code,,0.0
+17992068,case_all_caps,,0.0
+17423195,a1_has_unit,SCARBOROUGH,0.333
+14681266,clean,,0.0
+10140503,care_of,,0.0
+15223857,a1_has_unit,,0.0
+9021396,a2_looks_like_street,,0.0
+14466101,clean,,0.0
+17506856,clean,,0.0
+17656262,clean,,0.0
+17472285,clean,,0.0
+7341652,clean,,0.0
+11725882,care_of,,0.0
+17574711,clean,,0.0
+18041288,clean,,0.0
+16281273,case_all_caps,,0.0
+17635966,clean,,0.0
+11601121,po_box,,0.0
+2280035,clean,,0.0
+4479122,clean,,0.0
+16531083,prov_not_code,,0.0
+11375377,clean,,0.0
+17758294,prov_not_code,,0.0
+16975054,clean,,0.0
+18010528,clean,,0.0
+17493711,clean,,0.0
+17838654,prov_not_code,,0.0
+15764254,prov_not_code,,0.0
+18059543,clean,,0.0
+17504667,city_typo_vs_pc,BEACONSFIELD,0.917
+17904045,prov_not_code,ST JOHN S,0.941
+17565836,clean,,0.0
+9074465,city_variant_vs_pc,BURKS FALLS,0.957
+7327820,city_typo_vs_pc,SMITHS FALLS,0.957
+17609221,clean,,0.0
+17590083,clean,,0.0
+17666101,a1_has_unit,,0.0
+13067556,clean,,0.0
+17857713,city_conflict_vs_pc,NORTH YORK,0.353
+17831561,prov_not_code,,0.0
+15066018,care_of,,0.0
+17787065,a1_has_unit,,0.0
+17870621,clean,,0.0
+15124778,clean,,0.0
+17692838,a1_has_unit,,0.0
+17752458,clean,,0.0
+17965842,clean,,0.0
+13054471,clean,,0.0
+17750188,ws_internal_double,,0.0
+17819943,clean,,0.0
+17818068,clean,,0.0
+18091374,city_has_prov_or_pc,,0.0
+17886454,ws_internal_double,,0.0
+7006063,a1_has_unit,,0.0
+17951167,clean,,0.0
+18069549,clean,,0.0
+11525727,clean,,0.0
+10617016,city_conflict_vs_pc,BRADFORD,0.485
+18072710,city_typo_vs_pc,MISSISSAUGA,0.957
+17920806,city_conflict_vs_pc,NEPEAN,0.167
+8890803,care_of,,0.0
+17991401,prov_not_code,,0.0
+31411,pc_missing_space,SAINT LAURENT,0.87
+105406,a1_empty,,0.0
+189839,pc_missing_space,ACTON VALE,0.385
+244660,ws_internal_double,,0.0
+245836,city_variant_vs_pc,SAINT ROCH DE L ACHIGAN,0.93
+261653,pc_missing_space;po_box,,0.0
+369659,ws_internal_double,SAINT JEROME,0.857
+412414,pc_missing_space,,0.0
+545538,pc_missing_space,,0.0
+575046,ws_internal_double,,0.0
+668397,pc_missing_space,,0.0
+4248015,city_variant_vs_pc,SAINT LEONARD,0.87
+4266625,city_variant_vs_pc,SAINT LAURENT,0.87
+2277204,ws_internal_double,,0.0
+6290302,case_all_caps,,0.0
+2319560,ws_internal_double,,0.0
+2321467,pc_missing_space,,0.0
+2322153,ws_internal_double,,0.0
+2372371,ws_internal_double,,0.0
+2380498,a1_empty,SAINT CHARLES GARNIER,0.923
+2401746,case_all_caps,,0.0
+2672553,a1_empty,,0.0
+2720841,pc_missing_space,SAINT LEONARD,0.87
+1298500,a1_empty,SAINT BERNARD DE LACOLLE,0.588
+2392895,po_box,,0.0
+1690515,po_box,,0.0
+1713621,city_variant_vs_pc,MONT ROYAL,0.952
+2793300,ws_internal_double,SAINT EUSTACHE,0.88
+2795655,ws_internal_double,,0.0
+2153670,pc_missing_space,,0.0
+2156326,ws_internal_double,,0.0
+2164451,pc_missing_space,,0.0
+2166429,pc_missing_space,,0.0
+2876434,city_typo_vs_pc,POINTE CLAIRE,0.87
+264113,city_typo_vs_pc,MONTREAL,0.875
+276901,pc_missing_space,,0.0
+3225097,pc_missing_space,,0.0
+3302164,ws_internal_double,,0.0
+3507173,po_box,,0.0
+3352234,pc_missing_space,QUEBEC,0.154
+3539563,pc_missing_space,GATINEAU,0.167
+3575608,ws_internal_double,,0.0
+3610292,a1_empty,,0.0
+3476944,pc_missing_space,,0.0
+3478319,city_variant_vs_pc,SAINT LEONARD,0.87
+3974880,po_box,RANKIN INLET,0.96
+4018141,a1_empty,,0.0
+4032110,po_box,,0.0
+6414982,a1_has_unit,GLOUCESTER,0.25
+851981,a1_empty,,0.0
+1965638,pc_missing_space,,0.0
+6707611,clean,,0.0
+1064754,case_all_caps,,0.0
+1073559,pc_missing_space,,0.0
+1193252,a1_empty,,0.0
+1286544,ws_internal_double,,0.0
+2058065,a1_empty,,0.0
+2076471,po_box,,0.0
+1428225,pc_missing_space,,0.0
+2102153,ws_internal_double,,0.0
+1463241,city_variant_vs_pc,SAINT BASILE LE GRAND,0.923
+2157128,ws_internal_double,,0.0
+2189259,pc_missing_space,,0.0
+1567811,pc_missing_space,,0.0
+1593412,ws_internal_double,,0.0
+1595261,case_all_caps,,0.0
+1609025,ws_internal_double,,0.0
+2423642,pc_missing_space,,0.0
+1906755,city_variant_vs_pc,SAINTE ANNE DE SOREL,0.919
+2469952,pc_missing_space,,0.0
+2484048,pc_missing_space,,0.0
+2491893,a1_empty,CARDIGAN,0.267
+3174611,pc_missing_space,,0.0
+2552914,pc_missing_space,LACHINE,0.4
+3182380,pc_missing_space,SAINT EUSTACHE,0.88
+3327493,ws_internal_double,MONT ROYAL,0.952
+3444198,pc_missing_space,,0.0
+2640252,case_all_caps,,0.0
+3516750,po_box,,0.0
+2649128,a1_empty;po_box,,0.0
+2655608,ws_internal_double,ETOBICOKE,0.25
+2694395,ws_internal_double,MONTREAL NORD,0.762
+3774023,city_variant_vs_pc,SAINT LAZARE,0.857
+2935082,pc_missing_space,,0.0
+3809064,case_all_caps,,0.0
+2963108,pc_missing_space,,0.0
+2988275,ws_internal_double,,0.0
+2999889,city_typo_vs_pc;po_box,DUNROBIN,0.941
+3103137,city_typo_vs_pc,TROIS RIVIERES,0.933
+3862160,po_box,,0.0
+3044441,po_box,,0.0
+6055761,case_all_caps,,0.0
+6056288,po_box,,0.0
+6080031,a2_looks_like_street,,0.0
+6106731,city_has_prov_or_pc,GATINEAU,0.0
+4111338,po_box,,0.0
+4124880,city_variant_vs_pc,COTE SAINT LUC,0.88
+4153324,case_all_caps,,0.0
+4199316,city_variant_vs_pc,SAINT LAURENT,0.87
+4512120,city_variant_vs_pc,SAINT LAMBERT,0.87
+6758592,po_box;prov_not_code,,0.0
+4546296,po_box,,0.0
+4014529,case_all_caps,,0.0
+7188960,clean,,0.0
+7226063,care_of,,0.0
+7233329,case_all_caps,SCARBOROUGH,0.333
+6895727,po_box,,0.0
+6930239,clean,,0.0
+3694674,city_conflict_vs_pc,MONTREAL,0.696
+7778511,city_typo_vs_pc,MISSISSAUGA,0.957
+7352751,city_variant_vs_pc,SAINT LAZARE,0.857
+2034174,ws_internal_double,,0.0
+7696728,a2_looks_like_street,,0.0
+3897141,case_all_caps,,0.0
+7905114,city_variant_vs_pc,SAINTE MADELEINE,0.897
+6680691,city_typo_vs_pc,SAINT LIN LAURENTIDES,0.895
+7810091,ws_internal_double,,0.0
+8312443,case_all_caps,,0.0
+8314373,city_variant_vs_pc,SAINT LAURENT,0.87
+3617076,city_variant_vs_pc,SAINT LAURENT,0.87
+7658109,clean,,0.0
+6401333,care_of,,0.0
+6016774,clean,,0.0
+6520171,ws_internal_double,,0.0
+8471622,po_box,,0.0
+8092966,clean,,0.0
+8559791,clean,,0.0
+6053483,city_has_prov_or_pc;po_box,,0.0
+8893721,prov_not_code,,0.0
+9642919,city_typo_vs_pc,PORT COLBORNE,0.917
+6845053,city_variant_vs_pc,SAINT FELIX DE DALQUIER,0.93
+8418098,a1_has_unit,,0.0
+8431728,care_of,,0.0
+8641943,clean,,0.0
+8669988,a2_looks_like_street,,0.0
+8673080,city_typo_vs_pc,L ILE BIZARD,0.909
+2946971,po_box,,0.0
+8701725,po_box,,0.0
+7257350,care_of,,0.0
+7127103,clean,,0.0
+8603472,city_has_prov_or_pc,RICHMOND HILL,0.897
+4059026,a1_has_unit,,0.0
+8615829,po_box,,0.0
+7138601,case_all_caps,,0.0
+2934043,case_all_caps,SAINTE ANNE DE SOREL,0.919
+8975370,city_conflict_vs_pc,PIERREFONDS,0.211
+9204997,clean,,0.0
+9043390,clean,,0.0
+9364404,city_typo_vs_pc,NORTH YORK,0.9
+9385207,case_all_caps,SAINT LAURENT,0.87
+9397892,city_typo_vs_pc,MISSISSAUGA,0.952
+1910370,city_has_prov_or_pc,,0.0
+9016317,po_box,,0.0
+9737286,clean,,0.0
+9954864,clean,,0.0
+8591555,city_variant_vs_pc,COTE SAINT LUC,0.88
+8734828,clean,,0.0
+9991026,city_typo_vs_pc,MISSISSAUGA,0.909
+9525882,case_all_caps,,0.0
+9211560,po_box,,0.0
+9625488,clean,,0.0
+8110620,case_all_caps,,0.0
+9909478,care_of,,0.0
+7619375,case_all_caps,,0.0
+10104833,clean,,0.0
+10626074,clean,,0.0
+10469165,city_has_prov_or_pc,KITCHENER,0.857
+10210757,prov_not_code,,0.0
+6267246,city_variant_vs_pc,SAINT LAMBERT,0.87
+10500224,clean,,0.0
+2709937,clean,,0.0
+1784749,a2_looks_like_street,,0.0
+6654070,city_variant_vs_pc,SAINT HYACINTHE,0.889
+10560227,city_has_prov_or_pc,BROSSARD,0.842
+3963462,po_box,,0.0
+10709590,city_variant_vs_pc,SAINT LAMBERT,0.87
+10348198,city_conflict_vs_pc,NORTH YORK,0.353
+10580651,a1_has_unit,,0.0
+9758348,care_of,,0.0
+10358690,clean,,0.0
+8953236,city_has_prov_or_pc,,0.0
+11131478,care_of,,0.0
+8833109,ws_internal_double,,0.0
+8400580,clean,,0.0
+10853135,clean,,0.0
+3506754,clean,,0.0
+9096213,city_conflict_vs_pc,HOLLAND LANDING,0.194
+6110452,city_has_prov_or_pc,,0.0
+7624603,clean,,0.0
+11245147,clean,,0.0
+6177662,case_all_caps,,0.0
+11424106,a2_looks_like_street,,0.0
+9868950,a2_looks_like_street,,0.0
+11035282,city_variant_vs_pc,SAINT LAURENT,0.87
+4464338,a2_looks_like_street,,0.0
+6400477,city_conflict_vs_pc,NORTH YORK,0.353
+11452487,clean,,0.0
+11477170,clean,,0.0
+1402447,city_variant_vs_pc,SAINT CYRILLE DE WENDOVER,0.936
+11870939,a2_looks_like_street,,0.0
+8402884,a1_has_unit,,0.0
+9740201,clean,,0.0
+11547640,clean,,0.0
+12079666,clean,,0.0
+11572334,clean,,0.0
+11931121,city_typo_vs_pc,MISSISSAUGA,0.909
+12100860,case_all_caps,,0.0
+2580179,po_box,CARLSBAD SPRINGS,0.968
+1080415,a1_has_unit,,0.0
+10079901,clean,,0.0
+11667882,clean,,0.0
+396133,clean,,0.0
+6417361,a2_looks_like_street,,0.0
+11983407,po_box,,0.0
+10448796,clean,,0.0
+7822057,a2_looks_like_street,,0.0
+9071890,clean,,0.0
+12148056,city_has_prov_or_pc,MAPLE,0.133
+11758462,clean,,0.0
+10176591,clean,,0.0
+11777068,prov_not_code,JOE BATTS ARM,0.963
+11790790,clean,,0.0
+11429701,a2_looks_like_street,,0.0
+9571965,prov_not_code,,0.0
+12226049,city_conflict_vs_pc,NORTH YORK,0.353
+11936611,a1_has_unit,,0.0
+12113503,city_has_prov_or_pc,THORNHILL,0.857
+2602628,clean,,0.0
+12292980,clean,,0.0
+10406228,care_of,,0.0
+12675196,city_has_prov_or_pc,BRAMPTON,0.842
+12688751,clean,,0.0
+12314568,case_all_caps,ETOBICOKE,0.375
+12693178,clean,,0.0
+11771426,clean,,0.0
+12856735,city_conflict_vs_pc,SCARBOROUGH,0.333
+12349230,clean,,0.0
+12362244,a2_looks_like_street,,0.0
+11803255,clean,,0.0
+12624923,clean,,0.0
+12400634,clean,,0.0
+10923320,city_has_prov_or_pc,,0.0
+1085689,clean,,0.0
+9380990,city_has_prov_or_pc,NORTH YORK,0.3
+12779641,clean,,0.0
+12803470,city_has_prov_or_pc,,0.0
+11996118,city_typo_vs_pc,GRANDE PRAIRIE,0.963
+12919753,clean,,0.0
+12785781,city_variant_vs_pc,NEWCASTLE,0.947
+9925155,city_conflict_vs_pc,GLOUCESTER,0.25
+13381129,case_all_caps,,0.0
+12347989,prov_not_code,,0.0
+11760262,po_box,,0.0
+12997207,a2_looks_like_street;prov_not_code,,0.0
+6704859,case_all_caps,,0.0
+11326821,clean,,0.0
+13041557,clean,,0.0
+8196605,city_conflict_vs_pc,SAINT LAURENT,0.381
+13567290,clean,,0.0
+13079830,clean,,0.0
+10202495,clean,,0.0
+7342284,clean,,0.0
+13074102,clean,,0.0
+13587509,clean,,0.0
+9024328,clean,,0.0
+13160921,clean,,0.0
+13174000,clean,,0.0
+13597547,clean,,0.0
+8526150,a1_has_unit,,0.0
+12209101,clean,,0.0
+13164357,prov_not_code,,0.0
+13228339,po_box,,0.0
+13229319,clean,,0.0
+9761152,clean,,0.0
+10891789,clean,,0.0
+13524442,city_variant_vs_pc,ST ANDREWS,0.87
+1214888,a1_has_unit,,0.0
+13639452,city_conflict_vs_pc,SCARBOROUGH,0.333
+6668780,care_of,,0.0
+13650782,care_of,,0.0
+13668436,clean,,0.0
+13671402,city_has_prov_or_pc,PRINCE GEORGE,0.897
+12498332,city_has_prov_or_pc,LIPTON,0.48
+13706575,clean,,0.0
+11982648,city_variant_vs_pc,SAINTE THERESE,0.88
+13738264,city_conflict_vs_pc,NORTH YORK,0.353
+13735290,clean,,0.0
+13740544,city_variant_vs_pc,EAST ST PAUL,0.889
+13756386,a1_empty;city_empty;pc_empty,,0.0
+13802671,clean,,0.0
+14341562,a1_has_unit,SCARBOROUGH,0.733
+13857573,a1_has_unit,SCARBOROUGH,0.333
+13859851,city_conflict_vs_pc,SCARBOROUGH,0.333
+12535670,clean,,0.0
+8144621,a2_looks_like_street,KLEINBURG,0.889
+7192355,city_has_prov_or_pc,,0.0
+11267035,a2_looks_like_street,,0.0
+9658297,clean,,0.0
+13943429,case_all_caps,CALEDON EAST,0.737
+13947475,city_has_prov_or_pc;city_typo_vs_pc,TORONTO,0.824
+14244796,clean,,0.0
+12854511,a1_has_unit,,0.0
+14247400,city_has_prov_or_pc,ST DAVIDS,0.071
+13946932,po_box,SCARBOROUGH,0.333
+14387708,clean,,0.0
+14240570,clean,,0.0
+13709906,city_has_prov_or_pc,VANCOUVER,0.857
+14128281,clean,,0.0
+14045815,clean,,0.0
+14385420,clean,,0.0
+11758039,prov_not_code,,0.0
+12180260,city_conflict_vs_pc,STONEY CREEK,0.3
+15104386,clean,,0.0
+14734301,clean,,0.0
+13253104,clean,,0.0
+15056039,prov_not_code,,0.0
+8532699,po_box,PICTON,0.316
+14514211,clean,,0.0
+14511573,po_box,,0.0
+14710428,clean,,0.0
+15177219,clean,,0.0
+14919025,case_all_caps,,0.0
+15132738,prov_not_code,,0.0
+15094771,prov_not_code,,0.0
+15121001,clean,,0.0
+14163770,city_conflict_vs_pc,NORTH YORK,0.353
+15153336,prov_not_code,,0.0
+9047689,city_has_prov_or_pc,STOUFFVILLE,0.88
+11421557,ws_edge,,0.0
+14924771,clean,,0.0
+14804341,city_has_prov_or_pc,HAMILTON,0.842
+15084482,clean,,0.0
+15085390,clean,,0.0
+14843223,a2_looks_like_street,,0.0
+12727579,clean,,0.0
+14851129,po_box,,0.0
+11428799,a2_looks_like_street,,0.0
+15184274,city_conflict_vs_pc,MAPLE,0.167
+15102057,care_of,,0.0
+14746091,a1_has_unit,,0.0
+10323837,care_of,,0.0
+15350646,clean,,0.0
+15230080,clean,,0.0
+15249244,city_conflict_vs_pc,EAST YORK,0.375
+15342830,a1_has_unit,,0.0
+10541168,city_conflict_vs_pc,RICHMOND HILL,0.636
+15347271,case_all_caps,,0.0
+15215021,city_typo_vs_pc,THORNHILL,0.889
+9416749,city_conflict_vs_pc,MAPLE,0.167
+12740931,clean,,0.0
+12567202,clean,,0.0
+13386074,clean,,0.0
+15409624,a1_has_unit,,0.0
+15722918,clean,,0.0
+14299141,a2_looks_like_street,NORTH YORK,0.353
+15302421,a1_has_unit,,0.0
+15815801,city_conflict_vs_pc,STONEY CREEK,0.3
+15399289,clean,,0.0
+15244471,clean,,0.0
+15269628,po_box,,0.0
+15690862,city_conflict_vs_pc,CONCORD,0.143
+13120970,clean,,0.0
+15570336,clean,,0.0
+15482259,city_typo_vs_pc,PETAWAWA,0.875
+13494993,clean,,0.0
+15478693,city_typo_vs_pc,KLEINBURG,0.889
+14083164,city_typo_vs_pc,MISSISSAUGA,0.952
+15710651,clean,,0.0
+6183140,city_typo_vs_pc,CURVE LAKE,0.87
+15459290,clean,,0.0
+10358037,a1_has_unit,,0.0
+15574552,po_box,,0.0
+15626854,prov_not_code,,0.0
+15451124,clean,,0.0
+12264927,clean,,0.0
+15751586,clean,,0.0
+15056896,clean,,0.0
+4025318,clean,,0.0
+15714656,city_typo_vs_pc,PERTH,0.889
+15440556,city_typo_vs_pc,L ILE PERROT,0.917
+15491444,clean,,0.0
+15715750,city_variant_vs_pc,LASALLE,0.933
+15885141,city_has_prov_or_pc,,0.0
+3370160,ws_internal_double,POINTE AUX TREMBLES,0.444
+12963191,clean,,0.0
+16095461,clean,,0.0
+16512658,clean,,0.0
+16009131,a2_looks_like_street,,0.0
+16112684,city_has_prov_or_pc,NIAGARA FALLS,0.703
+16059261,city_typo_vs_pc,NEPEAN,0.833
+16013465,clean,,0.0
+15954550,clean,,0.0
+16526993,clean,,0.0
+16033130,clean,,0.0
+16554334,case_all_caps,,0.0
+4110374,city_typo_vs_pc,KEMPTVILLE,0.947
+13741541,care_of,,0.0
+16417612,city_conflict_vs_pc,CALEDON,0.462
+8247889,clean,,0.0
+16089330,a1_has_unit,YORK,0.364
+10959235,a2_looks_like_street,,0.0
+14035887,city_conflict_vs_pc,MISSISSAUGA,0.733
+15943302,clean,,0.0
+15979030,clean,,0.0
+16546226,city_conflict_vs_pc,NORTH YORK,0.353
+15925002,clean,,0.0
+14378199,a2_looks_like_street,,0.0
+16577431,a2_looks_like_street,,0.0
+14156846,a1_has_unit,,0.0
+11326350,clean,,0.0
+12016524,prov_not_code,,0.0
+911917,ws_internal_double,SAINTE ANNE DES PLAINES,0.93
+16250017,city_typo_vs_pc,BRAMPTON,0.933
+1705601,clean,,0.0
+16146406,a1_has_unit,,0.0
+16355625,a1_has_unit,,0.0
+16362001,clean,,0.0
+16316646,city_typo_vs_pc,WINNIPEG,0.933
+13637492,clean,,0.0
+16215742,clean,,0.0
+16280111,clean,,0.0
+16464505,clean,,0.0
+12411601,clean,,0.0
+16151221,clean,,0.0
+14911342,clean,,0.0
+9332804,clean,,0.0
+12410290,city_has_prov_or_pc,OAKVILLE,0.842
+16429238,city_typo_vs_pc,CHATEAUGUAY,0.952
+11495666,clean,,0.0
+16479103,clean,,0.0
+17120826,clean,,0.0
+17230575,clean,,0.0
+11657402,clean,,0.0
+16782558,clean,,0.0
+11770284,po_box,SMITHVILLE,0.333
+13418791,city_has_prov_or_pc;city_typo_vs_pc,TORONTO,0.824
+16645135,clean,,0.0
+16600654,a1_has_unit,,0.0
+9319689,care_of,,0.0
+12724570,a1_has_unit,NORTH YORK,0.353
+17115270,clean,,0.0
+16899927,clean,,0.0
+16794548,city_conflict_vs_pc,GREENFIELD PARK,0.083
+16795200,clean,,0.0
+16629253,city_conflict_vs_pc,NORTH YORK,0.353
+10600342,clean,,0.0
+16657451,city_has_prov_or_pc,,0.0
+17108672,care_of,,0.0
+10297461,clean,,0.0
+16965792,care_of,,0.0
+14858859,prov_not_code,,0.0
+16953603,clean,,0.0
+16850375,case_all_caps,,0.0
+16809511,prov_not_code,,0.0
+13120911,city_has_prov_or_pc,,0.0
+17353049,clean,,0.0
+16838898,clean,,0.0
+16976778,clean,,0.0
+12964457,care_of,,0.0
+15383498,city_typo_vs_pc,BRAMPTON,0.933
+14868129,clean,,0.0
+16857612,clean,,0.0
+17358750,a2_looks_like_street,,0.0
+16977430,po_box,,0.0
+15061440,care_of,,0.0
+16912702,city_variant_vs_pc,SAINT CONSTANT,0.88
+14359542,care_of,,0.0
+17017227,city_conflict_vs_pc,STITTSVILLE,0.235
+17413122,a1_has_unit,GLOUCESTER,0.25
+17292023,a2_looks_like_street,,0.0
+13102912,case_all_caps,,0.0
+15604176,clean,,0.0
+16885373,city_conflict_vs_pc,CONCORD,0.143
+17358938,city_conflict_vs_pc,NORTH YORK,0.353
+17072066,city_variant_vs_pc,WEST ST PAUL,0.889
+17174837,ws_internal_double,,0.0
+12982366,care_of,,0.0
+17090358,clean,,0.0
+6765912,care_of,,0.0
+11002848,clean,,0.0
+14126939,city_has_prov_or_pc,,0.0
+17137443,clean,,0.0
+17289430,clean,,0.0
+17057784,clean,,0.0
+17122314,prov_not_code,,0.0
+17122977,clean,,0.0
+16653421,clean,,0.0
+17313586,prov_not_code,,0.0
+17283075,prov_not_code,,0.0
+13932672,clean,,0.0
+17360312,a2_looks_like_street,,0.0
+17857128,clean,,0.0
+3560066,a1_has_unit,,0.0
+17387466,clean,,0.0
+17924151,clean,,0.0
+18050732,clean,,0.0
+13809102,care_of,,0.0
+17441932,a1_has_unit,NEPEAN,0.167
+16989284,clean,,0.0
+15356563,clean,,0.0
+11582054,clean,,0.0
+17405243,clean,,0.0
+17405014,city_typo_vs_pc,ETOBICOKE,0.941
+11857029,clean,,0.0
+17226233,care_of,,0.0
+16490417,prov_not_code,,0.0
+17484984,clean,,0.0
+17531648,clean,,0.0
+17517319,clean,,0.0
+17525206,care_of,,0.0
+17456484,clean,,0.0
+13569047,a2_looks_like_street,,0.0
+17656815,a1_has_unit,,0.0
+17477635,clean,,0.0
+11810090,clean,,0.0
+17548672,clean,,0.0
+17884176,clean,,0.0
+14608208,clean,,0.0
+17572506,clean,,0.0
+17632614,po_box,,0.0
+17519117,clean,,0.0
+17519460,clean,,0.0
+17587287,clean,,0.0
+17606923,city_conflict_vs_pc;city_has_prov_or_pc,BRADFORD,0.41
+17536739,case_all_caps,,0.0
+16770215,care_of,,0.0
+15740495,a1_has_unit,,0.0
+17613652,clean,,0.0
+17898142,clean,,0.0
+13075907,clean,,0.0
+17640153,ws_edge,,0.0
+17959036,clean,,0.0
+10043869,city_has_prov_or_pc,,0.0
+14085779,clean,,0.0
+16512615,clean,,0.0
+10370584,a2_looks_like_street,NORTH YORK,0.353
+17835019,city_typo_vs_pc,MARKHAM,0.857
+17740921,prov_not_code,,0.0
+13343677,clean,,0.0
+17696418,clean,,0.0
+2786338,care_of,,0.0
+17856768,clean,,0.0
+15686881,a1_has_unit,,0.0
+17971656,clean,,0.0
+17860501,clean,,0.0
+17685904,city_has_prov_or_pc,,0.0
+14589611,city_conflict_vs_pc,SCARBOROUGH,0.333
+1671545,clean,,0.0
+9946969,care_of,,0.0
+17658532,clean,,0.0
+17779097,clean,,0.0
+17842082,clean,,0.0
+15154375,clean,,0.0
+18099073,clean,,0.0
+17068948,prov_not_code,,0.0
+17890451,clean,,0.0
+17998376,clean,,0.0
+14693451,clean,,0.0
+11585894,care_of,,0.0
+15140722,clean,,0.0
+13983510,clean,,0.0
+8823944,clean,,0.0
+17999224,a1_has_unit,,0.0
+17977697,prov_not_code,,0.0
+7101431,a2_looks_like_street,,0.0
+13314723,a2_looks_like_street,,0.0
+136166,ws_internal_double,YORK,0.364
+169366,pc_missing_space,SAINT LAURENT,0.87
+187984,ws_internal_double,,0.0
+284998,pc_missing_space,SAINT EDOUARD DE NAPIERVILLE,0.943
+294314,ws_internal_double,SAINT LEONARD,0.87
+325228,pc_missing_space,GLOUCESTER,0.25
+1194828,clean,,0.0
+449539,ws_internal_double,,0.0
+628522,pc_empty,,0.0
+675458,pc_missing_space,,0.0
+4258932,city_typo_vs_pc,L ILE BIZARD,0.909
+4270444,case_all_caps,,0.0
+2205831,a1_empty,,0.0
+2260344,ws_internal_double,,0.0
+2381231,ws_internal_double,,0.0
+6369936,clean,,0.0
+6386695,city_conflict_vs_pc,SAINT LAURENT,0.812
+1305646,ws_internal_double,,0.0
+1337521,ws_internal_double,SAINT ISIDORE DE LAPRAIRIE,0.556
+2703041,a1_empty,,0.0
+1725891,pc_missing_space,SEPT ILES,0.562
+2771683,city_variant_vs_pc,SAINT BRUNO,0.842
+1805797,pc_missing_space,SAINT FELIX DE DALQUIER,0.93
+1845781,case_all_caps,SAINT ANTOINE DE TILLY,0.927
+2196166,pc_missing_space,,0.0
+3524027,pc_missing_space,,0.0
+3549348,case_all_caps,,0.0
+1719815,pc_missing_space,,0.0
+3263941,pc_missing_space,,0.0
+2488981,a1_empty,NOTRE DAME DE PONTMAIN,0.242
+3330478,city_typo_vs_pc,POINTE CLAIRE,0.87
+3249638,ws_internal_double,,0.0
+3287581,city_variant_vs_pc,SAINT LAURENT,0.87
+3346765,a1_empty,,0.0
+3577970,pc_missing_space,,0.0
+3407535,city_typo_vs_pc,MONTREAL NORD,0.889
+3416950,city_variant_vs_pc,COTE SAINT LUC,0.88
+3635147,a1_has_unit,,0.0
+3439941,case_all_caps,,0.0
+3441083,pc_missing_space,,0.0
+3468348,ws_internal_double,,0.0
+3485269,pc_missing_space,,0.0
+3488225,pc_missing_space,,0.0
+4226402,pc_malformed,,0.0
+6188800,city_variant_vs_pc,JACKSONS POINT,0.966
+6217991,city_has_prov_or_pc,SASKATOON,0.129
+6422047,city_variant_vs_pc,SAINT HUBERT,0.857
+6527833,city_has_prov_or_pc,HALIFAX,0.0
+892840,pc_missing_space,SAINT GEORGES,0.667
+895750,pc_missing_space,SHERBROOKE,0.3
+1953869,a1_empty,,0.0
+6682031,po_box,,0.0
+1961063,po_box,,0.0
+81931,pc_missing_space,,0.0
+422533,a1_empty,,0.0
+2020459,a1_empty,INNERKIP,0.143
+1192167,ws_internal_double,,0.0
+2047870,a1_empty,SAINTE CECILE DE MASHAM,0.93
+2076977,ws_internal_double,,0.0
+1451693,ws_internal_double,,0.0
+2206986,ws_internal_double,,0.0
+1570455,pc_missing_space,,0.0
+1659146,ws_internal_double,,0.0
+2408279,ws_internal_double,,0.0
+1715895,pc_missing_space,,0.0
+2420988,ws_internal_double,SAINT HUBERT,0.857
+2459311,pc_missing_space,SAINT HUBERT,0.857
+2471558,a1_empty,,0.0
+2477483,a1_empty,,0.0
+2480760,pc_missing_space,,0.0
+3088642,ws_internal_double,,0.0
+3153754,ws_internal_double,,0.0
+3091295,ws_internal_double,,0.0
+3177947,pc_missing_space,,0.0
+3181316,a1_empty;po_box,,0.0
+3187888,a2_looks_like_street,,0.0
+2589851,city_variant_vs_pc,SAINT FRANCOIS DU LAC,0.923
+2635607,pc_missing_space,SAINT LEONARD,0.87
+2660318,city_typo_vs_pc,BEACONSFIELD,0.957
+2677199,pc_missing_space,,0.0
+2822067,po_box,,0.0
+3101169,pc_missing_space,SAINT LAURENT,0.87
+2883147,po_box,,0.0
+2959551,city_variant_vs_pc,SAINT LAURENT,0.87
+3105679,po_box,,0.0
+3059073,a1_empty,,0.0
+4046218,po_box,,0.0
+6108296,po_box,BARRYS BAY,0.952
+6030122,city_has_prov_or_pc,AMOS,0.727
+4449100,po_box,,0.0
+6836763,city_typo_vs_pc,MISSISSAUGA,0.909
+6866701,city_variant_vs_pc,SAINT FERREOL LES NEIGES,0.933
+7109849,case_all_caps,,0.0
+2573164,city_variant_vs_pc;pc_missing_space,SAINT LEONARD,0.87
+6954375,a1_has_unit,SCARBOROUGH,0.333
+7316119,case_all_caps,,0.0
+6994911,po_box,,0.0
+858862,case_all_caps,,0.0
+7154917,clean,,0.0
+7575289,city_variant_vs_pc,SAINT JEAN SUR RICHELIEU,0.933
+3512363,city_variant_vs_pc,COTE SAINT LUC,0.88
+7620101,clean,,0.0
+7528655,clean,,0.0
+7663579,po_box,LACOMBE COUNTY,0.667
+9643095,prov_not_code,,0.0
+7933185,city_typo_vs_pc,MOUNT ALBERT,0.857
+3680169,po_box,,0.0
+7702558,city_variant_vs_pc,SAINT BASILE LE GRAND,0.923
+7095945,a1_has_unit,SAINT GEORGES,0.743
+1423274,clean,,0.0
+8296634,a1_has_unit,,0.0
+8120439,clean,,0.0
+7003285,prov_not_code,,0.0
+6092951,a1_has_unit,,0.0
+6748139,prov_not_code,,0.0
+4363973,case_all_caps,SAINT AUGUSTIN DE DESMAURES,0.744
+8063583,city_variant_vs_pc,COTE SAINT LUC,0.88
+8072540,city_conflict_vs_pc,GLOUCESTER,0.25
+3566641,ws_internal_double,,0.0
+8739277,case_all_caps,,0.0
+8876819,a2_looks_like_street,,0.0
+8679649,po_box,,0.0
+6240691,city_conflict_vs_pc,BON CONSEIL,0.611
+6593976,city_variant_vs_pc,SAINT JEAN BAPTISTE,0.914
+7793367,city_typo_vs_pc,L ILE BIZARD,0.909
+8947651,clean,,0.0
+2263866,po_box,,0.0
+7893574,care_of,,0.0
+7624956,city_conflict_vs_pc,CURVE LAKE,0.606
+9304886,case_all_caps,SCARBOROUGH,0.333
+8481911,clean,,0.0
+4276728,city_typo_vs_pc,L ILE PERROT,0.909
+7776195,clean,,0.0
+8411182,clean,,0.0
+9254064,a2_looks_like_street,,0.0
+9428488,case_all_caps,,0.0
+7211341,city_typo_vs_pc,L ILE BIZARD,0.909
+1490559,ws_internal_double,,0.0
+525987,clean,,0.0
+4214374,city_variant_vs_pc,SAINT HUBERT,0.857
+4396677,city_variant_vs_pc,MONT ROYAL,0.952
+9908145,clean,,0.0
+6177433,a2_looks_like_street,YORK,0.364
+7195885,clean,,0.0
+7139705,a2_looks_like_street,,0.0
+9903640,prov_not_code,,0.0
+10075957,clean,,0.0
+10389781,care_of,,0.0
+6210741,prov_not_code,,0.0
+10407186,clean,,0.0
+10412830,clean,,0.0
+3631834,po_box,,0.0
+10461539,city_conflict_vs_pc,ETOBICOKE,0.375
+10179329,city_conflict_vs_pc,CAZAVILLE,0.333
+10639150,city_has_prov_or_pc,,0.0
+413844,a2_looks_like_street,,0.0
+10075671,prov_not_code,,0.0
+7865228,city_has_prov_or_pc,,0.0
+8069921,clean,,0.0
+10519600,prov_not_code,CLARKES BEACH,0.963
+9628452,clean,,0.0
+10332135,city_has_prov_or_pc,,0.0
+11093231,ws_internal_double,,0.0
+2449145,case_all_caps,,0.0
+10740349,city_typo_vs_pc,ORLEANS,0.933
+11329081,ws_edge,,0.0
+10786802,city_has_prov_or_pc,,0.0
+10586544,clean,,0.0
+8527164,clean,,0.0
+9818928,care_of,,0.0
+11221361,city_typo_vs_pc,SPRUCE GROVE,0.957
+11403478,clean,,0.0
+9212043,clean,,0.0
+11401882,clean,,0.0
+10974013,a1_has_unit,,0.0
+11242725,city_has_prov_or_pc,NORTH YORK,0.222
+10996394,clean,,0.0
+861286,city_variant_vs_pc,SAINT HYACINTHE,0.889
+6797172,a2_looks_like_street,,0.0
+11010506,prov_not_code,,0.0
+2823543,city_variant_vs_pc,SAINT LAURENT,0.87
+11430505,clean,,0.0
+2406926,clean,,0.0
+9820973,clean,,0.0
+11487787,prov_not_code,,0.0
+11491008,city_has_prov_or_pc,BRAMPTON,0.615
+11162381,city_typo_vs_pc,ST CATHARINES,0.923
+11887114,prov_not_code,,0.0
+9383085,care_of,,0.0
+10946834,clean,,0.0
+11562495,clean,,0.0
+11931148,city_conflict_vs_pc,ETOBICOKE,0.375
+2154404,po_box,,0.0
+12108453,clean,,0.0
+11958674,clean,,0.0
+11964526,city_has_prov_or_pc,NIAGARA ON THE LAKE,0.974
+10607517,po_box,,0.0
+10933040,city_variant_vs_pc,SAINTE ADELE,0.8
+11982966,city_has_prov_or_pc,KINGSTON,0.842
+11737562,clean,,0.0
+11747193,clean,,0.0
+9139940,a1_has_unit,,0.0
+11774395,clean,,0.0
+11796119,po_box,,0.0
+11810987,clean,,0.0
+11815466,clean,,0.0
+7087900,a1_has_unit,,0.0
+10062065,city_conflict_vs_pc,CARP,0.2
+12811812,care_of,,0.0
+11972936,city_variant_vs_pc,SAINT LAURENT,0.87
+12292505,clean,,0.0
+10406244,care_of,,0.0
+12359685,care_of,NORTH YORK,0.353
+12399997,clean,,0.0
+12734516,a1_has_unit,,0.0
+12431157,clean,,0.0
+9918442,clean,,0.0
+12882027,city_typo_vs_pc,MISSISSAUGA,0.952
+6626092,clean,,0.0
+8376905,city_variant_vs_pc,SAINT JEROME,0.857
+6655149,city_variant_vs_pc,SAINTE JULIE,0.857
+4437853,city_typo_vs_pc,EAST FARNHAM,0.917
+12499452,clean,,0.0
+12784998,po_box,,0.0
+12565358,clean,,0.0
+12572494,a1_has_unit,,0.0
+11841904,clean,,0.0
+9689958,clean,,0.0
+8428450,clean,,0.0
+12678853,care_of,,0.0
+12992990,city_typo_vs_pc,MISSISSAUGA,0.952
+13014118,clean,,0.0
+13026973,care_of,,0.0
+13314740,prov_not_code,,0.0
+11049925,a2_looks_like_street,,0.0
+13410820,clean,,0.0
+10571474,clean,,0.0
+13439178,a1_has_unit,,0.0
+13103994,clean,,0.0
+13124878,clean,,0.0
+12033909,po_box,,0.0
+12073722,city_conflict_vs_pc,NORTH YORK,0.353
+13457095,clean,,0.0
+13465730,clean,,0.0
+13189686,clean,,0.0
+13194531,city_typo_vs_pc,CAMPBELLVILLE,0.867
+13199461,city_conflict_vs_pc,CONCORD,0.143
+13213269,clean,,0.0
+13296491,ws_internal_double,,0.0
+13312429,clean,,0.0
+8629722,clean,,0.0
+14326610,case_all_caps,,0.0
+13769755,clean,,0.0
+8113823,po_box,GLOUCESTER,0.25
+13858570,clean,,0.0
+12792460,clean,,0.0
+2096935,clean,,0.0
+13895998,clean,,0.0
+14158083,clean,,0.0
+14369581,city_typo_vs_pc,NOTRE DAME DES PRAIRIES,0.979
+8309795,clean,,0.0
+12355400,ws_edge,,0.0
+12952271,prov_not_code,,0.0
+10237396,clean,,0.0
+10981508,ws_edge,,0.0
+13998738,clean,,0.0
+14018222,clean,,0.0
+14020103,clean,,0.0
+9294589,city_typo_vs_pc,BLUE MOUNTAINS,0.875
+14054784,ws_internal_double,,0.0
+14061616,city_typo_vs_pc,HAMILTON,0.875
+14063431,city_has_prov_or_pc,BRAMPTON,0.842
+11918630,clean,,0.0
+14075421,city_conflict_vs_pc,SAINT LAURENT,0.381
+14368266,ws_internal_double,,0.0
+14108329,clean,,0.0
+14111109,care_of,,0.0
+8845662,care_of,,0.0
+14423267,city_variant_vs_pc,RICHMOND HILL,0.96
+14456513,clean,,0.0
+14490142,clean,,0.0
+9469290,a2_looks_like_street,,0.0
+15156637,city_conflict_vs_pc,EAST YORK,0.375
+14602617,clean,,0.0
+14699912,city_conflict_vs_pc,CONCORD,0.143
+15009464,care_of,,0.0
+14912799,city_has_prov_or_pc,TORONTO,0.56
+13722228,city_conflict_vs_pc,ORLEANS,0.308
+14615140,clean,,0.0
+14608917,a2_looks_like_street,,0.0
+14697375,clean,,0.0
+11051300,clean,,0.0
+12037203,clean,,0.0
+15133173,clean,,0.0
+14617053,city_has_prov_or_pc,SURREY,0.8
+10675091,clean,,0.0
+15117518,city_has_prov_or_pc;city_typo_vs_pc,OAKVILLE,0.842
+15057671,clean,,0.0
+14158369,clean,,0.0
+12394260,clean,,0.0
+14969880,clean,,0.0
+14976088,city_has_prov_or_pc,KANATA,0.267
+2948567,clean,,0.0
+14853750,clean,,0.0
+12996341,city_typo_vs_pc,NEPEAN,0.833
+14916417,clean,,0.0
+9630058,care_of,,0.0
+12539268,city_typo_vs_pc,NORTH YORK,0.952
+15074631,prov_not_code,,0.0
+14929225,po_box,,0.0
+14837185,case_all_caps,,0.0
+6212557,care_of,,0.0
+14753739,city_has_prov_or_pc,,0.0
+7864558,a1_has_unit,,0.0
+10653616,a1_has_unit,,0.0
+14854586,city_typo_vs_pc,KELOWNA,0.824
+14824440,clean,,0.0
+14742753,city_conflict_vs_pc,NEPEAN,0.167
+14803167,a1_has_unit,,0.0
+15146569,city_variant_vs_pc,SAINT PHILIPPE,0.88
+9703969,clean,,0.0
+11763415,clean,,0.0
+6575013,clean,,0.0
+15774802,a1_has_unit,,0.0
+15821959,clean,,0.0
+14724721,clean,,0.0
+15861772,city_typo_vs_pc,OHSWEKEN,0.842
+15207479,city_typo_vs_pc,MISSISSAUGA,0.9
+15339723,clean,,0.0
+11804596,po_box,,0.0
+15681669,a1_has_unit,,0.0
+10163759,a1_has_unit,,0.0
+11299204,care_of,,0.0
+15836808,clean,,0.0
+15293341,clean,,0.0
+15397987,city_conflict_vs_pc,SUDBURY,0.636
+15279267,a1_has_unit,,0.0
+15398321,city_has_prov_or_pc,,0.0
+15728371,case_all_caps,,0.0
+15213908,case_all_caps,,0.0
+15381452,clean,,0.0
+15828252,city_typo_vs_pc,SCARBOROUGH,0.909
+13703924,a2_looks_like_street,,0.0
+6179631,clean,,0.0
+6162231,city_typo_vs_pc,BLUE MOUNTAINS,0.875
+10895687,clean,,0.0
+15399921,po_box,,0.0
+15234051,clean,,0.0
+15886741,case_all_caps,,0.0
+15429650,clean,,0.0
+15524679,city_has_prov_or_pc,WATERLOO,0.2
+15684714,clean,,0.0
+11150553,a1_has_unit,,0.0
+15716136,a1_has_unit,,0.0
+15570778,clean,,0.0
+13247783,clean,,0.0
+14096061,city_has_prov_or_pc,,0.0
+15828732,clean,,0.0
+15863031,clean,,0.0
+15878411,clean,,0.0
+13790053,clean,,0.0
+15458684,clean,,0.0
+11120514,clean,,0.0
+15766494,city_typo_vs_pc,MISSISSAUGA,0.952
+16031862,city_conflict_vs_pc,NEPEAN,0.167
+15907535,clean,,0.0
+16038166,clean,,0.0
+15941881,clean,,0.0
+9658521,a2_looks_like_street,,0.0
+16145272,clean,,0.0
+16484620,city_conflict_vs_pc,OUTREMONT,0.471
+15993873,clean,,0.0
+16586830,clean,,0.0
+8783594,clean,,0.0
+90441,ws_internal_double,SAINT PHILIPPE,0.88
+9687483,clean,,0.0
+16100198,clean,,0.0
+16086390,care_of,,0.0
+16001289,care_of,,0.0
+15907811,clean,,0.0
+10899801,a2_looks_like_street,,0.0
+15953766,clean,,0.0
+16347622,prov_not_code,,0.0
+16166890,a2_looks_like_street,VANIER,0.167
+16291040,clean,,0.0
+16524389,city_has_prov_or_pc,MILTON,0.8
+16242952,prov_not_code,,0.0
+16578071,clean,,0.0
+16369880,clean,,0.0
+16234399,clean,,0.0
+16397263,clean,,0.0
+16569749,care_of,,0.0
+16440517,care_of,ETOBICOKE,0.375
+14175344,clean,,0.0
+16265782,clean,,0.0
+8735336,care_of,,0.0
+16179193,clean,,0.0
+14325834,case_all_caps,,0.0
+16628770,care_of,,0.0
+16726437,clean,,0.0
+16178227,clean,,0.0
+16312136,clean,,0.0
+16469922,clean,,0.0
+12135442,clean,,0.0
+16306888,city_variant_vs_pc,EAST ST PAUL,0.889
+16190570,clean,,0.0
+16371264,city_variant_vs_pc,SAINT ALBAN,0.842
+12812193,clean,,0.0
+16453473,case_all_caps,,0.0
+9426027,care_of,,0.0
+16456651,city_conflict_vs_pc,LASALLE,0.267
+10511455,clean,,0.0
+15873100,city_conflict_vs_pc,SCARBOROUGH,0.333
+813125,clean,,0.0
+16786251,po_box,,0.0
+16601995,city_conflict_vs_pc,COTE SAINT LUC,0.364
+10573230,a2_looks_like_street,,0.0
+12629801,clean,,0.0
+16730701,clean,,0.0
+16739571,care_of,,0.0
+16807658,clean,,0.0
+17111100,a2_looks_like_street,,0.0
+15992079,care_of,,0.0
+16623913,clean,,0.0
+17181078,case_all_caps,,0.0
+8172277,care_of,,0.0
+13048870,clean,,0.0
+16654606,clean,,0.0
+16792464,a2_looks_like_street,,0.0
+17184042,clean,,0.0
+17156944,city_conflict_vs_pc,MAPLE,0.167
+16662455,city_conflict_vs_pc,THORNHILL,0.25
+14689682,clean,,0.0
+16950884,city_conflict_vs_pc,SCARBOROUGH,0.333
+16911706,clean,,0.0
+17069171,clean,,0.0
+16963781,clean,,0.0
+15803969,clean,,0.0
+14256301,care_of,,0.0
+16925561,clean,,0.0
+16872182,clean,,0.0
+13844251,city_typo_vs_pc,ETOBICOKE,0.889
+17001215,clean,,0.0
+16794394,clean,,0.0
+16888429,clean,,0.0
+16894801,clean,,0.0
+16902481,clean,,0.0
+17322909,clean,,0.0
+10569852,clean,,0.0
+16311890,care_of,,0.0
+17344350,clean,,0.0
+15542375,clean,,0.0
+16263224,clean,,0.0
+6913164,city_has_prov_or_pc,,0.0
+17167946,city_conflict_vs_pc,SCARBOROUGH,0.333
+17020708,clean,,0.0
+15330548,city_has_prov_or_pc,WINNIPEG,0.842
+13811735,care_of,,0.0
+13186148,clean,,0.0
+17055421,po_box,,0.0
+15129001,clean,,0.0
+17051824,a2_looks_like_street,,0.0
+11732269,care_of,,0.0
+17350279,clean,,0.0
+17076487,clean,,0.0
+13004287,a2_looks_like_street,,0.0
+537837,ws_internal_double,,0.0
+17204434,clean,,0.0
+17100400,clean,,0.0
+17109296,clean,,0.0
+17163517,case_all_caps,,0.0
+17037830,clean,,0.0
+10167096,prov_not_code,,0.0
+17416008,clean,,0.0
+17900953,prov_not_code,,0.0
+17704399,care_of,,0.0
+17957629,city_has_prov_or_pc,,0.0
+17380241,city_typo_vs_pc,MISSISSAUGA,0.88
+9667342,a2_looks_like_street,,0.0
+4314522,city_typo_vs_pc,WESTMOUNT,0.941
+17247583,clean,,0.0
+12161800,clean,,0.0
+9717188,prov_not_code,,0.0
+16572871,prov_not_code,,0.0
+8456119,clean,,0.0
+17513356,city_has_prov_or_pc,WEST VANCOUVER,0.903
+17477856,city_conflict_vs_pc,GLOUCESTER,0.25
+18024090,clean,,0.0
+17577753,clean,,0.0
+15778158,prov_not_code,,0.0
+17429169,clean,,0.0
+10614785,clean,,0.0
+17514654,clean,,0.0
+17927282,prov_not_code,,0.0
+12465582,clean,,0.0
+10758370,prov_not_code,,0.0
+17653972,clean,,0.0
+8030782,city_typo_vs_pc,KIRKLAND,0.842
+15308682,city_typo_vs_pc,OAKVILLE,0.933
+17603576,clean,,0.0
+6987613,ws_edge,,0.0
+17557884,clean,,0.0
+17500149,city_has_prov_or_pc,TORONTO,0.25
+17613814,clean,,0.0
+14263723,clean,,0.0
+17470665,a1_has_unit,,0.0
+18008311,a2_looks_like_street,,0.0
+16451888,city_conflict_vs_pc,SCARBOROUGH,0.333
+4188331,clean,,0.0
+15073413,city_has_prov_or_pc,NORTH YORK,0.87
+17064306,prov_not_code,,0.0
+17583711,city_conflict_vs_pc,KLEINBURG,0.25
+11850423,clean,,0.0
+13206602,care_of,,0.0
+17843976,clean,,0.0
+18063699,city_has_prov_or_pc,,0.0
+17668902,clean,,0.0
+17727950,clean,,0.0
+17771657,clean,,0.0
+17700032,city_conflict_vs_pc,PIERREFONDS,0.667
+3968901,city_variant_vs_pc,SAINTE ANNE DES LACS,0.919
+14735382,clean,,0.0
+17828926,clean,,0.0
+17774842,clean,,0.0
+17709366,clean,,0.0
+17660049,a2_looks_like_street,ETOBICOKE,0.375
+17699867,clean,,0.0
+17668562,case_all_caps,,0.0
+17816014,care_of,,0.0
+14314115,city_variant_vs_pc,WEST ST PAUL,0.889
+13182771,clean,,0.0
+17763816,clean,,0.0
+14789903,clean,,0.0
+17855770,prov_not_code,HAPPY VALLEY GOOSE BAY,0.581
+17737548,clean,,0.0
+11251732,prov_not_code,,0.0
+17774222,city_conflict_vs_pc,NORTH YORK,0.353
+18049921,care_of,,0.0
+17675186,care_of,,0.0
+17708530,clean,,0.0
+17682093,a1_has_unit,,0.0
+13085007,clean,,0.0
+17248598,clean,,0.0
+17722460,clean,,0.0
+17937202,clean,,0.0
+17896492,a1_has_unit,,0.0
+17922621,city_conflict_vs_pc,ETOBICOKE,0.375
+17009364,care_of,,0.0
+18110875,prov_not_code,,0.0
+18084840,city_typo_vs_pc,MISSISSAUGA,0.952
+17909241,a1_has_unit,,0.0
+17515669,a1_has_unit,,0.0
+6549462,city_has_prov_or_pc,,0.0
+18061297,clean,,0.0
+17899866,clean,,0.0
+14577159,a1_has_unit,,0.0
+16051456,clean,,0.0
+16028161,clean,,0.0

@@ -1,24 +1,62 @@
 # Secrets / local config
 .env
 
-# Local data
-data/*.db
-data/bronze/*
-data/silver/*
-data/review/*
-data/reference/*
-!data/bronze/.gitkeep
-!data/silver/.gitkeep
-
-# OpenAddresses source dump (multi-GB) — lives at data/ca/, download separately.
-# Pattern has no leading slash so it also matches data/ca/ (and any other ca/).
+# ---------------------------------------------------------------------------
+# Source dumps — multi-GB, downloaded separately, never committed.
+# ---------------------------------------------------------------------------
+# OpenAddresses. Pattern has no leading slash so it matches data/ca/ too.
+# NOTE: 615 files under ca/ are ALREADY TRACKED from an earlier commit, and
+# .gitignore does not untrack anything. See the bottom of this file.
 ca/
 
-# ODA (Ontario Data Addresses) source dump (~700 MB) — lives at data/ODA_ON_v1.csv,
-# download separately; the Ontario civic-address supplement built from it.
+# ODA (Ontario Data Addresses), ~700 MB — the Ontario civic-address supplement.
 data/ODA_ON_v1.csv
 
+# ---------------------------------------------------------------------------
+# Derived reference maps — rebuildable, so they don't belong in git.
+# `ontario_address_cleaning.ipynb` Step 2a regenerates all four from
+# data/ca/countrywide-addresses-country.geojson, as do
+# `python -m pipelines.address.build_fsa_map` and `build_point_map`.
+# ---------------------------------------------------------------------------
+data/reference/*.csv
+
+# ---------------------------------------------------------------------------
+# Databases and bulk corpora
+# ---------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+data/warehouse.db
+
+# The full 1.5M-row corpus and its labels (~150 MB). The stratified
+# seed_bronze.csv sample stays tracked so the tests still have data.
+data/bronze/ca_addresses_full.csv
+data/bronze/ca_addresses_full_labels.csv
+
+# Working directories that only ever hold generated output.
+data/silver/*
+data/review/*
+!data/**/.gitkeep
+
+# Deliberately NOT ignored — small, and the test/scoring fixtures depend on them:
+#   data/bronze/org_messy_sample.csv         the messy sample (435 rows)
+#   data/bronze/org_messy_sample_labels.csv  generated-row ground truth
+#   data/bronze/org_messy_hand_labels.csv    hand-collected ground truth
+#   data/bronze/seed_bronze.csv(+_labels)    stratified sample used by tests
+#   data/bronze/ca_city_typo_gold.csv        typo -> correction pairs
+
+# ---------------------------------------------------------------------------
+# Pipeline / notebook output
+# ---------------------------------------------------------------------------
+output.csv
+ontario_clean_output.csv
+canada_clean_output.csv
+holdout*.csv
+*_clean_output.csv
+
+# ---------------------------------------------------------------------------
 # Python
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
 .venv/
@@ -26,8 +64,20 @@ venv/
 .pytest_cache/
 .mypy_cache/
 *.egg-info/
-
-# research_pipeline.ipynb / ontario_address_cleaning.ipynb output
-output.csv
-ontario_clean_output.csv
 .ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# ---------------------------------------------------------------------------
+# WARNING — this file cannot fix what is already committed.
+#
+# 24 tracked files exceed GitHub's 100 MB hard limit (largest: 4.8 GB), and
+# ~14 GB is tracked in total, almost all of it under ca/. They were added in
+# commit cf1f2e1 ("secound commit"); ignoring a path never untracks it, and a
+# push sends history, so `git rm --cached` alone will not make this pushable
+# either — the blobs stay in cf1f2e1.
+#
+# Because cf1f2e1 and the merge above it are local-only (never pushed), the
+# clean fix is to drop that commit rather than rewrite published history.
+# ---------------------------------------------------------------------------

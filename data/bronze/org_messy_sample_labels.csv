@@ -1,0 +1,236 @@
+user_id,case,expect,true_city,true_prov,true_pc,true_civic,true_street,defects
+U0201,pc_lowercase,clean,Marmora,ON,K0K 2M0,221,River Heights Rd,pc_lowercase;pc_in_a1
+U0202,civic_alpha,clean,Vancouver,BC,V6G 1R3,,,civic_alpha;case_all_lower;city_has_prov_or_pc
+U0203,pc_in_a2,clean,Terrebonne,QC,J6X 2Z7,1615,Gascon Ch,pc_in_a2
+U0204,city_has_prov,clean,Saint-Constant,QC,J5A 2T9,404,Saint-Georges Rue,city_has_prov_or_pc
+U0205,city_conflict,clean,Toronto,ON,M4E 2Z4,55,Kimberley Ave,city_conflict_vs_pc;pc_in_region
+U0206,self_ref,invalid,,,,,,a1_self_ref;pc_in_region
+U0207,compact,clean,Montréal,QC,H1Y 0A7,5100,Molson Rue,prov_not_code;city_has_prov_or_pc;a2_empty
+U0208,case_all_caps,clean,Bonavista,NL,A0C 1B0,11,Confed Dr,case_all_caps;pc_in_region
+U0209,compact,clean,Salaberry-De-Valleyfield,QC,J6T 1E3,63,Ellice Rue,pc_in_region;a2_empty
+U0210,ws_internal_double,clean,Prince George,BC,V2N 6A5,15830,Buckhorn Lake Rd,ws_internal_double;pc_in_region
+U0211,prov_empty,clean,Kitchener,ON,N2M 2A2,23,Vicmount Dr,prov_empty;city_has_prov_or_pc
+U0212,pc_missing_space,clean,Saint-Jérôme,QC,J5L 0N5,1208,des Îles Rue,pc_missing_space;city_has_prov_or_pc
+U0213,city_typo,clean,Newcastle,ON,L1B 1B9,12,Wheelhouse Dr,city_typo_vs_pc;pc_in_region
+U0214,prov_not_code,clean,Calgary,AB,T3M 3A7,230,Seton Pssge SE,prov_not_code;pc_in_region
+U0215,name_in_a1,clean,Brampton,ON,L7A 4A4,68,Goodsway Trail,a1_is_name;name_last_first;pc_in_a1
+U0216,pc_in_a2,clean,Embrun,ON,K0A 1W0,237,Belfort St,case_all_caps;pc_in_a2
+U0217,a1_empty,clean,Montréal,QC,H2L 0B1,,,a1_empty;pc_in_a2;field_shift;a2_looks_like_street
+U0218,case_all_caps,clean,Nicolet,QC,J3T 1G7,1075,Saint-Michel Ch,case_all_caps;pc_in_region
+U0219,pc_empty,clean,L'Assomption,QC,,316,Point-du-Jour Rang S,pc_empty
+U0220,pc_in_a1,clean,Saskatoon,SK,S7K 4W9,270,Pinehouse Dr,country_variant;pc_in_a1
+U0221,pc_in_region,clean,Sintaluta,SK,S0G 4N0,704,Ivanhoe St,pc_in_region
+U0222,unit_trailing_comma,clean,North York,ON,M2J 1L9,,,a1_has_unit;unit_trailing_comma;country_variant;pc_in_region
+U0223,street_type_expanded,clean,Mississauga,ON,L5V 1H2,,,street_type_expanded;case_all_lower;pc_in_a2
+U0224,unit_trailing_comma,clean,London,ON,N5W 4H5,,,a1_has_unit;unit_trailing_comma;pc_in_region
+U0225,ws_edge,clean,Toronto,ON,M6S 3N4,60,Southport St,ws_edge;city_has_prov_or_pc
+U0226,note_instead_of_address,invalid,,,,,,a1_is_note;city_has_prov_or_pc
+U0227,unit_hyphen_prefix,clean,Saint-Joseph-De-Beauce,QC,G0S 2V0,,,a1_has_unit;unit_hyphen_prefix;country_variant;city_has_prov_or_pc
+U0228,clean,clean,Morson,ON,P0W 1J0,98,Ottilie Rd,clean
+U0229,city_accent_stripped,clean,Scarborough,ON,M1G 2E3,82,Golfhaven Dr,city_typo_vs_pc;ws_internal_double;city_has_prov_or_pc
+U0230,country_variant,clean,Oshawa,ON,L1K 2P8,958,Glenbourne Crt,country_variant;pc_in_region
+U0231,compact,clean,Belleville,ON,K8N 4Z5,714,Vermilyea Rd,city_has_prov_or_pc;a2_empty
+U0232,pc_in_region,clean,Lillooet,BC,V0K 1V0,192,Phair Rd,pc_in_region
+U0233,self_ref,invalid,,,,,,a1_self_ref;pc_in_a1
+U0234,field_shift,clean,Regina,SK,S4T 2N6,1454,Robinson St,case_all_lower;city_has_prov_or_pc;field_shift;prov_not_code
+U0235,unit_spaced_hyphen,clean,L'Épiphanie,QC,J5X 2Y1,,,a1_has_unit;unit_spaced_hyphen;country_variant;pc_in_a1
+U0236,city_empty,clean,Saint-Colomban,QC,J5K 1X4,356,Coulombe Rue,city_empty;pc_in_a1
+U0237,city_has_prov,clean,Montréal,QC,H1T 1N3,5010,Saint-Zotique Rue E,city_has_prov_or_pc
+U0238,row_blank,invalid,,,,,,row_blank;a1_empty;city_empty;pc_empty
+U0239,prov_empty,clean,Abbotsford,BC,V2S 0K7,1502,McCallum Rd,prov_empty;pc_in_region
+U0240,prov_empty,clean,Lakehurst,ON,K0L 1J0,177,Sumcot Dr,prov_empty;city_has_prov_or_pc
+U0241,care_of,clean,Mont-Saint-Hilaire,QC,J3H 0M5,,,care_of;pc_in_a1
+U0242,field_shift,clean,Sainte-Félicité,QC,G0J 2K0,113,Veilleux Rue,pc_in_region;field_shift;prov_not_code
+U0243,null_token,clean,Uxbridge,ON,L9P 0E9,,,a1_empty;null_token;pc_in_a1
+U0244,clean,clean,Toronto,ON,M5V 0P5,215,Queen St W,clean
+U0245,care_of,clean,Ottawa,ON,K1P 0B7,,,care_of;pc_in_a1
+U0246,a1_empty,clean,Coldstream,BC,V1B 1C1,,,a1_empty;case_all_lower;city_has_prov_or_pc;field_shift;a2_looks_like_street
+U0247,unit_spaced_hyphen,clean,Laval,QC,H7X 2K4,,,a1_has_unit;unit_spaced_hyphen;city_has_prov_or_pc
+U0248,city_has_prov,clean,Montréal,QC,H3S 1G2,2745,Bedford Ch,city_has_prov_or_pc
+U0249,floor_in_a2,clean,Montréal,QC,H2A 2T9,7089,15e Av,unit_separate_field;floor_designator;country_variant;city_has_prov_or_pc
+U0250,null_token,clean,Port Elgin,ON,N0H 2C1,,,a1_empty;null_token;pc_in_a1
+U0251,no_civic,clean,Donnacona,QC,G3M 1R8,,,no_civic;city_has_prov_or_pc
+U0252,row_blank,invalid,,,,,,row_blank;a1_empty;city_empty;pc_empty
+U0253,pc_wrong_city,conflict,Gloucester,ON,K1T 1P2,3691,Albion Rd,city_conflict_vs_pc;pc_wrong_city;city_has_prov_or_pc
+U0254,pc_in_a1,clean,Laval,QC,H7R 4M8,969,11e Av,prov_not_code;pc_in_a1
+U0255,prov_conflict,clean,Ponoka,AB,T4J 1K3,5200,67 St,prov_conflict_vs_pc;pc_missing_space;pc_in_a1
+U0256,case_all_lower,clean,Wasaga Beach,ON,L9Z 2W4,45,Indianola Cres,case_all_lower;country_variant;pc_in_region
+U0257,field_shift,clean,Burnaby,BC,V5G 4V4,3738,Norfolk St,country_variant;pc_in_region;field_shift;prov_not_code
+U0258,name_in_a1,clean,Aldergrove,BC,V4W 2T3,27111,0 Ave,a1_is_name;name_last_first;pc_in_a2;a2_looks_like_street;city_dropped
+U0259,civic_alpha,clean,Yorkton,SK,S3N 1N6,,,civic_alpha;pc_in_region
+U0260,null_token,clean,Hamilton,ON,L8R 1M6,,,city_empty;null_token;city_has_prov_or_pc
+U0261,country_wrong,clean,Sydney,NS,B1P 2S1,115,Ashby Rd,country_conflict;city_has_prov_or_pc
+U0262,self_ref,invalid,,,,,,a1_self_ref;city_has_prov_or_pc
+U0263,ws_internal_double,clean,Orléans,ON,K4A 4K5,2154,Repentigny Dr,ws_internal_double;city_has_prov_or_pc
+U0264,pc_lowercase,clean,Edmonton,AB,T6B 0L8,7413,87 Ave NW,pc_lowercase;city_has_prov_or_pc
+U0265,note_instead_of_address,invalid,,,,,,a1_is_note;pc_in_a1
+U0266,country_variant,clean,Toronto,ON,M6G 1S1,177,Pendrith St,country_variant;prov_not_code;pc_in_a1
+U0267,row_all_null,invalid,,,,,,row_all_null;a1_empty;city_empty;pc_empty
+U0268,unit_hyphen_prefix,clean,Québec,QC,G1T 0A9,,,a1_has_unit;unit_hyphen_prefix;pc_missing_space;pc_in_region
+U0269,pc_wrong_city,conflict,Baie-Comeau,QC,G5C 3T5,1574,du Mélèze Rue,city_conflict_vs_pc;pc_wrong_city;pc_in_a1
+U0270,prov_not_code,clean,Boyle,AB,T0A 0M0,203051,Township Road 655,prov_not_code;pc_in_region
+U0271,unit_separate_field,clean,North York,ON,M2K 2J7,10,Ruddington Dr,unit_separate_field;city_has_prov_or_pc
+U0272,civic_alpha,clean,Laforce,QC,J0Z 2J0,,,civic_alpha;pc_in_region
+U0273,city_accent_stripped,clean,Sudbury,ON,P3C 5B5,12,Elgin St,city_typo_vs_pc;city_has_prov_or_pc
+U0274,unit_trailing_comma,clean,Lethbridge,AB,T1J 4W7,,,a1_has_unit;unit_trailing_comma;pc_in_region
+U0275,null_token,clean,Laval,QC,H7M 5K5,,,a1_empty;null_token;pc_in_region
+U0276,city_accent_stripped,clean,Gagetown,NB,E5M 1C2,20,Hector Rd,city_typo_vs_pc;pc_in_a2
+U0277,case_all_lower,clean,Edmonton,AB,T6L 5T1,4610,17 Ave NW,case_all_lower;pc_in_a1
+U0278,name_in_a1,clean,Sherbrooke,QC,J1R 0P1,143,des Mésanges Rue,a1_is_name;name_last_first;city_has_prov_or_pc
+U0279,row_all_null,invalid,,,,,,row_all_null;a1_empty;city_empty;pc_empty
+U0280,pc_missing_space,clean,Calgary,AB,T2Y 2W5,35,Millview Way SW,pc_missing_space;pc_in_region
+U0281,city_conflict,clean,Nanaimo,BC,V9V 1K5,6597,Applecross Rd,city_conflict_vs_pc;country_variant;city_has_prov_or_pc
+U0282,country_typo,clean,Burnaby,BC,V3N 5A6,8868,16th Ave,country_typo;ws_internal_double;pc_in_region
+U0283,clean,clean,Mississauga,ON,L5M 1P8,2071,Britannia Rd W,clean
+U0284,country_typo,clean,North Vancouver,BC,V7H 2S8,922,Bowron Crt,country_typo;ws_edge;pc_in_region
+U0285,prov_typo,clean,Portland,ON,K0G 1V0,19,Campbell St,prov_typo;pc_in_a2
+U0286,unit_separate_field,clean,Montréal-Est,QC,H1B 4X9,11,Laurendeau Av,unit_separate_field;pc_in_region
+U0287,pc_malformed,clean,Ajax,ON,L1S 3N9,13,Crabtree Lane,pc_malformed;pc_in_a2
+U0288,country_variant,clean,Etobicoke,ON,M8V 1P9,51,Mimico Ave,country_variant;city_has_prov_or_pc
+U0289,city_typo,clean,Winnipeg,MB,R2C 1V5,556,Yale Ave W,city_typo_vs_pc;country_variant;city_has_prov_or_pc
+U0290,prov_conflict,clean,Lévis,QC,G6W 8B1,1098,Charles-Rodrigue Rue,city_has_prov_or_pc
+U0291,city_typo,clean,L'Assomption,QC,J5W 0J1,2812,Palmorino Rue,city_typo_vs_pc;pc_in_region
+U0292,pc_truncated,clean,Ste-Marguerite-Du-Lac-Masson,QC,,216,Gérard-Denis Rue,pc_malformed;pc_truncated;city_has_prov_or_pc
+U0293,care_of,clean,Nanaimo,BC,V9R 6H2,,,care_of;pc_in_region
+U0294,pc_missing_space,clean,Oshawa,ON,L1H 0A3,161,Athol St E,pc_missing_space;pc_in_region
+U0295,pc_lowercase,clean,Québec,QC,G1H 7L7,620,57e Rue O,pc_missing_space;pc_lowercase;pc_in_a1
+U0296,unit_separate_field,clean,Devon,AB,T9G 2H4,125,Michigan St,unit_separate_field;pc_in_a2
+U0297,row_blank,invalid,,,,,,row_blank;a1_empty;city_empty;pc_empty
+U0298,unit_spaced_hyphen,clean,Rosedale,BC,V0X 1X1,,,a1_has_unit;unit_spaced_hyphen;pc_in_region
+U0299,country_wrong,clean,Irlande,QC,G6H 2N7,137,Dinning Route,country_conflict;pc_in_a2
+U0300,unit_hash_prefix,clean,Scarborough,ON,M1E 5B6,,,a1_has_unit;unit_hash_prefix;city_has_prov_or_pc
+U0301,ws_internal_double,clean,Bowen Island,BC,V0N 1G2,574,Cowan Rd,ws_internal_double;city_has_prov_or_pc
+U0302,pc_wrong_city,conflict,Corbeil,ON,P0H 1K0,667,94 Hwy,city_conflict_vs_pc;pc_wrong_city;pc_in_a1
+U0303,unit_hyphen_prefix,clean,Mississauga,ON,L5J 4S5,,,a1_has_unit;unit_hyphen_prefix;pc_in_region
+U0304,po_box,clean,Guelph,ON,N1E 2X3,,,po_box;pc_in_region
+U0305,ws_edge,clean,Thurso,QC,J0X 3B0,373,Victoria Rue,ws_edge;city_has_prov_or_pc
+U0306,pc_in_a1,clean,Campbell River,BC,V9H 1N6,4095,Middle Point Dr,pc_in_a1
+U0307,pc_in_a2,clean,Terrebonne,QC,J6V 1R8,121,Mathieu-Hubou Rue,case_all_lower;pc_in_a2
+U0308,row_blank,invalid,,,,,,row_blank;a1_empty;city_empty;pc_empty
+U0309,case_all_caps,clean,Scarborough,ON,M1W 3V2,6,Sylvestre Sq,case_all_caps;country_variant;city_has_prov_or_pc
+U0310,pc_in_region,clean,Regina,SK,S4X 4L1,1146,Dorothy St,pc_in_region
+U0311,row_all_null,invalid,,,,,,row_all_null;a1_empty;city_empty;pc_empty
+U0312,civic_range,clean,Saint-Basile,QC,G0A 3G0,,,civic_range;case_all_lower;pc_in_a2
+U0313,country_variant,clean,Beauharnois,QC,J6N 1Z9,71,Saint-Charles Rue,country_variant;city_has_prov_or_pc
+U0314,po_box,clean,Pierrefonds,QC,H9J 2W3,,,po_box;pc_in_a2
+U0315,unit_spaced_hyphen,clean,Baie-Comeau,QC,G5C 1N1,,,a1_has_unit;unit_spaced_hyphen;ws_internal_double;pc_in_region
+U0316,city_typo,clean,Edmonton,AB,T5E 2S7,10427,152a Ave NW,city_typo_vs_pc;city_has_prov_or_pc
+U0317,pc_malformed,clean,Drayton,ON,N0G 1P0,53,Edward St,pc_malformed;ws_internal_double;pc_in_region
+U0318,no_civic,clean,Burnaby,BC,V5H 0J4,,,no_civic;prov_not_code;pc_in_a1
+U0319,city_has_prov,clean,Brampton,ON,L6S 0E6,180,Howden Blvd,city_has_prov_or_pc
+U0320,country_typo,clean,Edmonton,AB,T5E 5V8,263,Dickinsfield Crt NW,country_typo;city_has_prov_or_pc
+U0321,pc_missing_space,clean,Perth,ON,K7H 1K2,185,Gore St E,pc_missing_space;case_all_lower;pc_in_a1
+U0322,civic_range,clean,Mont-Royal,QC,H3P 3B4,,,civic_range;pc_in_region
+U0323,clean,clean,Gores Landing,ON,K0K 2E0,5374,Close Point Rd,clean
+U0324,no_civic,clean,Waverley,NS,B2R 1L4,,,no_civic;country_variant;pc_in_region
+U0325,pc_truncated,clean,Cowansville,QC,,123,d'Halifax Rue,pc_malformed;pc_truncated;city_has_prov_or_pc
+U0326,null_token,clean,Calgary,AB,T2Z 4M4,,,null_token;city_has_prov_or_pc
+U0327,unit_trailing_comma,clean,Gatineau,QC,J8Z 1K8,,,a1_has_unit;unit_trailing_comma;country_variant;pc_in_region
+U0328,a1_empty,clean,Etobicoke,ON,M9B 3B1,,,a1_empty;city_has_prov_or_pc;field_shift;a2_looks_like_street
+U0329,care_of,clean,Québec,QC,G1R 2S4,,,care_of;ws_edge;city_has_prov_or_pc
+U0330,civic_range,clean,Longueuil,QC,J4J 2N4,,,civic_range;city_has_prov_or_pc
+U0331,case_all_lower,clean,Fort Mcmurray,AB,T9H 2K9,10110,Franklin Ave,case_all_lower;pc_in_region
+U0332,pc_in_a2,clean,Alliston,ON,L9R 0R8,161,Wellington St E,pc_in_a2
+U0333,city_typo,clean,Chalk River,ON,K0J 1J0,47,Ottawa St,city_typo_vs_pc;city_has_prov_or_pc
+U0334,care_of,clean,Halifax,NS,B3H 1J3,,,care_of;city_has_prov_or_pc
+U0335,prov_conflict,clean,Gloucester,ON,K1B 4M5,2484,Autumn Hill Cres,prov_conflict_vs_pc;pc_in_region
+U0336,city_conflict,clean,Saint-Jean-Sur-Richelieu,QC,J3A 1T5,1050,Stéfoni Rue,city_conflict_vs_pc;city_has_prov_or_pc
+U0337,name_in_a1,invalid,,,,,,a1_is_name;city_has_prov_or_pc;a2_looks_like_street;city_dropped
+U0338,city_conflict,clean,Laval,QC,H7N 2M9,314,Laurier Rue,city_conflict_vs_pc;prov_not_code;pc_in_region
+U0339,city_empty,clean,Cambridge,ON,N3H 4X7,594,Parkview Cres,city_empty;pc_in_region
+U0340,pc_malformed,clean,Thetford Mines,QC,G6H 4P6,24,Perron Rue,pc_malformed;city_has_prov_or_pc
+U0341,unit_hash_prefix,clean,Trail,BC,V1R 4P1,,,a1_has_unit;unit_hash_prefix;city_has_prov_or_pc
+U0342,ws_internal_double,clean,Pembroke,ON,K8A 7H5,1905,Petawawa Blvd,ws_internal_double;pc_in_region
+U0343,prov_typo,clean,Pickering,ON,L1V 3G6,1951,Malden Cres,prov_typo;country_variant;pc_in_region
+U0344,country_typo,clean,Richmond Hill,ON,L4E 5C7,138,Old Colony Rd,country_typo;city_has_prov_or_pc
+U0345,pc_wrong_city,conflict,Calgary,AB,T2J 6S6,9100,Bonaventure Dr SE,city_conflict_vs_pc;pc_wrong_city;city_has_prov_or_pc
+U0346,city_accent_stripped,clean,Hamilton,ON,L8N 1X3,57,Forest Ave,city_typo_vs_pc;city_has_prov_or_pc
+U0347,civic_alpha,clean,La Baie,QC,G7B 1M5,,,civic_alpha;pc_missing_space;pc_in_region
+U0348,unit_hash_prefix,clean,Québec,QC,G2B 4L7,,,a1_has_unit;unit_hash_prefix;case_all_caps;city_has_prov_or_pc
+U0349,pc_malformed,clean,Laval,QC,H7P 5S5,465,Éricka Rue,pc_malformed;pc_in_a1
+U0350,floor_in_a2,clean,Halifax,NS,B3M 1R1,40,Canary Cres,unit_separate_field;floor_designator;city_has_prov_or_pc
+U0351,civic_range,clean,Calgary,AB,T3M 0X7,,,civic_range;pc_in_a1
+U0352,pc_truncated,clean,Richmond,BC,,8600,No. 2 Rd,pc_malformed;pc_truncated;pc_in_region
+U0353,floor_in_a2,clean,Rouyn-Noranda,QC,J9X 6K4,464,Saint-Pierre Place,unit_separate_field;floor_designator;city_has_prov_or_pc
+U0354,floor_in_a2,clean,Lethbridge,AB,T1K 7K5,149,Heritage Cir W,unit_separate_field;floor_designator;city_has_prov_or_pc
+U0355,unit_spaced_hyphen,clean,Unionville,ON,L6G 0H8,,,a1_has_unit;unit_spaced_hyphen;city_has_prov_or_pc
+U0356,case_all_lower,clean,Mississauga,ON,L4Z 0A5,80,Absolute Ave,case_all_lower;city_has_prov_or_pc
+U0357,self_ref,invalid,,,,,,city_self_ref;a1_self_ref;pc_in_region
+U0358,city_has_prov,clean,Montréal,QC,H1E 4Y1,11910,Rodolphe-Forget Boul,city_has_prov_or_pc
+U0359,pc_in_region,clean,Aurora,ON,L4G 1X4,420,William Graham Dr,case_all_caps;pc_in_region
+U0360,row_all_null,invalid,,,,,,row_all_null;a1_empty;city_empty;pc_empty
+U0361,pc_in_a1,clean,Windsor,ON,N8T 3J3,2910,Pillette Rd,pc_in_a1
+U0362,unit_hash_prefix,clean,Winnipeg,MB,R2M 0P5,,,a1_has_unit;unit_hash_prefix;city_has_prov_or_pc
+U0363,prov_not_code,clean,Delta,BC,V4M 2L2,1091,Skana Dr,prov_not_code;pc_in_region
+U0364,a1_empty,clean,Spallumcheen,BC,V4Y 0L2,,,a1_empty;city_has_prov_or_pc;field_shift;a2_looks_like_street
+U0365,pc_empty,clean,Port Mcnicoll,ON,,444,Assiniboia St,case_all_lower;pc_empty
+U0366,country_wrong,clean,Mirabel,QC,J7N 1Z6,15250,des Pruches Rue,country_conflict;city_has_prov_or_pc
+U0367,prov_conflict,clean,Guelph,ON,N1H 2N2,18,Chase Ave,city_has_prov_or_pc
+U0368,case_all_caps,clean,Brampton,ON,L6T 1Y6,41,Edgebrook Cres,case_all_caps;city_has_prov_or_pc
+U0369,pc_in_a1,clean,Toronto,ON,M5R 1A8,164,Cumberland St,pc_in_a1
+U0370,country_wrong,clean,Sudbury,ON,P3G 1H6,1691,Sunnyside Rd,country_conflict;case_all_caps;city_has_prov_or_pc
+U0371,note_instead_of_address,invalid,,,,,,a1_is_note;pc_in_region
+U0372,pc_in_region,clean,Rouyn-Noranda,QC,J9Y 6X5,947,Lavallée Rue,pc_in_region
+U0373,prov_typo,clean,Dsl De Drummond,NB,E3Y 2L6,63,Sutherland Brook Rd,prov_typo;city_has_prov_or_pc
+U0374,street_type_expanded,clean,Concord,ON,L4K 4E7,,,street_type_expanded;city_has_prov_or_pc
+U0375,pc_missing_space,clean,Saint-Laurent,QC,H4N 1S5,753,Lebeau Boul,pc_missing_space;pc_in_region
+U0376,prov_not_code,clean,Mississauga,ON,L4W 3B7,1610,Dewberry Cres,prov_not_code;pc_missing_space;pc_in_a1
+U0377,ws_edge,clean,Saint-Basile,NB,E7C 2B4,210,Rang 5 Ch,ws_edge;pc_in_region
+U0378,city_empty,clean,Vancouver,BC,V5T 3T3,2707,Carolina St,city_empty;pc_in_region
+U0379,prov_empty,clean,Leduc County,AB,T4X 0V8,49518,Range Road 241,prov_empty;city_has_prov_or_pc
+U0380,street_type_expanded,clean,Mississauga,ON,L5V 2X5,,,street_type_expanded;pc_in_region
+U0381,prov_not_code,clean,Midland,ON,L4R 5P2,699,Aberdeen Blvd,prov_not_code;city_has_prov_or_pc
+U0382,pc_wrong_city,conflict,Winnipeg,MB,R3T 6A4,22,Samara Cove,city_conflict_vs_pc;pc_wrong_city;pc_missing_space;city_has_prov_or_pc
+U0383,country_variant,clean,Toutes Aides,MB,R0L 2A0,20,Manipogo Beach Rd,country_variant;pc_in_a1
+U0384,ws_edge,clean,Shefford,QC,J2M 1V9,132,Josée Rue,ws_edge;pc_in_region
+U0385,case_all_lower,clean,Cookstown,ON,L0L 1L0,6,Briarwood Pl,case_all_lower;pc_in_a1
+U0386,field_shift,clean,Lethbridge,AB,T1J 5M5,69,Aquitania Cir W,pc_in_region;field_shift;prov_not_code
+U0387,note_instead_of_address,invalid,,,,,,a1_is_note;case_all_caps;pc_in_a2
+U0388,unit_separate_field,clean,Houston,BC,V0J 1Z2,1014,Dungate Dr,unit_separate_field;pc_in_region
+U0389,street_type_expanded,clean,Courtice,ON,L1E 3E3,,,street_type_expanded;pc_in_region
+U0390,unit_separate_field,clean,Caledon East,ON,L7C 3S3,53,Boyces Creek Crt,unit_separate_field;city_has_prov_or_pc
+U0391,pc_empty,clean,Dorchester,ON,,2,Ida St,pc_empty
+U0392,ws_edge,clean,Moncton,NB,E1A 3P1,51,Eastwood Ave,ws_edge;pc_in_region
+U0393,unit_hyphen_prefix,clean,Okotoks,AB,T1S 5S4,,,a1_has_unit;unit_hyphen_prefix;pc_in_region
+U0394,prov_typo,clean,Waterford,ON,N0E 1Y0,111,Bruce St,prov_typo;pc_in_a2
+U0395,case_all_caps,clean,Saint-Augustin-De-Desmaures,QC,G3A 1W8,380,3e Rang,case_all_caps;pc_in_region
+U0396,civic_range,clean,North Battleford,SK,S9A 1W4,,,civic_range;city_has_prov_or_pc
+U0397,pc_lowercase,clean,Sudbury,ON,P3B 1Y3,2053,Wiltshire St,pc_missing_space;pc_lowercase;pc_in_a2
+U0398,pc_truncated,clean,Kemptville,ON,,37,Kimberly Ave,pc_malformed;pc_truncated;city_has_prov_or_pc
+U0399,city_empty,clean,La Prairie,QC,J5R 0T6,4,du Vice-Roi Rue,city_empty;pc_in_a1
+U0400,po_box,clean,Mont-Laurier,QC,J9L 1E6,,,po_box;city_has_prov_or_pc
+U0401,unit_trailing_comma,clean,Sainte-Anne-Des-Plaines,QC,J5N 2Y5,,,a1_has_unit;unit_trailing_comma;case_all_caps;pc_in_a1
+U0402,po_box,clean,Fort St. John,BC,V1J 6B6,,,po_box;pc_in_region
+U0403,row_all_null,invalid,,,,,,row_all_null;a1_empty;city_empty;pc_empty
+U0404,clean,clean,Québec,QC,G2L 0H6,1265,Louis-XIV Boul,clean
+U0405,compact,clean,Toronto,ON,M6N 0B7,1787,St. Clair Ave W,pc_in_a2;a2_empty
+U0406,a1_empty,clean,Anjou,QC,H1M 3W7,,,a1_empty;pc_in_region;field_shift;a2_looks_like_street
+U0407,row_blank,invalid,,,,,,row_blank;a1_empty;city_empty;pc_empty
+U0408,street_type_expanded,clean,Calgary,AB,T2Y 3M7,,,street_type_expanded;pc_in_region
+U0409,city_accent_stripped,clean,Victoria,BC,V8P 1Y7,1120,Tattersall Dr,city_typo_vs_pc;pc_in_a2
+U0410,prov_empty,clean,Edmonton,AB,T6L 4P7,2606,48 St NW,prov_empty;ws_edge;pc_in_region
+U0411,city_conflict,clean,Montréal,QC,H4B 2K6,4610,Walkley Av,city_conflict_vs_pc;pc_in_a2
+U0412,compact,clean,Penticton,BC,V2A 2Y9,141,Granby Ave,ws_edge;city_has_prov_or_pc;a2_empty
+U0413,self_ref,invalid,,,,,,a1_self_ref;ws_edge;pc_in_a1
+U0414,pc_lowercase,clean,Anjou,QC,H1M 3Y1,7280,des Galeries-d'Anjou Boul,pc_missing_space;pc_lowercase;city_has_prov_or_pc
+U0415,ws_internal_double,clean,Toronto,ON,M4V 2B7,19,Lascelles Blvd,ws_internal_double;pc_in_region
+U0416,country_wrong,clean,Bradford,ON,L3Z 1J6,165,James St,country_conflict;pc_in_region
+U0417,city_empty,clean,Québec,QC,G1T 2M5,1563,du Parc-Beauvoir Av,city_empty;pc_in_region
+U0418,prov_typo,clean,Scarborough,ON,M1E 1Z5,127,Poplar Rd,prov_typo;pc_in_a1
+U0419,unit_hash_prefix,clean,Bassano,AB,T0J 0B0,,,a1_has_unit;unit_hash_prefix;pc_in_a2
+U0420,po_box,clean,London,ON,N6J 1X1,,,po_box;city_has_prov_or_pc
+U0421,civic_alpha,clean,Saint-Léonard,QC,H1R 1R8,,,civic_alpha;ws_edge;pc_in_a1
+U0422,country_typo,clean,Vancouver,BC,V5Y 0N4,1988,Wylie St,country_typo;pc_in_region
+U0423,prov_conflict,clean,Waterloo,ON,N2V 1N2,55,Bathurst Dr,pc_in_region
+U0424,pc_empty,clean,Québec,QC,,2771,François-Drouin Rue,ws_internal_double;pc_empty
+U0425,unit_hyphen_prefix,clean,Sandy Lake,MB,R0J 1X0,,,a1_has_unit;unit_hyphen_prefix;case_all_lower;city_has_prov_or_pc
+U0426,name_in_a1,clean,Edmonton,AB,T5N 3K7,12303,Jasper Ave NW,a1_is_name;name_last_first;pc_missing_space;pc_in_region;a2_looks_like_street;city_dropped
+U0427,floor_in_a2,clean,St. Albert,AB,T8N 6N2,75,Gervais Rd,unit_separate_field;floor_designator;city_has_prov_or_pc
+U0428,pc_malformed,clean,Québec,QC,G2G 0J1,4240,du Lac-Apollo Ch,pc_malformed;prov_not_code;city_has_prov_or_pc
+U0429,no_civic,clean,Dipper Harbour,NB,E5J 1X2,,,no_civic;case_all_caps;city_has_prov_or_pc
+U0430,pc_truncated,clean,Neuville,QC,,233,Delisle Rue,pc_malformed;pc_truncated;pc_in_a2
+U0431,pc_in_a2,clean,Nepean,ON,K2G 3W9,370,Woodfield Dr,pc_in_a2
+U0432,field_shift,clean,Saint-Urbain-Premier,QC,,238,Principale Rue,case_all_lower;pc_in_a2;field_shift;prov_not_code
+U0433,pc_empty,clean,Richmond,BC,,5580,No. 3 Rd,pc_empty
+U0434,note_instead_of_address,invalid,,,,,,a1_is_note;pc_in_a1
+U0435,no_civic,clean,Verdun,QC,H3E 2C2,,,no_civic;city_has_prov_or_pc
