@@ -20,6 +20,10 @@ data/ODA_ON_v1.csv
 # ---------------------------------------------------------------------------
 data/reference/*.csv
 
+# The rooftop index (~300 MB of sorted arrays) — Step 5b rebuilds it in ~3 min
+# from data/ca/<prov>/*addresses*.geojson.
+data/reference/rooftop/
+
 # ---------------------------------------------------------------------------
 # Databases and bulk corpora
 # ---------------------------------------------------------------------------

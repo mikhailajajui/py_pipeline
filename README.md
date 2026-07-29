@@ -119,6 +119,16 @@ exceed 1 km — rural routes and PO-box codes covering a whole delivery area. Fi
 on `geo_source = 'PC' AND geo_radius_m <= 1000` when you need an address-grade
 point.
 
+**Building-level geocoding lives in the notebook, not the pipeline (yet).**
+`ontario_address_cleaning.ipynb` adds a `ROOFTOP` tier built from the
+per-province extracts in `data/ca/<prov>/` (21.3M points, 99.9% geometry) rather
+than the countrywide dump — it keys on province + street + civic number and uses
+the postal centroid only as a spatial anchor, which is what lets it use extracts
+whose `postcode` field is 10.3% populated. It resolves 40.7% of the sample to a
+building against `ADDR`'s postal-code-keyed match, and ships a measured
+comparison of six lookup implementations. See
+[`README_GEO.md`](README_GEO.md).
+
 ## Bronze data samples
 
 `data/bronze/` holds real human-typed Canadian addresses, not synthetic ones:
