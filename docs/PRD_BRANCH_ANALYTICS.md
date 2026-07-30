@@ -11,9 +11,9 @@
 | **Reference** | [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) — field-level spec for every dataset named here |
 
 > **How to review this document.** §5 is the requirement checklist with delivery
-> status and evidence. §7 is where the judgement calls live — that is the section
-> most worth disagreeing with. §8 lists the risks I think you should accept or
-> reject. §9 lists the four decisions I need from you.
+> status and evidence. §6 answers what depends on what. §8 is where the judgement
+> calls live — that is the section most worth disagreeing with. §9 lists the risks
+> I think you should accept or reject. §10 lists the five decisions I need from you.
 
 ---
 
@@ -31,7 +31,7 @@ now that coordinate answered nothing. This feature makes it useful in two layers
 
 Delivered as two self-contained notebooks, two seeded data generators, one tested
 geo-math module, and a data dictionary. **20 requirements: 17 delivered, 1 open
-(§9.1), 2 out of scope.** Both notebooks run in ~3 s and end with a self-checking
+(§10.1), 2 out of scope.** Both notebooks run in ~3 s and end with a self-checking
 validation cell (14 and 34 assertions).
 
 ---
@@ -121,7 +121,7 @@ Status: ✅ delivered · ⛔ out of scope · ⬜ open.
 | FR-8 | M | **Every location a customer transacted at**, with the transaction count and the distance to it. | ✅ | `customer_branch_usage.csv`, 1,048 rows, `txns` + `distance_km` + `gap_from_registered_km`. |
 | FR-9 | M | Distance from the **registered** branch to each location used, not only from home. | ✅ | `gap_from_registered_m/_km`, defined on **1,048 of 1,048** rows vs 752 for `distance_km`. |
 | FR-10 | M | Identify customers whose behaviour disagrees with their registration. | ✅ | `dominant_is_registered` + `DOMINANT_NOT_REGISTERED` (61 customers, ≥5 txns). |
-| FR-11 | S | Separate genuine travel from mere remoteness. | ✅ | `TRAVELS_PAST_HOME` (excess-based, 72) vs `REMOTE_CUSTOMER` (64). See §7.6. |
+| FR-11 | S | Separate genuine travel from mere remoteness. | ✅ | `TRAVELS_PAST_HOME` (excess-based, 72) vs `REMOTE_CUSTOMER` (64). See D-6 and [`DATA_DICTIONARY.md` §9.5](DATA_DICTIONARY.md#95-smaller-caveats). |
 | FR-12 | C | A spread metric distinct from displacement. | ✅ | `radius_of_gyration_m`, median 18.8 km, p90 98.3 km. |
 
 ### 5.3 Density & flows
@@ -143,13 +143,61 @@ Status: ✅ delivered · ⛔ out of scope · ⬜ open.
 
 | ID | Requirement | Status | Rationale |
 |---|---|---|---|
-| FR-18 | Graph/GeoJSON export for interactive node-edge visualisation | ⬜ **open — see §9.1** | Analysed and recommended; you pivoted to the customer grain before deciding. |
+| FR-18 | Graph/GeoJSON export for interactive node-edge visualisation | ⬜ **open — see §10.1** | Analysed and recommended; you pivoted to the customer grain before deciding. |
 | FR-19 | `pipelines/` stage writing to SQL Server | ⛔ | Non-goal N3. The maths is in `pipelines/address/distance.py` and reusable. |
 | FR-20 | Road / driving distance | ⛔ | Non-goal N1. Columns named `distance_m`, never `travel_time`, so the distinction survives. |
 
 ---
 
-## 6. Non-functional requirements
+## 6. Dependencies
+
+### 6.1 Notebook dependencies
+
+**Code: none.** Both notebooks import only `math`, `numpy`, `pandas` and
+`pathlib`. Neither imports from `pipelines/`, `config/`, `utils/`, or any script
+in this repo — verified by AST-parsing every code cell. The geo helpers are
+inlined copies of `pipelines/address/distance.py` (the tested original), which is
+what lets the notebooks run in Colab against nothing but the CSVs.
+
+**Data: yes**, on upstream *files* — but not on each other.
+
+| Notebook | Reads | Produced by |
+|---|---|---|
+| `branch_distance.ipynb` | `canada_clean_output.csv` | `ontario_address_cleaning.ipynb` |
+| | `data/bronze/branches.csv` | `gen_branches.py` |
+| `customer_transactions.ipynb` | `canada_clean_output.csv` | `ontario_address_cleaning.ipynb` |
+| | `data/bronze/branches.csv` | `gen_branches.py` |
+| | `data/bronze/transactions.csv` | `gen_transactions.py` |
+| | `data/bronze/customer_branch.csv` | `gen_transactions.py` |
+| | `data/bronze/customer_branch_labels.csv` *(optional)* | `gen_transactions.py` |
+
+**The two notebooks are independent of each other.** Neither reads any file the
+other writes, so they can run in either order, or alone. The only optional input
+is the labels sidecar — guarded by `.exists()`, so pointing the notebook at real
+transactions skips the cohort scoring rather than failing.
+
+Each notebook prints an existence check for its inputs in cell 1, naming the
+script to run if one is missing.
+
+### 6.2 Script dependencies
+
+Unlike the notebooks, the two generators **do** import from the repo — both use
+`pipelines.address.distance`, which is why that module had to be importable
+without the SQL Server driver (§9, R-7).
+
+| Script | Imports | Reads |
+|---|---|---|
+| `gen_branches.py` | `pipelines.address.distance` | `data/reference/rooftop/*`, `openaddresses_pc_point.csv`, `openaddresses_pc_city.csv` |
+| `gen_transactions.py` | `pipelines.address.distance` | `canada_clean_output.csv`, `data/bronze/branches.csv` |
+
+`gen_transactions.py` reading a processed file to write a bronze one inverts the
+usual layering. It is a **fixture generator**, not a pipeline stage — distance
+decay has to know where customers are — and the same pattern already exists in
+`gen_messy_sample.py`.
+
+---
+
+## 7. Non-functional requirements
 
 | ID | Requirement | Target | Measured |
 |---|---|---|---|
@@ -163,7 +211,7 @@ Status: ✅ delivered · ⛔ out of scope · ⬜ open.
 
 ---
 
-## 7. Key design decisions
+## 8. Key design decisions
 
 Each decision records the alternatives rejected and who made the call. **D-2, D-4,
 D-5, D-7, D-8, D-9, D-10 were your calls**; the rest were mine and are open to
@@ -239,13 +287,19 @@ Administrative boundaries are the wrong unit for spotting coverage gaps — an F
 is tiny downtown and enormous in the north, so a count per FSA is partly a
 statement about FSA size. The grid fixes that; the flows add the OD view.
 
-### D-8 — A new notebook, reusing the branch one *(yours)*
+### D-8 — A new notebook, separate from the branch one *(yours)*
 
-Keeps the geometric layer separate from the behavioural layer. The
-registered-branch-to-used-branch distance is a lookup into the matrix
-`branch_distance.ipynb` already produces.
+Keeps the geometric layer separate from the behavioural layer.
 **Rejected:** rewriting or extending `branch_distance.ipynb` (one notebook doing
 two jobs, re-running geometry to get a transaction number).
+
+The plan was for `customer_transactions.ipynb` to look up
+`branch_distance_matrix.csv` for the registered-to-used branch distance. **It does
+not** — it recomputes `branch_gap_m` from the two branch coordinates, because one
+broadcast over 40 branches is cheaper than loading and joining the matrix. The
+side effect is better than the plan: **the two notebooks share no output**, so
+neither depends on the other and they can run in either order or alone. Both need
+only `branches.csv` and `canada_clean_output.csv`. See §6.1.
 
 ### D-9 — `customer_branch_usage.csv` stays long, not pivoted wide *(yours)*
 
@@ -269,7 +323,7 @@ escapes into a slide is indistinguishable from a real one.
 
 ---
 
-## 8. Risks & limitations
+## 9. Risks & limitations
 
 Severity is about the risk of someone drawing a wrong conclusion.
 
@@ -278,16 +332,16 @@ Severity is about the risk of someone drawing a wrong conclusion.
 | R-1 | **Transactions are synthetic.** Someone reports a finding about real customers. | 🔴 High | Marked in the notebook header, every summary, README, catalog (✅/⚠️/❌ per dataset), and §9.1 of the dictionary. Recovery scored against planted labels so the numbers read as pipeline validation. | A screenshot of one table loses the caveat. Accept, or gate the outputs behind a filename prefix like `SYNTHETIC_`. |
 | R-2 | **30% of customers unmappable.** A map or median is read as covering the whole book. | 🔴 High | Retained + flagged; nulls never zeros; density split into `customer_home` (incomplete) vs `branch` (complete); coverage printed before any density figure. | Someone averages `distance_km` ignoring nulls. Partly unavoidable. |
 | R-3 | **Registered = nearest**, so registration error is undetectable (D-6). | 🟠 Med | Stated in the dictionary §9.3, the notebook Step 5 preamble, and the README. | If registration quality is ever the real question, this needs D-6 revisited. |
-| R-4 | **Straight-line ≠ driving.** A river reverses "closest". | 🟠 Med | Columns named `distance_m`; called out in three documents. | Real for last-mile decisions. See §9.2. |
+| R-4 | **Straight-line ≠ driving.** A river reverses "closest". | 🟠 Med | Columns named `distance_m`; called out in three documents. | Real for last-mile decisions. See §10.2. |
 | R-5 | `is_valid` is computed **before** geocoding, so a valid row can carry a 15 km error. | 🟠 Med | Documented; `geo_precision_m` and `branch_flags` carry the geocode truth. | Pre-existing pipeline behaviour, not changed here. |
-| R-6 | 13,971 of 240,669 rooftop street keys hold undecoded JSON escapes (`\U00C9CORES`). | 🟡 Low here | `gen_branches.py` decodes for display, keeps the raw key. | **Upstream defect.** Degrades rooftop *matching* on accented French streets — affects the geocoder, not this feature. See §9.3. |
-| R-7 | 4 test modules still can't collect without the SQL Server driver. | 🟡 Low | I made `conftest.py` and the two package `__init__` imports lazy — 214 previously-uncollectable tests now run. | The 4 `test_build_*` modules are pure tests blocked by an import-time dependency. See §9.4. |
-| R-8 | `branch_distance_matrix.csv` is a **complete graph** — unusable as a node-link diagram. | 🟡 Low | Documented; §9.1 proposes sparsification. | Only bites if someone feeds it to a force-directed layout. |
+| R-6 | 13,971 of 240,669 rooftop street keys hold undecoded JSON escapes (`\U00C9CORES`). | 🟡 Low here | `gen_branches.py` decodes for display, keeps the raw key. | **Upstream defect.** Degrades rooftop *matching* on accented French streets — affects the geocoder, not this feature. See §10.3. |
+| R-7 | 4 test modules still can't collect without the SQL Server driver. | 🟡 Low | I made `conftest.py` and the two package `__init__` imports lazy — 214 previously-uncollectable tests now run. | The 4 `test_build_*` modules are pure tests blocked by an import-time dependency. See §10.4. |
+| R-8 | `branch_distance_matrix.csv` is a **complete graph** — unusable as a node-link diagram. | 🟡 Low | Documented; §10.1 proposes sparsification. | Only bites if someone feeds it to a force-directed layout. |
 | R-9 | Scale untested beyond 435 customers. | 🟡 Low | `nearest()` chunks; NFR-7 reasons about 1M × 50. | Not load-tested. Cheap to do if it matters. |
 
 ---
 
-## 9. Open questions — decisions I need from you
+## 10. Open questions — decisions I need from you
 
 ### 9.1 Interactive visualisation exports (FR-18)
 
@@ -331,7 +385,7 @@ directory so the provenance is impossible to lose?
 
 ---
 
-## 10. Acceptance criteria
+## 11. Acceptance criteria
 
 All met at the time of writing.
 
@@ -350,7 +404,7 @@ All met at the time of writing.
 
 ---
 
-## 11. Deliverables
+## 12. Deliverables
 
 | File | Type | Lines |
 |---|---|---|
@@ -370,7 +424,7 @@ products).
 
 ---
 
-## 12. Rollout
+## 13. Rollout
 
 No migration, no schema change, no service. Everything is additive: new files,
 plus three small edits that made previously-uncollectable tests run.
@@ -392,7 +446,7 @@ edits. Nothing else depends on this feature.
 
 ---
 
-## 13. Changelog
+## 14. Changelog
 
 | Version | Date | Change |
 |---|---|---|
