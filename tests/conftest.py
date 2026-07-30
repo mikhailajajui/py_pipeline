@@ -3,7 +3,6 @@ import pandas as pd
 import pytest
 
 from config import settings
-from utils import Database
 
 # Dedicated scratch database on the same SQL Server instance/login as `.env`
 # points at. Tables are dropped/recreated per test via `if_exists="replace"`,
@@ -43,5 +42,13 @@ def make_frame(make_row):
 
 @pytest.fixture
 def tmp_db():
-    """A Database connected to the dedicated `pytest_tmp` SQL Server database."""
+    """A Database connected to the dedicated `pytest_tmp` SQL Server database.
+
+    `utils.Database` is imported here rather than at module level so that the
+    tests which never touch a database still collect on a machine without the
+    `mssql-python` driver (no macOS wheel is published). Only the tests that
+    request this fixture need it installed.
+    """
+    from utils import Database
+
     return Database(TEST_CONNECTION_STRING)
